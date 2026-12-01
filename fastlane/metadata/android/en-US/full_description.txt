@@ -1,0 +1,26 @@
+Need a music slow downer loop offline no ads for real instrument practice? FretPulse combines a precision chromatic strobe tuner, zero-drift haptic metronome, unlimited A-B repeat audio practice player, and on-device chord detector in one pocket luthier workbench.
+
+Transpose and pitch shift songs offline, slow tricky solos down to 0.35x without muddy chipmunk artifacts, or lock in with an accurate chromatic strobe tuner and metronome free of paywalls, nag screens, or 25% track cutoffs.
+
+GENEROUS FREE PRACTICE WORKBENCH (100% OFFLINE)
+• Sub-Cent YIN/MPM Chromatic & Strobe Tuner: Built for Guitar, Bass, Ukulele, and Violin with Drop-D, DADGAD, Open-G, alternate, and custom tunings, plus an oscilloscope needle and strobe ring that snaps emerald when in tune.
+• Zero-Drift Haptic Tap-Tempo Metronome: Crisp accent bars, customizable beat accents, subdivisions (quarter, eighth, triplet, sixteenth), and odd meters including 5/4, 6/8, 7/8, 9/8, and 12/8.
+• Unlimited A-B Practice Looper & Time-Stretcher: Local WSOLA time-stretching (0.35x–1.5x speed with preserved pitch) and +/-12 semitone transpose with zero song length caps, zero ads, and zero cutoffs.
+• Interactive Waveform & Presets: Scrubbable waveform with tactile A-B loop markers and saved Room song practice presets.
+
+PRO ON-DEVICE DSP LAB (NO CLOUD REQUIRED)
+• Offline Guitar Chord Detector & Timeline: On-device FFT chromagram + Viterbi chord, key, and BPM extractor synced to your waveform, complete with Guitar, Ukulele, and Piano voicing diagrams and a Capo suggester.
+• HPSS & Focus Isolator: Local Harmonic/Percussive separation and Mid-Side/Bandpass focus modes to solo or attenuate vocals, lead guitar, or bass offline.
+• Progressive Speed-Ramp Trainer: Automatically step tempo up (e.g., 65% to 100% by +5% every N clean loops) while you keep both hands on your instrument.
+• Offline Practice Exports: Export ChordPro (.cho) charts, printable A4 PDF practice sheets with chord diagrams, and slowed/transposed/isolated A-B WAV clips.
+
+NATIVE ANDROID SUPERPOWERS
+• Lock-Screen & Notification Practice Controls (MediaSession): Jump back to A, Play/Pause, or step speed by -5% hands-free while holding your guitar or sitting at a music stand.
+• Direct Audio Share Target: Share or open audio/* files directly from Files, voice memos, or messaging apps into the A-B Looper & Chord Lab.
+• Jetpack Glance Home Screen Widget: View your practice streak, total minutes, and last tuned note with 1-tap shortcuts to Tuner and Looper.
+• App Shortcuts: Jump straight from your launcher into Chromatic Tuner, Tap Metronome, or A-B Looper.
+
+PRIVACY & OPEN-SOURCE GUARANTEE
+• Zero Internet Permission (FOSS Flavor): The open-source F-Droid / GitHub build requests zero INTERNET permission—your microphone input and audio files never leave your device.
+• Zero Ads & Zero Trackers: No ad SDKs, no analytics telemetry, and no mandatory sign-up wall.
+• Open Source (Apache-2.0): Auditable Kotlin & Jetpack Compose codebase designed with Warm Luthier Paper-Ivory light mode and Matte Bakelite dark mode.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FretPulse</string>
+    <string name="shortcut_tuner">Chromatic Tuner</string>
+    <string name="shortcut_metronome">Tap Metronome</string>
+    <string name="shortcut_looper">A-B Looper</string>
+    <string name="widget_description">Practice streak, total minutes, last tuned note, and quick launch into Tuner or A-B Looper.</string>
+</resources>

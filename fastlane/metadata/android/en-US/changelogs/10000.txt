@@ -1,0 +1,6 @@
+Initial release (v1.0.0) of FretPulse:
+• Sub-cent YIN/MPM chromatic & strobe tuner with oscilloscope dial and alternate tunings
+• Zero-drift haptic tap-tempo metronome with odd meters (5/4, 7/8, 9/8, 12/8) and subdivisions
+• Unlimited offline A-B looper with WSOLA time-stretch (0.35x–1.5x) and +/-12 semitone transpose
+• On-device DSP chord/key/BPM detector, HPSS Focus Isolator, Speed-Ramp trainer & ChordPro/PDF/WAV export
+• MediaSession controls, audio/* Share Target & Glance widget
