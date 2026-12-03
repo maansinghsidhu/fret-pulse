@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -33,13 +34,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.ui.theme.LocalLuthierTokens
 import io.appfactory.fretpulse.ui.theme.TabularMetricStyle
 import java.util.Locale
@@ -124,14 +129,16 @@ fun TunerOscilloscopeCanvas(
             modifier = Modifier.widthIn(max = 300.dp).fillMaxWidth().aspectRatio(1.65f),
             contentAlignment = Alignment.Center,
         ) {
-            TunerDialCanvasLayer(
-                animatedCents = animatedCents,
-                hasSignal = hasSignal,
-                isInTune = isInTune,
-                strobeEnabled = strobeEnabled,
-                strobePhase = strobePhase,
-                needleColor = needleColor,
-            )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                TunerDialCanvasLayer(
+                    animatedCents = animatedCents,
+                    hasSignal = hasSignal,
+                    isInTune = isInTune,
+                    strobeEnabled = strobeEnabled,
+                    strobePhase = strobePhase,
+                    needleColor = needleColor,
+                )
+            }
         }
         Spacer(modifier = Modifier.height(4.dp))
         TunerReadoutOverlay(
@@ -220,30 +227,42 @@ private fun TunerReadoutOverlay(
 ) {
     val tokens = LocalLuthierTokens.current
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Center) {
-            Text(
-                text = if (hasSignal) noteName else "—",
-                style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp),
-                color = if (hasSignal && isInTune) tokens.textEmerald else MaterialTheme.colorScheme.onSurface,
-            )
-            if (hasSignal && octave != null) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Center) {
                 Text(
-                    text = octave.toString(),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                    text = if (hasSignal) noteName else "—",
+                    style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp),
+                    color = if (hasSignal && isInTune) tokens.textEmerald else MaterialTheme.colorScheme.onSurface,
                 )
+                if (hasSignal && octave != null) {
+                    Text(
+                        text = octave.toString(),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 2.dp, bottom = 6.dp),
+                    )
+                }
             }
         }
         Spacer(modifier = Modifier.height(2.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(
-                text = if (hasSignal) String.format(Locale.US, "%+.1f ¢", activeCents) else "0.0 ¢",
+                text =
+                if (hasSignal) {
+                    stringResource(R.string.tuner_cents_format, activeCents)
+                } else {
+                    stringResource(R.string.tuner_cents_zero)
+                },
                 style = TabularMetricStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold),
                 color = readoutColor,
             )
             Text(
-                text = if (frequencyHz != null) String.format(Locale.US, "%.2f Hz", frequencyHz) else "--.-- Hz",
+                text =
+                if (frequencyHz != null) {
+                    stringResource(R.string.tuner_freq_format, frequencyHz)
+                } else {
+                    stringResource(R.string.tuner_freq_idle)
+                },
                 style = TabularMetricStyle.copy(fontSize = 15.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -251,6 +270,7 @@ private fun TunerReadoutOverlay(
     }
 }
 
+@Composable
 private fun buildTunerSemantics(
     hasSignal: Boolean,
     noteName: String,
@@ -260,9 +280,9 @@ private fun buildTunerSemantics(
 ): String = if (hasSignal) {
     val centsStr = String.format(Locale.US, "%+.1f", activeCents)
     val hzStr = String.format(Locale.US, "%.1f", frequencyHz)
-    "Tuner reading $noteName${octave ?: ""}, $centsStr cents, $hzStr hertz"
+    stringResource(R.string.tuner_semantics_reading_format, "$noteName${octave ?: ""}", centsStr, hzStr)
 } else {
-    "Tuner idle, waiting for instrument signal"
+    stringResource(R.string.tuner_semantics_idle)
 }
 
 private fun DrawScope.drawStrobeRing(cfg: DialDrawConfig) {

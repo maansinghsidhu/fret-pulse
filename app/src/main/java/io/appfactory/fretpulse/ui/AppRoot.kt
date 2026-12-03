@@ -30,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -134,8 +135,12 @@ private fun AdaptiveBenchScaffold(
                             NavigationBarItem(
                                 selected = selectedTab == tab,
                                 onClick = { onSelectTab(tab) },
-                                icon = { Icon(tab.icon, contentDescription = tab.contentDescription) },
-                                label = { Text(tab.label, style = MaterialTheme.typography.labelMedium) },
+                                icon = {
+                                    Icon(tab.icon, contentDescription = stringResource(tab.contentDescriptionRes))
+                                },
+                                label = {
+                                    Text(stringResource(tab.labelRes), style = MaterialTheme.typography.labelMedium)
+                                },
                             )
                         }
                     }
@@ -155,8 +160,12 @@ private fun AdaptiveBenchScaffold(
                             NavigationRailItem(
                                 selected = selectedTab == tab,
                                 onClick = { onSelectTab(tab) },
-                                icon = { Icon(tab.icon, contentDescription = tab.contentDescription) },
-                                label = { Text(tab.label, style = MaterialTheme.typography.labelMedium) },
+                                icon = {
+                                    Icon(tab.icon, contentDescription = stringResource(tab.contentDescriptionRes))
+                                },
+                                label = {
+                                    Text(stringResource(tab.labelRes), style = MaterialTheme.typography.labelMedium)
+                                },
                             )
                         }
                     }

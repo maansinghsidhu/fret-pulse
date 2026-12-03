@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FretPulse</string>
+    <string name="shortcut_tuner">Kromatik Akort</string>
+    <string name="shortcut_metronome">Dokun Metronom</string>
+    <string name="shortcut_looper">A-B Döngüleyici</string>
+    <string name="widget_description">Çalışma serisi, toplam dakika, son akort edilen nota ve Akort veya A-B Döngüleyiciye hızlı erişim.</string>
+
+    <!-- Navigation -->
+    <string name="nav_tuner">Akort</string>
+    <string name="nav_tuner_cd">Enstrüman Akort Cihazı</string>
+    <string name="nav_metronome">Nabız</string>
+    <string name="nav_metronome_cd">Dokunmatik Tempo Metronomu</string>
+    <string name="nav_looper">Döngü</string>
+    <string name="nav_looper_cd">A-B Döngüleyici ve Akor Laboratuvarı</string>
+    <string name="nav_settings">Tezgâh</string>
+    <string name="nav_settings_cd">Tezgâh Ayarları ve Sürüm</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="pro_badge">PRO</string>
+    <string name="pro_try_button">Pro\'yu Dene</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_play">Oynat</string>
+    <string name="action_pause">Duraklat</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Dil Seçin</string>
+
+    <!-- Domain: Instruments & Tunings -->
+    <string name="instrument_guitar">Gitar</string>
+    <string name="instrument_bass">Bas</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="instrument_violin">Keman</string>
+    <string name="instrument_custom">Özel</string>
+    <string name="voicing_piano">Piyano</string>
+
+    <string name="tuning_chromatic">Kromatik</string>
+    <string name="tuning_guitar_standard">Standart Gitar</string>
+    <string name="tuning_guitar_drop_d">Drop D</string>
+    <string name="tuning_guitar_dadgad">DADGAD</string>
+    <string name="tuning_guitar_open_g">Açık Sol (Open G)</string>
+    <string name="tuning_guitar_half_down">Yarım Ses Pes</string>
+    <string name="tuning_bass_4_std">4 Telli Bas</string>
+    <string name="tuning_bass_5_std">5 Telli Bas</string>
+    <string name="tuning_ukulele_std">Standart Ukulele</string>
+    <string name="tuning_violin_std">Standart Keman</string>
+
+    <!-- Domain: Metronome, Focus & Chords -->
+    <string name="beat_accent_accent">Vurgu</string>
+    <string name="beat_accent_medium">Orta</string>
+    <string name="beat_accent_normal">Normal</string>
+    <string name="beat_accent_mute">Sessiz</string>
+
+    <string name="focus_full_mix_label">Tam Miks</string>
+    <string name="focus_center_solo_label">Orta Solo</string>
+    <string name="focus_backing_track_label">Altyapı (-Solo)</string>
+    <string name="focus_harmonic_solo_label">Armonik (HPSS)</string>
+    <string name="focus_percussive_solo_label">Vurmalı (HPSS)</string>
+    <string name="focus_bass_focus_label">Bas (&lt;260 Hz)</string>
+
+    <string name="chord_quality_major">Majör</string>
+    <string name="chord_quality_minor">Minör</string>
+    <string name="chord_quality_dom7">Dominant 7\'li</string>
+    <string name="chord_quality_min7">Minör 7\'li</string>
+    <string name="chord_quality_maj7">Majör 7\'li</string>
+    <string name="chord_quality_sus4">Asılı 4\'lü (sus4)</string>
+    <string name="chord_quality_dim">Eksilmiş (dim)</string>
+
+    <!-- Domain: Theme & Tier -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Fildişi Kâğıt</string>
+    <string name="theme_dark">Bakalit</string>
+
+    <string name="entitlement_default_free">Ücretsiz Sürüm</string>
+    <string name="entitlement_local_preview">Yerel Pro Önizleme</string>
+    <string name="entitlement_play_billing">Google Play Pro</string>
+
+    <!-- Tuner Screen -->
+    <string name="tuner_title">Lutiye Akort Cihazı</string>
+    <string name="tuner_subtitle">Sent-altı hassasiyetli YIN perde ve strob analizörü</string>
+    <string name="tuner_a4_decrease_cd">A4 kalibrasyon frekansını azalt</string>
+    <string name="tuner_a4_label_format">A4=%1$d Hz</string>
+    <string name="tuner_a4_increase_cd">A4 kalibrasyon frekansını artır</string>
+    <string name="tuner_strobe">Strob</string>
+    <string name="tuner_delete_cd_format">%1$s öğesini sil</string>
+    <string name="tuner_custom_button">Özel</string>
+    <string name="tuner_prompt_idle">Bir tele vurun veya Referans Sesine dokunun</string>
+    <string name="tuner_lock_in_tune_format">AKORT TAMAM (%1$s)</string>
+    <string name="tuner_status_flat">PES — Sıkın</string>
+    <string name="tuner_status_sharp">TİZ — Gevşetin</string>
+    <string name="tuner_pegs_title">Tel Referans Burguları</string>
+    <string name="tuner_pegs_hint">Sesi duymak için burguya dokunun</string>
+    <string name="tuner_peg_cd_format">Tel %1$d, %2$s, %3$d hertz</string>
+    <string name="tuner_hz_format">%1$d Hz</string>
+    <string name="tuner_mic_stop">Canlı Mikrofonu Durdur</string>
+    <string name="tuner_mic_start">Canlı Mikrofonu Başlat</string>
+    <string name="tuner_calibrator_title">Tezgâh Kalibratörü (İbre ve Strob Kilidini Test Et)</string>
+    <string name="tuner_test_flat">-15¢ Pes</string>
+    <string name="tuner_test_lock">0¢ Kilit</string>
+    <string name="tuner_test_sharp">+15¢ Tiz</string>
+    <string name="tuner_dialog_title">Yeni Özel Akort Düzeni</string>
+    <string name="tuner_dialog_name_label">Akort Adı</string>
+    <string name="tuner_dialog_notes_label">4-12 Nota CSV (örn. D2,A2,D3,F#3,A3,D4)</string>
+    <string name="tuner_dialog_save">Akordu Kaydet</string>
+    <string name="tuner_cents_format">%1$+.1f ¢</string>
+    <string name="tuner_cents_zero">0.0 ¢</string>
+    <string name="tuner_freq_format">%1$.2f Hz</string>
+    <string name="tuner_freq_idle">--.-- Hz</string>
+    <string name="tuner_semantics_reading_format">Akort ölçümü %1$s, %2$s sent, %3$s hertz</string>
+    <string name="tuner_semantics_idle">Akort cihazı bekliyor, enstrüman sinyali bekleniyor</string>
+    <string name="tuner_status_mic_denied">Mikrofon izni reddedildi — Android Ayarlarından mikrofonu etkinleştirin veya Referans Burgularını kullanın.</string>
+    <string name="tuner_status_saved_format">\"%1$s\" akordu kaydedildi</string>
+    <string name="tuner_status_invalid_notes">Geçersiz özel akort notaları</string>
+
+    <!-- Metronome Screen -->
+    <string name="metronome_title">Nabız Metronomu</string>
+    <string name="metronome_subtitle">Aksak ölçüler ve dokunsal vurgularla kaymasız PCM saati</string>
+    <string name="metronome_tap_pad_cd">Tap tempo alanı</string>
+    <string name="metronome_tap_tempo">TEMPO DOKUN</string>
+    <string name="metronome_tap_count_format">%1$d dokunuş</string>
+    <string name="metronome_stop_pulse">NABIŻ DURDUR</string>
+    <string name="metronome_start_pulse">NABIZ BAŞLAT</string>
+    <string name="metronome_sound_on">Tık Sesi Açık</string>
+    <string name="metronome_sound_muted">Sessiz</string>
+    <string name="metronome_haptics_on">Dokunsal Nabız Açık</string>
+    <string name="metronome_haptics_off">Titreşim Kapalı</string>
+    <string name="metronome_beat_accents_title">Vuruş Vurguları (Değiştirmek için dokunun)</string>
+    <string name="metronome_beat_active_format">Vuruş %1$d</string>
+    <string name="metronome_ready">Hazır</string>
+    <string name="metronome_beat_accent_cd_format">Vuruş %1$d vurgu %2$s</string>
+    <string name="metronome_tempo_slider_cd_format">Tempo kaydırıcısı %1$d BPM</string>
+    <string name="metronome_meter_label">Ölçü</string>
+    <string name="metronome_subdivision_label">Alt Bölüm</string>
+    <string name="metronome_bpm_subtitle_format">BPM · %1$s (%2$s)</string>
+    <string name="metronome_decrease_5_cd">Tempoyu 5 BPM azalt</string>
+    <string name="metronome_increase_5_cd">Tempoyu 5 BPM artır</string>
+    <string name="metronome_decrease_1_cd">Tempoyu 1 BPM azalt</string>
+    <string name="metronome_increase_1_cd">Tempoyu 1 BPM artır</string>
+
+    <!-- Looper Screen -->
+    <string name="looper_title">A-B Çalışma Döngüleyicisi</string>
+    <string name="looper_subtitle">Sınırsız çevrimdışı yavaşlatıcı ve akor laboratuvarı</string>
+    <string name="looper_import_short">İçe Aktar</string>
+    <string name="looper_import_audio">Ses İçe Aktar</string>
+    <string name="looper_loading_tracks">Çevrimdışı akustik çalışma parçaları hazırlanıyor...</string>
+    <string name="looper_empty_title">Yüklü ses parçası yok</string>
+    <string name="looper_empty_body">Sınırsız çevrimdışı A-B döngüsü için yerel WAV, MP3, M4A, FLAC veya OGG dosyası içe aktarın.</string>
+    <string name="looper_delete_song_cd_format">%1$s öğesini sil</string>
+    <string name="looper_set_a">A\'yı Seç</string>
+    <string name="looper_set_b">B\'yi Seç</string>
+    <string name="looper_full_track">Tam Parça</string>
+    <string name="looper_jump_a">A\'ya Atla</string>
+    <string name="looper_pause">Duraklat</string>
+    <string name="looper_play_loop">Döngüyü Çal</string>
+    <string name="looper_mode_loop">Döngü</string>
+    <string name="looper_mode_once">Bir Kez</string>
+    <string name="looper_wsola_tempo">WSOLA Hızı</string>
+    <string name="looper_speed_readout_format">%1$.2fx (%2$d%%)</string>
+    <string name="looper_speed_down_cd">Hızı yüzde 5 azalt</string>
+    <string name="looper_speed_up_cd">Hızı yüzde 5 artır</string>
+    <string name="looper_pitch_transpose">Perde Transpozu</string>
+    <string name="looper_transpose_down_cd">1 yarım ton aşağı transpoze et</string>
+    <string name="looper_transpose_up_cd">1 yarım ton yukarı transpoze et</string>
+    <string name="looper_transpose_reset_cd">Transpozu sıfırla</string>
+    <string name="looper_transpose_value_format">%1$d st</string>
+    <string name="looper_transpose_pos_format">+%1$d st</string>
+    <string name="looper_chord_lab_title">DSP Akor, Ton ve BPM Lab</string>
+    <string name="looper_analyzing">Analiz ediliyor...</string>
+    <string name="looper_analyze">Analiz Et</string>
+    <string name="looper_chord_unlock_title">Kromagram Akor ve Kapo Çıkarıcı</string>
+    <string name="looper_chord_unlock_desc">Akorları, tonu, BPM\'i, akıllı kapoyu ve basış diyagramlarını çevrimdışı algılayın.</string>
+    <string name="looper_chip_bpm">BPM</string>
+    <string name="looper_chip_key">TON</string>
+    <string name="looper_chip_capo">KAPO</string>
+    <string name="looper_capo_open">Açık</string>
+    <string name="looper_capo_fret_format">%1$d. Perde</string>
+    <string name="looper_smart_capo_format">Akıllı Kapo: %1$s</string>
+    <string name="looper_capo_none">Kapo Yok</string>
+    <string name="looper_capo_open_format">Kapo Yok · Açık (%1$s)</string>
+    <string name="looper_capo_fret_summary_format">Kapo %1$d (%2$s)</string>
+    <string name="looper_focus_ramp_title">HPSS Odak İzolatörü ve Hız Rampası</string>
+    <string name="looper_focus_unlock_title">Odak İzolatörü ve Hız Rampası Eğitmeni</string>
+    <string name="looper_focus_unlock_desc">Cihaz içi HPSS ile vokal, davul veya bası izole/bastırın ve hızı otomatik artırın.</string>
+    <string name="looper_separating_stems">Armonik/vurmalı kanallar çevrimdışı ayrıştırılıyor...</string>
+    <string name="looper_speed_ramp_title">Aşamalı Hız Rampası Eğitmeni</string>
+    <string name="looper_speed_ramp_format">%1$d%% → %2$d%% (her %4$d döngüde +%3$d%%) · Döngü %5$d/%6$d</string>
+    <string name="looper_export_notes_title">Sayfa ve Çalışma Notlarını Dışa Aktar</string>
+    <string name="looper_export_unlock_title">ChordPro, PDF Sayfa ve WAV Klip Dışa Aktarma</string>
+    <string name="looper_export_unlock_desc">Yazdırılabilir çalışma tabloları ve yavaşlatılmış/transpoze A-B WAV klipleri dışa aktarın.</string>
+    <string name="looper_preset_title_label">Ön Ayar Başlığı</string>
+    <string name="looper_notes_label">Çalışma Notları / Parmak Hatırlatıcıları</string>
+    <string name="looper_save_preset">Şarkı Çalışma Ön Ayarını Kaydet</string>
+    <string name="looper_export_cho">.cho</string>
+    <string name="looper_export_pdf">PDF</string>
+    <string name="looper_export_wav">WAV Döngü</string>
+    <string name="looper_waveform_cd">A-B döngü işaretçili etkileşimli ses dalgası</string>
+    <string name="looper_jump_chord_cd_format">%2$s konumundaki %1$s akoruna atla</string>
+    <string name="looper_piano_keys_format">Tuşlar: %1$s</string>
+    <string name="looper_fret_pos_format">%1$d. Perde · %2$s</string>
+    <string name="looper_open_pos_format">Açık poz. · %1$s</string>
+    <string name="looper_fretted_diagram_cd_format">%2$s için %1$s akor diyagramı</string>
+    <string name="looper_piano_diagram_cd_format">%1$s için piyano klavyesi akor diyagramı: %2$s</string>
+    <string name="looper_status_loaded_format">\"%1$s\" yüklendi (çevrimdışı döngü hazır)</string>
+    <string name="looper_status_decode_failed">Seçilen ses dosyası çözülemedi.</string>
+    <string name="looper_status_focus_pro">Odak İzolatörü (HPSS / Mid-Side) Pro özelliğidir. Test etmek için Pro\'yu Dene\'ye dokunun!</string>
+    <string name="looper_status_chord_pro">Cihaz içi Kromagram Akor/BPM çıkarıcı Pro özelliğidir. Test etmek için Pro\'yu Dene\'ye dokunun!</string>
+    <string name="looper_status_analysis_format">Algılandı: %1$d BPM · %2$s · %3$s</string>
+    <string name="looper_status_ramp_pro">Aşamalı Hız Rampası Eğitmeni Pro özelliğidir. Test etmek için Pro\'yu Dene\'ye dokunun!</string>
+    <string name="looper_status_saved_preset">Çalışma ön ayarı kaydedildi</string>
+    <string name="looper_status_export_pro">Çalışma sayfası ve klip dışa aktarma Pro özelliğidir. Test etmek için Pro\'yu Dene\'ye dokunun!</string>
+    <string name="looper_status_audio_not_loaded">Ses yüklenmedi</string>
+    <string name="looper_status_share_title_format">%1$s paylaş</string>
+    <string name="looper_status_exported_format">%1$s dışa aktarıldı</string>
+    <string name="looper_status_pro_enabled">Pro Önizleme etkinleştirildi</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Tezgâh Ayarları</string>
+    <string name="settings_workspace_format">%1$s · Çalışma Alanı %2$s</string>
+    <string name="settings_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="settings_channel_play">Google Play</string>
+    <string name="settings_tier_title">FretPulse Sürüm Önizlemesi</string>
+    <string name="settings_tier_billing_live">Play Faturalandırma</string>
+    <string name="settings_tier_preview_mode">Önizleme Modu</string>
+    <string name="settings_tier_free_name">ÜCRETSİZ</string>
+    <string name="settings_tier_pro_name">PRO</string>
+    <string name="settings_tier_desc_format">Etkin: %1$s (%2$s). Ücretsiz sürüm sınırsız çevrimdışı Akort, Metronom ve A-B Döngüleyici içerir; Pro ise Akor/BPM Çıkarıcı, HPSS İzolatör, Hız Rampası ve PDF/WAV dışa aktarımını açar.</string>
+    <string name="settings_tier_free_chip">ÜCRETSİZ Sürüm</string>
+    <string name="settings_tier_pro_chip">PRO Önizleme</string>
+    <string name="settings_stats_title">Çalışma Serisi</string>
+    <string name="settings_stats_add_10m">+10dk Oturum</string>
+    <string name="settings_stat_streak">SERİ</string>
+    <string name="settings_stat_best">EN İYİ</string>
+    <string name="settings_stat_minutes">DAKİKA</string>
+    <string name="settings_stat_tuned">AKORT</string>
+    <string name="settings_stat_days_format">%1$dg</string>
+    <string name="settings_stat_minutes_format">%1$dd</string>
+    <string name="settings_appearance_title">Tema ve Kalibrasyon</string>
+    <string name="settings_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_desc">Kehribar ve Zümrüt paletini korumak için varsayılan olarak kapalı</string>
+    <string name="settings_strobe_title">Strob Halka Analizörü</string>
+    <string name="settings_strobe_desc">Akort yayı etrafında dönen harmonik kilit halkası</string>
+    <string name="settings_account_title">Hesap ve Çevrimdışı Sahiplik</string>
+    <string name="settings_account_foss_desc" formatted="false">%100 Açık Kaynak FOSS Derlemesi — ağ izni yok, Google/Firebase SDK yok.</string>
+    <string name="settings_export_json">JSON Dışa Aktar</string>
+    <string name="settings_restore_json">JSON Geri Yükle</string>
+    <string name="settings_signed_in_format">Oturum açıldı: %1$s (%2$s)</string>
+    <string name="settings_last_synced_format">Son eşitleme: %1$s</string>
+    <string name="settings_syncing">Eşitleniyor...</string>
+    <string name="settings_sync_backup">Yedeği Eşitle</string>
+    <string name="settings_sign_out">Çıkış Yap</string>
+    <string name="settings_sign_in_desc" formatted="false">Kişisel bulut yedekleme için isteğe bağlı Google Girişi. Temel uygulama %100 çevrimdışı çalışır.</string>
+    <string name="settings_sign_in_cta">Giriş Yap (İsteğe Bağlı Bulut Eşitleme)</string>
+    <string name="settings_backup_export_title">Yerel JSON Yedeği</string>
+    <string name="settings_backup_copy">Tam JSON\'u Kopyala</string>
+    <string name="settings_backup_clip_label">FretPulse Yedek JSON</string>
+    <string name="settings_backup_import_title">JSON Yedeğini Geri Yükle</string>
+    <string name="settings_backup_import_label">FretPulse JSON yedeğini yapıştırın</string>
+    <string name="settings_backup_restore_cta">Geri Yükle</string>
+    <string name="settings_status_tier_switched_format">Önizleme %1$s olarak değiştirildi</string>
+    <string name="settings_status_signed_out">Çıkış yapıldı</string>
+    <string name="settings_status_signed_in_format">%1$s olarak giriş yapıldı</string>
+    <string name="settings_status_sign_in_failed">Giriş iptal edildi veya başarısız oldu.</string>
+    <string name="settings_status_synced_format">%1$d şarkı ve %2$d akort eşitlendi -> %3$s</string>
+    <string name="settings_status_sync_failed">Bulut eşitlemesi başarısız oldu.</string>
+    <string name="settings_status_logged_session_format">+%1$d dk çalışma oturumu kaydedildi</string>
+    <string name="settings_status_backup_ready_format">Yerel JSON yedeği hazır (%1$d karakter)</string>
+    <string name="settings_status_restored_format">Yedekten %1$d öğe geri yüklendi</string>
+    <string name="settings_status_invalid_backup">Geçersiz yedek JSON</string>
+
+    <!-- Widget, Media Notification & PDF Export -->
+    <string name="widget_title">FretPulse Tezgâhı</string>
+    <string name="widget_stats_format">%1$dg seri · %2$dd çalışıldı</string>
+    <string name="widget_last_note_format">Son: %1$s</string>
+    <string name="widget_quick_tuner">Hızlı Akort</string>
+    <string name="widget_ab_looper">A-B Döngü</string>
+
+    <string name="media_default_title">Çalışma Döngüsü</string>
+    <string name="media_action_jump_a_long">A\'ya Atla</string>
+    <string name="media_action_speed_down_long" formatted="false">-5% Hız</string>
+    <string name="media_artist_speed_format">FretPulse · %1$d%% Hız</string>
+    <string name="media_notif_text_format">A-B Çalışma Döngüsü · %1$d%% Hız</string>
+    <string name="media_channel_name">Çalışma Döngüsü Kontrolleri</string>
+    <string name="media_channel_desc">A-B çalışma döngüleri için eller serbest kilit ekranı ve bildirim kontrolleri</string>
+
+    <string name="pdf_sheet_subtitle">FretPulse Çalışma Sayfası</string>
+    <string name="pdf_meta_line_format">%1$s  |  %2$d BPM  |  %3$s  |  Ton: %4$s  |  Kapo: %5$d</string>
+    <string name="pdf_loop_line_format">Döngü: %1$s - %2$s  |  Hız: %3$d%%  |  Transpoz: %4$d st</string>
+    <string name="pdf_section_chords">Algılanan Akor Zaman Çizelgesi</string>
+    <string name="pdf_empty_chords">Akorları doldurmak için FretPulse içinde Pro Akor Lab\'ı çalıştırın.</string>
+    <string name="pdf_section_voicings">Gitar Basış Diyagramları</string>
+    <string name="pdf_section_notes">Çalışma Notları</string>
+</resources>

@@ -1,0 +1,6 @@
+Erstveröffentlichung (v1.0.0) von FretPulse:
+• Sub-Cent YIN/MPM Chromatik- & Strobe-Tuner mit Oszilloskop-Skala und alternativen Stimmungen
+• Driftfreies Haptik-Metronom mit ungeraden Taktarten (5/4, 7/8, 9/8, 12/8) und Unterteilungen
+• Unbegrenzter Offline-A-B-Looper mit WSOLA (0,35x–1,5x) und +/-12 Halbtönen Transposition
+• On-Device-DSP für Akkorde/Tonart/BPM, HPSS-Isolator, Tempo-Rampe & ChordPro/PDF/WAV-Export
+• MediaSession-Steuerung, audio/*-Share-Target & Glance-Widget

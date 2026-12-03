@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.fretpulse.AppContainer
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.dsp.PitchDetector
 import io.appfactory.fretpulse.domain.dsp.PitchReading
 import io.appfactory.fretpulse.domain.model.BuiltInTunings
@@ -11,6 +12,7 @@ import io.appfactory.fretpulse.domain.model.InstrumentKind
 import io.appfactory.fretpulse.domain.model.StringTarget
 import io.appfactory.fretpulse.domain.model.TuningPreset
 import io.appfactory.fretpulse.platform.widget.FretPulseWidgetUpdater
+import io.appfactory.fretpulse.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -32,7 +34,7 @@ data class TunerUiState(
     val activeReading: PitchReading? = null,
     val selectedTargetString: StringTarget? = null,
     val lastLockedNote: String = "E2",
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
 )
 
 class TunerViewModel(private val container: AppContainer) : ViewModel() {
@@ -67,7 +69,7 @@ class TunerViewModel(private val container: AppContainer) : ViewModel() {
     fun onMicPermissionStatus(granted: Boolean, autoStart: Boolean = false, fromUserPrompt: Boolean = false) {
         val deniedNotice =
             if (!granted && fromUserPrompt) {
-                "Mic permission denied — enable Microphone in Android Settings, or use Reference Pegs & Tone Bench."
+                UiText.Resource(R.string.tuner_status_mic_denied)
             } else {
                 null
             }
@@ -89,7 +91,7 @@ class TunerViewModel(private val container: AppContainer) : ViewModel() {
                 activeTuningProvider = { uiState.value.selectedTuning },
                 onReading = { reading -> handleDetectedReading(reading) },
                 onError = { msg ->
-                    ephemeralState.update { it.copy(isListeningMic = false, statusMessage = msg) }
+                    ephemeralState.update { it.copy(isListeningMic = false, statusMessage = UiText.Dynamic(msg)) }
                 },
             )
         }
@@ -157,12 +159,15 @@ class TunerViewModel(private val container: AppContainer) : ViewModel() {
                 ephemeralState.update {
                     it.copy(
                         selectedTargetString = created.strings.firstOrNull(),
-                        statusMessage = "Saved tuning \"${created.name}\"",
+                        statusMessage = UiText.Resource(R.string.tuner_status_saved_format, created.name),
                     )
                 }
                 onComplete(true)
             }.onFailure { err ->
-                ephemeralState.update { it.copy(statusMessage = err.message ?: "Invalid custom tuning notes") }
+                val msg =
+                    err.message?.let { UiText.Dynamic(it) }
+                        ?: UiText.Resource(R.string.tuner_status_invalid_notes)
+                ephemeralState.update { it.copy(statusMessage = msg) }
                 onComplete(false)
             }
         }
@@ -210,7 +215,7 @@ class TunerViewModel(private val container: AppContainer) : ViewModel() {
         val activeReading: PitchReading? = null,
         val selectedTargetString: StringTarget? = null,
         val lastLockedNote: String = "E2",
-        val statusMessage: String? = null,
+        val statusMessage: UiText? = null,
     )
 
     companion object {

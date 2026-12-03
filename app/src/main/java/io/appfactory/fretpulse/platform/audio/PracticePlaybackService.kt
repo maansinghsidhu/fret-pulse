@@ -18,6 +18,7 @@ import androidx.core.app.ServiceCompat
 import io.appfactory.fretpulse.FretPulseApplication
 import io.appfactory.fretpulse.MainActivity
 import io.appfactory.fretpulse.R
+import io.appfactory.fretpulse.platform.AppLocaleManager
 
 data class MediaSyncPayload(
     val title: String,
@@ -69,9 +70,10 @@ class PracticePlaybackService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_SYNC_STATE -> {
+                val locCtx = AppLocaleManager.wrapContext(this)
                 val payload =
                     MediaSyncPayload(
-                        title = intent.getStringExtra(EXTRA_TITLE) ?: "Practice Loop",
+                        title = intent.getStringExtra(EXTRA_TITLE) ?: locCtx.getString(R.string.media_default_title),
                         isPlaying = intent.getBooleanExtra(EXTRA_IS_PLAYING, false),
                         speedPercent = intent.getIntExtra(EXTRA_SPEED_PERCENT, 100),
                         positionMs = intent.getLongExtra(EXTRA_POSITION_MS, 0L),
@@ -111,6 +113,7 @@ class PracticePlaybackService : Service() {
 
     private fun updateSessionAndNotification(payload: MediaSyncPayload) {
         val session = mediaSession ?: return
+        val locCtx = AppLocaleManager.wrapContext(this)
         val playbackState =
             PlaybackState.Builder()
                 .setActions(
@@ -126,12 +129,12 @@ class PracticePlaybackService : Service() {
                 )
                 .addCustomAction(
                     ACTION_JUMP_TO_A,
-                    "Jump to A",
+                    locCtx.getString(R.string.media_action_jump_a_long),
                     android.R.drawable.ic_media_previous,
                 )
                 .addCustomAction(
                     ACTION_STEP_SPEED_DOWN,
-                    "-5% Speed",
+                    locCtx.getString(R.string.media_action_speed_down_long),
                     android.R.drawable.ic_media_rew,
                 )
                 .build()
@@ -140,12 +143,15 @@ class PracticePlaybackService : Service() {
         val meta =
             MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, payload.title)
-                .putString(MediaMetadata.METADATA_KEY_ARTIST, "FretPulse · ${payload.speedPercent}% Speed")
+                .putString(
+                    MediaMetadata.METADATA_KEY_ARTIST,
+                    locCtx.getString(R.string.media_artist_speed_format, payload.speedPercent),
+                )
                 .putLong(MediaMetadata.METADATA_KEY_DURATION, payload.durationMs)
                 .build()
         session.setMetadata(meta)
 
-        val notification = buildNotification(session, payload)
+        val notification = buildNotification(session, payload, locCtx)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ServiceCompat.startForeground(
                 this,
@@ -158,7 +164,7 @@ class PracticePlaybackService : Service() {
         }
     }
 
-    private fun buildNotification(session: MediaSession, payload: MediaSyncPayload): Notification {
+    private fun buildNotification(session: MediaSession, payload: MediaSyncPayload, locCtx: Context): Notification {
         val openLooper =
             PendingIntent.getActivity(
                 this,
@@ -175,14 +181,19 @@ class PracticePlaybackService : Service() {
         val speedDownIntent = servicePendingIntent(13, ACTION_STEP_SPEED_DOWN)
         val stopIntent = servicePendingIntent(14, ACTION_STOP_SERVICE)
 
-        val playLabel = if (payload.isPlaying) "Pause" else "Play"
+        val playLabel =
+            if (payload.isPlaying) {
+                locCtx.getString(R.string.action_pause)
+            } else {
+                locCtx.getString(R.string.action_play)
+            }
         val playIcon =
             if (payload.isPlaying) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play
 
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_fretpulse_notif)
             .setContentTitle(payload.title)
-            .setContentText("A-B Practice Loop · ${payload.speedPercent}% Speed")
+            .setContentText(locCtx.getString(R.string.media_notif_text_format, payload.speedPercent))
             .setContentIntent(openLooper)
             .setOngoing(payload.isPlaying)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -194,7 +205,7 @@ class PracticePlaybackService : Service() {
             .addAction(
                 Notification.Action.Builder(
                     Icon.createWithResource(this, android.R.drawable.ic_media_previous),
-                    "Jump A",
+                    locCtx.getString(R.string.looper_jump_a),
                     jumpIntent,
                 ).build(),
             )
@@ -215,7 +226,7 @@ class PracticePlaybackService : Service() {
             .addAction(
                 Notification.Action.Builder(
                     Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel),
-                    "Close",
+                    locCtx.getString(R.string.action_close),
                     stopIntent,
                 ).build(),
             )
@@ -232,13 +243,14 @@ class PracticePlaybackService : Service() {
     private fun ensureChannel() {
         val mgr = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (mgr.getNotificationChannel(CHANNEL_ID) == null) {
+            val locCtx = AppLocaleManager.wrapContext(this)
             val channel =
                 NotificationChannel(
                     CHANNEL_ID,
-                    "Practice Loop Controls",
+                    locCtx.getString(R.string.media_channel_name),
                     NotificationManager.IMPORTANCE_LOW,
                 ).apply {
-                    description = "Hands-free lock-screen & notification controls for A-B practice loops"
+                    description = locCtx.getString(R.string.media_channel_desc)
                     setShowBadge(false)
                 }
             mgr.createNotificationChannel(channel)

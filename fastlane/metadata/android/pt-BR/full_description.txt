@@ -1,0 +1,26 @@
+Precisa de um redutor de velocidade musical com loop A-B offline e sem anúncios para estudar seu instrumento? O FretPulse reúne afinador estroboscópico cromático de precisão, metrônomo háptico sem deriva, player A-B ilimitado e detector de acordes no dispositivo em uma bancada de luthier de bolso.
+
+Transponha músicas offline, desacelere solos difíceis até 0,35x sem distorções metálicas e afine com precisão sub-cent livre de paywalls ou cortes de 25%.
+
+BANCADA DE PRÁTICA GRATUITA (100% OFFLINE)
+• Afinador cromático e estroboscópico YIN/MPM sub-cent: para violão, guitarra, baixo, ukulele e violino com Drop-D, DADGAD, Open-G e afinações personalizadas, com ponteiro de osciloscópio e anel estroboscópico que trava em esmeralda.
+• Metrônomo háptico Tap-Tempo sem deriva: barras de acento personalizáveis, subdivisões (semínima, colcheia, tercina, semicolcheia) e compassos compostos como 5/4, 6/8, 7/8, 9/8 e 12/8.
+• Looper de prática A-B ilimitado e WSOLA: time-stretching local (0,35x–1,5x mantendo a afinação) e transposição de +/-12 semitons sem limites ou anúncios.
+• Forma de onda interativa e presets: onda arrastável com marcadores táteis A-B e presets salvos em Room.
+
+LABORATÓRIO DSP PRO NO DISPOSITIVO (SEM NUVEM)
+• Detector de acordes e linha do tempo offline: cromagrama FFT + extrator Viterbi de acordes, tom e BPM com diagramas para violão, ukulele e piano e sugestão de capotraste.
+• Isolador de foco HPSS: separação harmônica/percussiva e modos Mid-Side/passa-faixa para solar ou atenuar voz, guitarra solo ou baixo offline.
+• Treinador progressivo de velocidade: aumenta o andamento automaticamente (ex.: 65% a 100% em passos de +5% a cada N loops).
+• Exportação offline: cifras ChordPro (.cho), folhas PDF A4 imprimíveis com diagramas e clipes WAV A-B lentos ou transpostos.
+
+RECURSOS NATIVOS ANDROID
+• Controles na tela de bloqueio e notificação (MediaSession): volte para A, toque/pause ou reduza a velocidade em -5% sem soltar o instrumento.
+• Alvo de compartilhamento de áudio: abra arquivos audio/* diretamente de Arquivos ou gravadores no Looper A-B.
+• Widget Glance na tela inicial: sequência de prática, minutos totais, última nota afinada e atalhos rápidos.
+• Atalhos de app: acesso direto ao Afinador, Metrônomo e Looper A-B.
+
+PRIVACIDADE E CÓDIGO ABERTO
+• Zero permissão de internet (variante FOSS): a versão F-Droid / GitHub não solicita permissão INTERNET.
+• Zero anúncios e zero rastreadores: sem SDKs de anúncios ou telemetria.
+• Código aberto (Apache-2.0): Kotlin e Jetpack Compose nos temas Papel Marfim (claro) e Baquelite (escuro).

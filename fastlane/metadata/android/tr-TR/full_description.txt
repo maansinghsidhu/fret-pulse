@@ -1,0 +1,26 @@
+Enstrüman çalışmak için reklamsız, çevrimdışı çalışan bir müzik yavaşlatıcı ve A-B döngü oynatıcısı mı arıyorsunuz? FretPulse; hassas kromatik strob akort cihazını, kaymasız dokunsal metronomu, sınırsız A-B döngü oynatıcısını ve cihaz içi akor algılayıcıyı tek bir cep lutiye tezgâhında birleştirir.
+
+Şarkıları çevrimdışı transpoze edin, zor soloları perde bozulması olmadan 0,35x hıza kadar yavaşlatın ve ödeme duvarları veya %25 parça kesintileri olmadan tam doğrulukla akort yapın.
+
+ÜCRETSİZ ÇALIŞMA TEZGÂHI (%100 ÇEVRİMDIŞI)
+• Sent-Altı YIN/MPM Kromatik ve Strob Akort Cihazı: Gitar, Bas, Ukulele ve Keman için Drop-D, DADGAD, Open-G ve özel akort düzenleriyle, osiloskop ibresi ve zümrüt yeşili strob kilidiyle.
+• Kaymasız Dokunsal Tap-Tempo Metronomu: Özelleştirilebilir vuruş vurguları, alt bölümler (dörtlük, sekizlik, üçleme, onaltılık) ve 5/4, 6/8, 7/8, 9/8, 12/8 gibi aksak ölçüler.
+• Sınırsız A-B Döngüleyici ve WSOLA Zaman Esnetme: Yerel perde korumalı hız ayarı (0,35x–1,5x) ve +/-12 yarım ton transpoz ile süre sınırı olmadan.
+• Etkileşimli Dalga Formu ve Ön Ayarlar: Dokunsal A-B işaretçileri ve Room ile yerel kaydedilen şarkı ön ayarları.
+
+PRO CİHAZ İÇİ DSP LABORATUVARI (BULUT GEREKTİRMEZ)
+• Çevrimdışı Akor, Ton ve BPM Algılayıcı: Yerel FFT kromagram + Viterbi çıkarıcı ile gitar, ukulele ve piyano diyagramları ve akıllı kapo önerisi.
+• HPSS Odak İzolatörü: Vokal, solo gitar veya bası çevrimdışı izole etmek ya da bastırmak için yerel harmonik/vurmalı ayrıştırma.
+• Aşamalı Hız Rampası Eğitmeni: Elleriniz enstrümandayken her N döngüde tempoyu otomatik artırın (örn. %65\'ten %100\'e +5% adımlarla).
+• Çevrimdışı Dışa Aktarım: ChordPro (.cho), akor diyagramlı yazdırılabilir A4 PDF çalışma sayfaları ve yavaşlatılmış/transpoze A-B WAV klipleri.
+
+YEREL ANDROID ÖZELLİKLERİ
+• Kilit Ekranı ve Bildirim Kontrolleri (MediaSession): Eller serbest şekilde A\'ya atlayın, oynatın/duraklatın veya hızı -%5 düşürün.
+• Doğrudan Ses Paylaşım Hedefi: audio/* dosyalarını doğrudan Dosyalar veya ses kayıtlarından A-B Döngüleyiciye açın.
+• Jetpack Glance Ana Ekran Widget\'ı: Çalışma serisi, toplam dakika, son akort edilen nota ve hızlı kısayollar.
+• Uygulama Kısayolları: Doğrudan Akort, Metronom veya A-B Döngüleyiciye atlayın.
+
+GİZLİLİK VE AÇIK KAYNAK GARANTİSİ
+• İnternet İzni Yok (FOSS Sürümü): F-Droid / GitHub sürümü INTERNET izni istemez.
+• Reklamsız ve İzleyicisiz: Reklam SDK\'sı, analitik telemetri veya zorunlu kayıt yok.
+• Açık Kaynak (Apache-2.0): Fildişi Kâğıt açık ve Bakalit koyu temalı Kotlin & Jetpack Compose kodu.

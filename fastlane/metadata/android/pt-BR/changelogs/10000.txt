@@ -1,0 +1,6 @@
+Lançamento inicial (v1.0.0) do FretPulse:
+• Afinador cromático e estroboscópico YIN/MPM sub-cent com osciloscópio e afinações alternativas
+• Metrônomo háptico sem deriva com compassos ímpares (5/4, 7/8, 9/8, 12/8) e subdivisões
+• Looper A-B offline ilimitado com WSOLA (0,35x–1,5x) e transposição +/-12 semitons
+• Detector DSP de acordes/BPM, isolador HPSS, rampa de velocidade e exportação ChordPro/PDF/WAV
+• Controles MediaSession, Share Target audio/* e widget Glance

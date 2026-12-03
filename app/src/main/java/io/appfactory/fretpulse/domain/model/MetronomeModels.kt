@@ -1,5 +1,8 @@
 package io.appfactory.fretpulse.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.fretpulse.R
+
 enum class TimeSignature(val label: String, val beatsPerBar: Int, val noteValue: Int) {
     TWO_FOUR("2/4", 2, 4),
     THREE_FOUR("3/4", 3, 4),
@@ -33,6 +36,16 @@ enum class BeatAccent {
     NORMAL,
     MUTE,
     ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                ACCENT -> R.string.beat_accent_accent
+                MEDIUM -> R.string.beat_accent_medium
+                NORMAL -> R.string.beat_accent_normal
+                MUTE -> R.string.beat_accent_mute
+            }
 
     fun next(): BeatAccent = when (this) {
         ACCENT -> MEDIUM

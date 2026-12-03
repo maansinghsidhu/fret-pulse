@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FretPulse</string>
+    <string name="shortcut_tuner">Accordeur chromatique</string>
+    <string name="shortcut_metronome">Métronome Tap</string>
+    <string name="shortcut_looper">Boucle A-B</string>
+    <string name="widget_description">Série de pratique, minutes totales, dernière note accordée et accès rapide à l\'Accordeur ou à la Boucle A-B.</string>
+
+    <!-- Navigation -->
+    <string name="nav_tuner">Accordeur</string>
+    <string name="nav_tuner_cd">Accordeur d\'instrument</string>
+    <string name="nav_metronome">Pulso</string>
+    <string name="nav_metronome_cd">Métronome Tap Tempo</string>
+    <string name="nav_looper">Boucleur</string>
+    <string name="nav_looper_cd">Boucleur A-B et Labo d\'accords</string>
+    <string name="nav_settings">Établi</string>
+    <string name="nav_settings_cd">Paramètres de l\'établi et formule</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="pro_badge">PRO</string>
+    <string name="pro_try_button">Essayer Pro</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_play">Lire</string>
+    <string name="action_pause">Pause</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Langue du système</string>
+    <string name="settings_language_title">Langue</string>
+    <string name="settings_language_change">Modifier</string>
+    <string name="settings_language_dialog_title">Choisir la langue</string>
+
+    <!-- Domain: Instruments & Tunings -->
+    <string name="instrument_guitar">Guitare</string>
+    <string name="instrument_bass">Basse</string>
+    <string name="instrument_ukulele">Ukulélé</string>
+    <string name="instrument_violin">Violon</string>
+    <string name="instrument_custom">Personnalisé</string>
+    <string name="voicing_piano">Piano</string>
+
+    <string name="tuning_chromatic">Chromatique</string>
+    <string name="tuning_guitar_standard">Guitare standard</string>
+    <string name="tuning_guitar_drop_d">Drop D</string>
+    <string name="tuning_guitar_dadgad">DADGAD</string>
+    <string name="tuning_guitar_open_g">Sol ouvert (Open G)</string>
+    <string name="tuning_guitar_half_down">Demi-ton plus bas</string>
+    <string name="tuning_bass_4_std">Basse 4 cordes</string>
+    <string name="tuning_bass_5_std">Basse 5 cordes</string>
+    <string name="tuning_ukulele_std">Ukulélé standard</string>
+    <string name="tuning_violin_std">Violon standard</string>
+
+    <!-- Domain: Metronome, Focus & Chords -->
+    <string name="beat_accent_accent">Accent</string>
+    <string name="beat_accent_medium">Moyen</string>
+    <string name="beat_accent_normal">Normal</string>
+    <string name="beat_accent_mute">Muet</string>
+
+    <string name="focus_full_mix_label">Mix complet</string>
+    <string name="focus_center_solo_label">Solo central</string>
+    <string name="focus_backing_track_label">Accompagnement (-Solo)</string>
+    <string name="focus_harmonic_solo_label">Harmonique (HPSS)</string>
+    <string name="focus_percussive_solo_label">Percussif (HPSS)</string>
+    <string name="focus_bass_focus_label">Basse (&lt;260 Hz)</string>
+
+    <string name="chord_quality_major">Majeur</string>
+    <string name="chord_quality_minor">Mineur</string>
+    <string name="chord_quality_dom7">7e de dominante</string>
+    <string name="chord_quality_min7">Mineur 7e</string>
+    <string name="chord_quality_maj7">Majeur 7e</string>
+    <string name="chord_quality_sus4">Suspendu 4</string>
+    <string name="chord_quality_dim">Diminué</string>
+
+    <!-- Domain: Theme & Tier -->
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Papier ivoire</string>
+    <string name="theme_dark">Bakélite</string>
+
+    <string name="entitlement_default_free">Édition gratuite</string>
+    <string name="entitlement_local_preview">Aperçu Pro local</string>
+    <string name="entitlement_play_billing">Google Play Pro</string>
+
+    <!-- Tuner Screen -->
+    <string name="tuner_title">Accordeur de luthier</string>
+    <string name="tuner_subtitle">Analyseur stroboscopique et de hauteur YIN sub-cent</string>
+    <string name="tuner_a4_decrease_cd">Diminuer la fréquence de référence La4</string>
+    <string name="tuner_a4_label_format">A4=%1$d Hz</string>
+    <string name="tuner_a4_increase_cd">Augmenter la fréquence de référence La4</string>
+    <string name="tuner_strobe">Strobo</string>
+    <string name="tuner_delete_cd_format">Supprimer %1$s</string>
+    <string name="tuner_custom_button">Perso</string>
+    <string name="tuner_prompt_idle">Pincez une corde ou touchez le banc tonal</string>
+    <string name="tuner_lock_in_tune_format">ACCORDÉ (%1$s)</string>
+    <string name="tuner_status_flat">BAS — Tendre</string>
+    <string name="tuner_status_sharp">HAUT — Détendre</string>
+    <string name="tuner_pegs_title">Chevilles de référence</string>
+    <string name="tuner_pegs_hint">Touchez pour écouter la note</string>
+    <string name="tuner_peg_cd_format">Corde %1$d, %2$s, %3$d hertz</string>
+    <string name="tuner_hz_format">%1$d Hz</string>
+    <string name="tuner_mic_stop">Arrêter le micro en direct</string>
+    <string name="tuner_mic_start">Démarrer le micro en direct</string>
+    <string name="tuner_calibrator_title">Calibrateur d\'établi (Tester aiguille et verrouillage strobo)</string>
+    <string name="tuner_test_flat">-15¢ Bas</string>
+    <string name="tuner_test_lock">0¢ Juste</string>
+    <string name="tuner_test_sharp">+15¢ Haut</string>
+    <string name="tuner_dialog_title">Nouvel accordage personnalisé</string>
+    <string name="tuner_dialog_name_label">Nom de l\'accordage</string>
+    <string name="tuner_dialog_notes_label">4-12 notes CSV (ex. D2,A2,D3,F#3,A3,D4)</string>
+    <string name="tuner_dialog_save">Enregistrer l\'accordage</string>
+    <string name="tuner_cents_format">%1$+.1f ¢</string>
+    <string name="tuner_cents_zero">0.0 ¢</string>
+    <string name="tuner_freq_format">%1$.2f Hz</string>
+    <string name="tuner_freq_idle">--.-- Hz</string>
+    <string name="tuner_semantics_reading_format">Lecture accordeur %1$s, %2$s cents, %3$s hertz</string>
+    <string name="tuner_semantics_idle">Accordeur en attente d\'un signal d\'instrument</string>
+    <string name="tuner_status_mic_denied">Autorisation micro refusée — activez le micro dans les Paramètres Android ou utilisez les chevilles de référence.</string>
+    <string name="tuner_status_saved_format">Accordage enregistré \"%1$s\"</string>
+    <string name="tuner_status_invalid_notes">Notes d\'accordage personnalisé invalides</string>
+
+    <!-- Metronome Screen -->
+    <string name="metronome_title">Métronome Pulse</string>
+    <string name="metronome_subtitle">Horloge PCM sans dérive avec mesures asymétriques et accents haptiques</string>
+    <string name="metronome_tap_pad_cd">Zone Tap Tempo</string>
+    <string name="metronome_tap_tempo">TAP TEMPO</string>
+    <string name="metronome_tap_count_format">%1$d frappes</string>
+    <string name="metronome_stop_pulse">ARRÊTER</string>
+    <string name="metronome_start_pulse">DÉMARRER</string>
+    <string name="metronome_sound_on">Clic audio activé</string>
+    <string name="metronome_sound_muted">Muet</string>
+    <string name="metronome_haptics_on">Impulsion haptique activée</string>
+    <string name="metronome_haptics_off">Haptique désactivée</string>
+    <string name="metronome_beat_accents_title">Accents de temps (Toucher pour changer)</string>
+    <string name="metronome_beat_active_format">Temps %1$d</string>
+    <string name="metronome_ready">Prêt</string>
+    <string name="metronome_beat_accent_cd_format">Temps %1$d accent %2$s</string>
+    <string name="metronome_tempo_slider_cd_format">Curseur de tempo %1$d BPM</string>
+    <string name="metronome_meter_label">Mesure</string>
+    <string name="metronome_subdivision_label">Subdivision</string>
+    <string name="metronome_bpm_subtitle_format">BPM · %1$s (%2$s)</string>
+    <string name="metronome_decrease_5_cd">Diminuer le tempo de 5 BPM</string>
+    <string name="metronome_increase_5_cd">Augmenter le tempo de 5 BPM</string>
+    <string name="metronome_decrease_1_cd">Diminuer le tempo de 1 BPM</string>
+    <string name="metronome_increase_1_cd">Augmenter le tempo de 1 BPM</string>
+
+    <!-- Looper Screen -->
+    <string name="looper_title">Boucleur de pratique A-B</string>
+    <string name="looper_subtitle">Ralentisseur hors ligne illimité et labo d\'accords</string>
+    <string name="looper_import_short">Importer</string>
+    <string name="looper_import_audio">Importer l\'audio</string>
+    <string name="looper_loading_tracks">Préparation des pistes acoustiques hors ligne...</string>
+    <string name="looper_empty_title">Aucune piste audio chargée</string>
+    <string name="looper_empty_body">Importez tout fichier local WAV, MP3, M4A, FLAC ou OGG pour boucler en A-B hors ligne sans limite.</string>
+    <string name="looper_delete_song_cd_format">Supprimer %1$s</string>
+    <string name="looper_set_a">Point A</string>
+    <string name="looper_set_b">Point B</string>
+    <string name="looper_full_track">Piste entière</string>
+    <string name="looper_jump_a">Aller à A</string>
+    <string name="looper_pause">Pause</string>
+    <string name="looper_play_loop">Lire la boucle</string>
+    <string name="looper_mode_loop">Boucle</string>
+    <string name="looper_mode_once">Une fois</string>
+    <string name="looper_wsola_tempo">Tempo WSOLA</string>
+    <string name="looper_speed_readout_format">%1$.2fx (%2$d%%)</string>
+    <string name="looper_speed_down_cd">Ralentir de 5 pour cent</string>
+    <string name="looper_speed_up_cd">Accélérer de 5 pour cent</string>
+    <string name="looper_pitch_transpose">Transposition tonale</string>
+    <string name="looper_transpose_down_cd">Transposer d\'un demi-ton vers le bas</string>
+    <string name="looper_transpose_up_cd">Transposer d\'un demi-ton vers le haut</string>
+    <string name="looper_transpose_reset_cd">Réinitialiser la transposition</string>
+    <string name="looper_transpose_value_format">%1$d st</string>
+    <string name="looper_transpose_pos_format">+%1$d st</string>
+    <string name="looper_chord_lab_title">Labo DSP accords, tonalité et BPM</string>
+    <string name="looper_analyzing">Analyse...</string>
+    <string name="looper_analyze">Analyser</string>
+    <string name="looper_chord_unlock_title">Extracteur d\'accords et capodastre par chromagramme</string>
+    <string name="looper_chord_unlock_desc">Détectez accords, tonalité, BPM, capodastre intelligent et doigtés hors ligne.</string>
+    <string name="looper_chip_bpm">BPM</string>
+    <string name="looper_chip_key">TONALITÉ</string>
+    <string name="looper_chip_capo">CAPO</string>
+    <string name="looper_capo_open">À vide</string>
+    <string name="looper_capo_fret_format">Case %1$d</string>
+    <string name="looper_smart_capo_format">Capo intelligent : %1$s</string>
+    <string name="looper_capo_none">Sans capo</string>
+    <string name="looper_capo_open_format">Sans capo · À vide (%1$s)</string>
+    <string name="looper_capo_fret_summary_format">Capo %1$d (%2$s)</string>
+    <string name="looper_focus_ramp_title">Isolateur HPSS et rampe de vitesse</string>
+    <string name="looper_focus_unlock_title">Isolateur de focus et entraîneur progressif</string>
+    <string name="looper_focus_unlock_desc">Isolez ou atténuez voix, batterie ou basse par HPSS local et accélérez automatiquement.</string>
+    <string name="looper_separating_stems">Séparation des pistes harmoniques/percussives hors ligne...</string>
+    <string name="looper_speed_ramp_title">Entraîneur de vitesse progressif</string>
+    <string name="looper_speed_ramp_format">%1$d%% → %2$d%% (+%3$d%% toutes les %4$d boucles) · Boucle %5$d/%6$d</string>
+    <string name="looper_export_notes_title">Exporter la grille et les notes</string>
+    <string name="looper_export_unlock_title">Export ChordPro, fiche PDF et boucle WAV</string>
+    <string name="looper_export_unlock_desc">Exportez des fiches imprimables et des extraits WAV A-B ralentis ou transposés.</string>
+    <string name="looper_preset_title_label">Titre du préréglage</string>
+    <string name="looper_notes_label">Notes de pratique / rappels de doigtés</string>
+    <string name="looper_save_preset">Enregistrer le préréglage</string>
+    <string name="looper_export_cho">.cho</string>
+    <string name="looper_export_pdf">PDF</string>
+    <string name="looper_export_wav">Boucle WAV</string>
+    <string name="looper_waveform_cd">Forme d\'onde audio interactive avec marqueurs A-B</string>
+    <string name="looper_jump_chord_cd_format">Aller à l\'accord %1$s à %2$s</string>
+    <string name="looper_piano_keys_format">Touches : %1$s</string>
+    <string name="looper_fret_pos_format">Case %1$d · %2$s</string>
+    <string name="looper_open_pos_format">Pos. ouverte · %1$s</string>
+    <string name="looper_fretted_diagram_cd_format">Diagramme d\'accord de %1$s pour %2$s</string>
+    <string name="looper_piano_diagram_cd_format">Diagramme de clavier de piano pour %1$s : %2$s</string>
+    <string name="looper_status_loaded_format">Chargé \"%1$s\" (boucle hors ligne prête)</string>
+    <string name="looper_status_decode_failed">Impossible de décoder le fichier audio sélectionné.</string>
+    <string name="looper_status_focus_pro">L\'isolateur de focus (HPSS / Mid-Side) est Pro. Touchez Essayer Pro !</string>
+    <string name="looper_status_chord_pro">L\'extracteur d\'accords/BPM local est Pro. Touchez Essayer Pro !</string>
+    <string name="looper_status_analysis_format">Détecté : %1$d BPM · %2$s · %3$s</string>
+    <string name="looper_status_ramp_pro">L\'entraîneur progressif est Pro. Touchez Essayer Pro !</string>
+    <string name="looper_status_saved_preset">Préréglage enregistré</string>
+    <string name="looper_status_export_pro">L\'exportation de fiches et d\'extraits est Pro. Touchez Essayer Pro !</string>
+    <string name="looper_status_audio_not_loaded">Audio non chargé</string>
+    <string name="looper_status_share_title_format">Partager %1$s</string>
+    <string name="looper_status_exported_format">Exporté %1$s</string>
+    <string name="looper_status_pro_enabled">Aperçu Pro activé</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Paramètres de l\'établi</string>
+    <string name="settings_workspace_format">%1$s · Espace %2$s</string>
+    <string name="settings_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="settings_channel_play">Google Play</string>
+    <string name="settings_tier_title">Aperçu de formule FretPulse</string>
+    <string name="settings_tier_billing_live">Play Billing</string>
+    <string name="settings_tier_preview_mode">Mode aperçu</string>
+    <string name="settings_tier_free_name">GRATUIT</string>
+    <string name="settings_tier_pro_name">PRO</string>
+    <string name="settings_tier_desc_format">Actif : %1$s (%2$s). Gratuit inclut Accordeur, Métronome et Boucleur A-B hors ligne illimités ; Pro débloque extracteur d\'accords/BPM, isolateur HPSS, rampe et exports PDF/WAV.</string>
+    <string name="settings_tier_free_chip">Formule GRATUITE</string>
+    <string name="settings_tier_pro_chip">Aperçu PRO</string>
+    <string name="settings_stats_title">Série de pratique</string>
+    <string name="settings_stats_add_10m">Session +10m</string>
+    <string name="settings_stat_streak">SÉRIE</string>
+    <string name="settings_stat_best">RECORD</string>
+    <string name="settings_stat_minutes">MINUTES</string>
+    <string name="settings_stat_tuned">ACCORDÉ</string>
+    <string name="settings_stat_days_format">%1$dj</string>
+    <string name="settings_stat_minutes_format">%1$dm</string>
+    <string name="settings_appearance_title">Thème et calibration</string>
+    <string name="settings_dynamic_color_title">Couleur dynamique Material You</string>
+    <string name="settings_dynamic_color_desc">Désactivé par défaut pour préserver la palette Ambre et Émeraude</string>
+    <string name="settings_strobe_title">Analyseur stroboscopique</string>
+    <string name="settings_strobe_desc">Anneau harmonique rotatif autour de l\'arc de l\'accordeur</string>
+    <string name="settings_account_title">Compte et maîtrise locale</string>
+    <string name="settings_account_foss_desc" formatted="false">Version 100% open-source FOSS — aucune permission réseau, aucun SDK Google/Firebase.</string>
+    <string name="settings_export_json">Exporter JSON</string>
+    <string name="settings_restore_json">Restaurer JSON</string>
+    <string name="settings_signed_in_format">Connecté : %1$s (%2$s)</string>
+    <string name="settings_last_synced_format">Dernière synchro : %1$s</string>
+    <string name="settings_syncing">Synchronisation...</string>
+    <string name="settings_sync_backup">Synchroniser</string>
+    <string name="settings_sign_out">Se déconnecter</string>
+    <string name="settings_sign_in_desc" formatted="false">Connexion Google optionnelle pour sauvegarde cloud personnelle. L\'app reste 100% hors ligne.</string>
+    <string name="settings_sign_in_cta">Se connecter (Synchro optionnelle)</string>
+    <string name="settings_backup_export_title">Sauvegarde JSON locale</string>
+    <string name="settings_backup_copy">Copier le JSON</string>
+    <string name="settings_backup_clip_label">Sauvegarde JSON FretPulse</string>
+    <string name="settings_backup_import_title">Restaurer sauvegarde JSON</string>
+    <string name="settings_backup_import_label">Collez la sauvegarde JSON FretPulse</string>
+    <string name="settings_backup_restore_cta">Restaurer</string>
+    <string name="settings_status_tier_switched_format">Aperçu basculé sur %1$s</string>
+    <string name="settings_status_signed_out">Déconnecté</string>
+    <string name="settings_status_signed_in_format">Connecté en tant que %1$s</string>
+    <string name="settings_status_sign_in_failed">Connexion annulée ou échouée.</string>
+    <string name="settings_status_synced_format">%1$d morceaux et %2$d accordages synchronisés -> %3$s</string>
+    <string name="settings_status_sync_failed">Échec de la synchronisation cloud.</string>
+    <string name="settings_status_logged_session_format">Session de +%1$d min enregistrée</string>
+    <string name="settings_status_backup_ready_format">Sauvegarde JSON prête (%1$d caractères)</string>
+    <string name="settings_status_restored_format">%1$d élément(s) restauré(s) depuis la sauvegarde</string>
+    <string name="settings_status_invalid_backup">JSON de sauvegarde invalide</string>
+
+    <!-- Widget, Media Notification & PDF Export -->
+    <string name="widget_title">Établi FretPulse</string>
+    <string name="widget_stats_format">%1$dj série · %2$dm pratiqués</string>
+    <string name="widget_last_note_format">Dernière : %1$s</string>
+    <string name="widget_quick_tuner">Accordeur</string>
+    <string name="widget_ab_looper">Boucle A-B</string>
+
+    <string name="media_default_title">Boucle d\'entraînement</string>
+    <string name="media_action_jump_a_long">Aller à A</string>
+    <string name="media_action_speed_down_long" formatted="false">-5% Vitesse</string>
+    <string name="media_artist_speed_format">FretPulse · %1$d%% Vitesse</string>
+    <string name="media_notif_text_format">Boucle A-B · %1$d%% Vitesse</string>
+    <string name="media_channel_name">Contrôles de boucle d\'entraînement</string>
+    <string name="media_channel_desc">Contrôles mains libres sur écran verrouillé et notifications pour boucles A-B</string>
+
+    <string name="pdf_sheet_subtitle">Fiche pratique FretPulse</string>
+    <string name="pdf_meta_line_format">%1$s  |  %2$d BPM  |  %3$s  |  Tonalité : %4$s  |  Capo : %5$d</string>
+    <string name="pdf_loop_line_format">Boucle : %1$s - %2$s  |  Vitesse : %3$d%%  |  Transpo : %4$d st</string>
+    <string name="pdf_section_chords">Grille d\'accords détectés</string>
+    <string name="pdf_empty_chords">Lancez le Labo d\'accords Pro dans FretPulse pour remplir les accords.</string>
+    <string name="pdf_section_voicings">Diagrammes d\'accords guitare</string>
+    <string name="pdf_section_notes">Notes d\'entraînement</string>
+</resources>

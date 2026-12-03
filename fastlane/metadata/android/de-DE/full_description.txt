@@ -1,0 +1,26 @@
+Suchst du einen werbefreien Offline-Slow-Downer mit A-B-Looper zum Üben? FretPulse vereint einen präzisen chromatischen Strobe-Tuner, ein driftfreies Haptik-Metronom, einen unbegrenzten A-B-Audio-Looper und eine lokale Akkorderkennung auf einer digitalen Gitarrenbau-Werkbank.
+
+Transponiere Songs offline, verlangsame schwierige Soli auf 0,35x ohne Klangverfälschung und stimme auf den Sub-Cent genau – ohne Paywalls, Nerv-Dialoge oder 25%-Limits.
+
+UMFANGREICHE KOSTENLOSE WERKBANK (100 % OFFLINE)
+• Sub-Cent YIN/MPM Chromatik- & Strobe-Tuner: Für Gitarre, Bass, Ukulele und Violine inklusive Drop-D, DADGAD, Open-G und eigenen Stimmungen – mit Oszilloskop-Nadel und smaragdgrün einrastendem Strobe-Ring.
+• Driftfreies Haptik-Metronom: Anpassbare Betonungsbalken, Unterteilungen (Viertel, Achtel, Triolen, Sechzehntel) und ungerade Taktarten wie 5/4, 6/8, 7/8, 9/8 und 12/8.
+• Unbegrenzter A-B-Looper & WSOLA-Time-Stretching: Lokale Geschwindigkeitsanpassung (0,35x–1,5x bei stabiler Tonhöhe) und +/-12 Halbtöne Transposition ohne Track-Längenlimit.
+• Interaktive Wellenform & Presets: Scrubbare Wellenform mit haptischen A-B-Markern und lokal gespeicherten Room-Presets.
+
+PRO ON-DEVICE DSP-LABOR (OHNE CLOUD)
+• Offline-Akkord- & BPM-Detektor: Lokales FFT-Chromagramm + Viterbi-Analyse für Akkorde, Tonart und BPM mit Griffbildern für Gitarre, Ukulele & Klavier sowie Kapo-Empfehlung.
+• HPSS-Fokus-Isolator: Harmonisch-perkussive Trennung und Mid-Side/Bandpass-Modi zum Isolieren oder Absenken von Gesang, Lead-Gitarre oder Bass offline.
+• Progressiver Tempo-Rampen-Trainer: Steigert das Tempo automatisch (z. B. 65 % auf 100 % in +5-%-Schritten alle N Loops).
+• Offline-Exporte: ChordPro-Dateien (.cho), druckbare A4-PDF-Übungsblätter mit Diagrammen und verlangsamte/transponierte A-B-WAV-Clips.
+
+NATIVE ANDROID-FUNKTIONEN
+• Sperrbildschirm- & Benachrichtigungssteuerung (MediaSession): Zu A springen, Start/Pause oder -5 % Tempo freihändig bedienen.
+• Audio-Share-Target: Öffne audio/*-Dateien direkt aus dem Dateimanager oder Sprachmemos im Looper.
+• Jetpack Glance Home-Widget: Zeigt Übungsserie, Gesamtminuten, letzten Ton und Direktstarts.
+• App-Shortcuts: Direktsprung zu Tuner, Metronom oder A-B-Looper.
+
+DATENSCHUTZ & OPEN SOURCE
+• Keine Internet-Berechtigung (FOSS-Variante): Der F-Droid-/GitHub-Build fordert kein INTERNET-Recht an.
+• Keine Werbung, keine Tracker: Keine Werbe-SDKs, keine Telemetrie, kein Konto-Zwang.
+• Open Source (Apache-2.0): Auditierbares Kotlin & Jetpack Compose in Elfenbeinpapier-Hell und Bakelit-Dunkel.

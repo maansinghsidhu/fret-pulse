@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -37,10 +38,14 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.export.ChordProFormatter
 import io.appfactory.fretpulse.domain.model.ChordEvent
 import io.appfactory.fretpulse.ui.theme.LocalLuthierTokens
@@ -76,22 +81,24 @@ fun WaveformLooperCanvas(
     modifier: Modifier = Modifier,
 ) {
     val safeDur = durationMs.coerceAtLeast(1L)
-    Column(modifier = modifier.fillMaxWidth()) {
-        WaveformClockHeader(loopStartMs, positionMs, safeDur, loopEndMs)
-        Spacer(modifier = Modifier.height(6.dp))
-        WaveformCanvasBox(
-            peaks = peaks,
-            safeDur = safeDur,
-            positionMs = positionMs,
-            loopStartMs = loopStartMs,
-            loopEndMs = loopEndMs,
-            loopEnabled = loopEnabled,
-            onSeekMs = onSeekMs,
-            onLoopRangeChange = onLoopRangeChange,
-        )
-        if (isPro && chords.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
-            ChordTimelineStrip(chords, positionMs, onChordClick)
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(modifier = modifier.fillMaxWidth()) {
+            WaveformClockHeader(loopStartMs, positionMs, safeDur, loopEndMs)
+            Spacer(modifier = Modifier.height(6.dp))
+            WaveformCanvasBox(
+                peaks = peaks,
+                safeDur = safeDur,
+                positionMs = positionMs,
+                loopStartMs = loopStartMs,
+                loopEndMs = loopEndMs,
+                loopEnabled = loopEnabled,
+                onSeekMs = onSeekMs,
+                onLoopRangeChange = onLoopRangeChange,
+            )
+            if (isPro && chords.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                ChordTimelineStrip(chords, positionMs, onChordClick)
+            }
         }
     }
 }
@@ -136,6 +143,8 @@ private fun WaveformCanvasBox(
     var activeHandle by remember { mutableIntStateOf(0) }
     val activeBarColor = MaterialTheme.colorScheme.onSurface
 
+    val waveformCd = stringResource(R.string.looper_waveform_cd)
+
     Box(
         modifier =
         Modifier
@@ -143,7 +152,7 @@ private fun WaveformCanvasBox(
             .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
-            .semantics { contentDescription = "Interactive audio waveform with A-B loop markers" },
+            .semantics { contentDescription = waveformCd },
     ) {
         Canvas(
             modifier =
@@ -277,6 +286,7 @@ private fun ChordTimelineStrip(chords: List<ChordEvent>, positionMs: Long, onCho
             val chipBorder =
                 if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
             val clockLabel = ChordProFormatter.formatClock(chord.startMs)
+            val jumpCd = stringResource(R.string.looper_jump_chord_cd_format, chord.symbol, clockLabel)
             Column(
                 modifier =
                 Modifier
@@ -284,7 +294,7 @@ private fun ChordTimelineStrip(chords: List<ChordEvent>, positionMs: Long, onCho
                     .clip(RoundedCornerShape(8.dp))
                     .background(chipBg)
                     .border(1.dp, chipBorder, RoundedCornerShape(8.dp))
-                    .semantics { contentDescription = "Jump to chord ${chord.symbol} at $clockLabel" }
+                    .semantics { contentDescription = jumpCd }
                     .clickable { onChordClick(chord) }
                     .padding(horizontal = 12.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

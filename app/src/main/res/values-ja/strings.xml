@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">フレットパルス</string>
+    <string name="shortcut_tuner">クロマチックチューナー</string>
+    <string name="shortcut_metronome">タップメトロノーム</string>
+    <string name="shortcut_looper">A-Bルーパー</string>
+    <string name="widget_description">練習連続日数、累計時間、最後に合わせた音程を表示し、チューナーやA-Bルーパーをワンタップ起動。</string>
+
+    <!-- Navigation -->
+    <string name="nav_tuner">チューナー</string>
+    <string name="nav_tuner_cd">楽器チューナー</string>
+    <string name="nav_metronome">パルス</string>
+    <string name="nav_metronome_cd">タップテンポ・メトロノーム</string>
+    <string name="nav_looper">ルーパー</string>
+    <string name="nav_looper_cd">A-Bルーパーとコード解析</string>
+    <string name="nav_settings">ベンチ</string>
+    <string name="nav_settings_cd">ベンチ設定とプラン</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="pro_badge">PRO</string>
+    <string name="pro_try_button">Proを試す</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_play">再生</string>
+    <string name="action_pause">一時停止</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">システム既定</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Domain: Instruments & Tunings -->
+    <string name="instrument_guitar">ギター</string>
+    <string name="instrument_bass">ベース</string>
+    <string name="instrument_ukulele">ウクレレ</string>
+    <string name="instrument_violin">バイオリン</string>
+    <string name="instrument_custom">カスタム</string>
+    <string name="voicing_piano">ピアノ</string>
+
+    <string name="tuning_chromatic">クロマチック</string>
+    <string name="tuning_guitar_standard">ギター標準</string>
+    <string name="tuning_guitar_drop_d">ドロップD</string>
+    <string name="tuning_guitar_dadgad">DADGAD</string>
+    <string name="tuning_guitar_open_g">オープンG</string>
+    <string name="tuning_guitar_half_down">半音下げ</string>
+    <string name="tuning_bass_4_std">4弦ベース</string>
+    <string name="tuning_bass_5_std">5弦ベース</string>
+    <string name="tuning_ukulele_std">ウクレレ標準</string>
+    <string name="tuning_violin_std">バイオリン標準</string>
+
+    <!-- Domain: Metronome, Focus & Chords -->
+    <string name="beat_accent_accent">強拍</string>
+    <string name="beat_accent_medium">中拍</string>
+    <string name="beat_accent_normal">通常</string>
+    <string name="beat_accent_mute">ミュート</string>
+
+    <string name="focus_full_mix_label">フルミックス</string>
+    <string name="focus_center_solo_label">センター抽出</string>
+    <string name="focus_backing_track_label">バッキング (-リード)</string>
+    <string name="focus_harmonic_solo_label">ハーモニック (HPSS)</string>
+    <string name="focus_percussive_solo_label">パーカッシブ (HPSS)</string>
+    <string name="focus_bass_focus_label">ベース (&lt;260 Hz)</string>
+
+    <string name="chord_quality_major">メジャー</string>
+    <string name="chord_quality_minor">マイナー</string>
+    <string name="chord_quality_dom7">ドミナント7th</string>
+    <string name="chord_quality_min7">マイナー7th</string>
+    <string name="chord_quality_maj7">メジャー7th</string>
+    <string name="chord_quality_sus4">サスフォー</string>
+    <string name="chord_quality_dim">ディミニッシュ</string>
+
+    <!-- Domain: Theme & Tier -->
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ペーパーアイボリー</string>
+    <string name="theme_dark">ベークライト</string>
+
+    <string name="entitlement_default_free">無料版</string>
+    <string name="entitlement_local_preview">ローカルProプレビュー</string>
+    <string name="entitlement_play_billing">Google Play Pro</string>
+
+    <!-- Tuner Screen -->
+    <string name="tuner_title">ルシアーチューナー</string>
+    <string name="tuner_subtitle">サブセント精度 YIN ピッチ &amp; ストロボ解析</string>
+    <string name="tuner_a4_decrease_cd">A4基準周波数を下げる</string>
+    <string name="tuner_a4_label_format">A4=%1$d Hz</string>
+    <string name="tuner_a4_increase_cd">A4基準周波数を上げる</string>
+    <string name="tuner_strobe">ストロボ</string>
+    <string name="tuner_delete_cd_format">%1$s を削除</string>
+    <string name="tuner_custom_button">カスタム</string>
+    <string name="tuner_prompt_idle">弦を弾くかトーンベンチをタップ</string>
+    <string name="tuner_lock_in_tune_format">合致ロック (%1$s)</string>
+    <string name="tuner_status_flat">低い — 締める</string>
+    <string name="tuner_status_sharp">高い — 緩める</string>
+    <string name="tuner_pegs_title">基準音ペグ</string>
+    <string name="tuner_pegs_hint">タップで基準音を再生</string>
+    <string name="tuner_peg_cd_format">%1$d弦、%2$s、%3$d ヘルツ</string>
+    <string name="tuner_hz_format">%1$d Hz</string>
+    <string name="tuner_mic_stop">ライブマイクを停止</string>
+    <string name="tuner_mic_start">ライブマイクを開始</string>
+    <string name="tuner_calibrator_title">ベンチ校正（針とストロボロックのテスト）</string>
+    <string name="tuner_test_flat">-15¢ 低い</string>
+    <string name="tuner_test_lock">0¢ 合致</string>
+    <string name="tuner_test_sharp">+15¢ 高い</string>
+    <string name="tuner_dialog_title">新規カスタムチューニング</string>
+    <string name="tuner_dialog_name_label">チューニング名</string>
+    <string name="tuner_dialog_notes_label">4〜12音のCSV（例: D2,A2,D3,F#3,A3,D4）</string>
+    <string name="tuner_dialog_save">チューニングを保存</string>
+    <string name="tuner_cents_format">%1$+.1f ¢</string>
+    <string name="tuner_cents_zero">0.0 ¢</string>
+    <string name="tuner_freq_format">%1$.2f Hz</string>
+    <string name="tuner_freq_idle">--.-- Hz</string>
+    <string name="tuner_semantics_reading_format">チューナー計測 %1$s、%2$s セント、%3$s ヘルツ</string>
+    <string name="tuner_semantics_idle">チューナー待機中、楽器の音を入力してください</string>
+    <string name="tuner_status_mic_denied">マイク権限が拒否されました — Android設定でマイクを有効にするか、基準音ペグをお使いください。</string>
+    <string name="tuner_status_saved_format">チューニング \"%1$s\" を保存しました</string>
+    <string name="tuner_status_invalid_notes">カスタムチューニングの音名が不正です</string>
+
+    <!-- Metronome Screen -->
+    <string name="metronome_title">パルスメトロノーム</string>
+    <string name="metronome_subtitle">変拍子・触覚アクセント対応のゼロドリフト PCM クロック</string>
+    <string name="metronome_tap_pad_cd">タップテンポパッド</string>
+    <string name="metronome_tap_tempo">タップテンポ</string>
+    <string name="metronome_tap_count_format">%1$d 回</string>
+    <string name="metronome_stop_pulse">パルス停止</string>
+    <string name="metronome_start_pulse">パルス開始</string>
+    <string name="metronome_sound_on">クリック音オン</string>
+    <string name="metronome_sound_muted">消音</string>
+    <string name="metronome_haptics_on">振動パルスオン</string>
+    <string name="metronome_haptics_off">振動オフ</string>
+    <string name="metronome_beat_accents_title">拍アクセント（タップで切替）</string>
+    <string name="metronome_beat_active_format">第 %1$d 拍</string>
+    <string name="metronome_ready">待機中</string>
+    <string name="metronome_beat_accent_cd_format">第%1$d拍 アクセント %2$s</string>
+    <string name="metronome_tempo_slider_cd_format">テンポスライダー %1$d BPM</string>
+    <string name="metronome_meter_label">拍子</string>
+    <string name="metronome_subdivision_label">分割</string>
+    <string name="metronome_bpm_subtitle_format">BPM · %1$s (%2$s)</string>
+    <string name="metronome_decrease_5_cd">テンポを5 BPM下げる</string>
+    <string name="metronome_increase_5_cd">テンポを5 BPM上げる</string>
+    <string name="metronome_decrease_1_cd">テンポを1 BPM下げる</string>
+    <string name="metronome_increase_1_cd">テンポを1 BPM上げる</string>
+
+    <!-- Looper Screen -->
+    <string name="looper_title">A-B 練習ルーパー</string>
+    <string name="looper_subtitle">時間無制限のオフライン減速＆コード解析ラボ</string>
+    <string name="looper_import_short">読込</string>
+    <string name="looper_import_audio">音声を読込</string>
+    <string name="looper_loading_tracks">オフライン練習トラックを準備中...</string>
+    <string name="looper_empty_title">トラックが読み込まれていません</string>
+    <string name="looper_empty_body">WAV・MP3・M4A・FLAC・OGGを読み込んで無制限にオフラインA-Bループ練習ができます。</string>
+    <string name="looper_delete_song_cd_format">%1$s を削除</string>
+    <string name="looper_set_a">Aを設定</string>
+    <string name="looper_set_b">Bを設定</string>
+    <string name="looper_full_track">全編</string>
+    <string name="looper_jump_a">Aへ戻る</string>
+    <string name="looper_pause">一時停止</string>
+    <string name="looper_play_loop">ループ再生</string>
+    <string name="looper_mode_loop">ループ</string>
+    <string name="looper_mode_once">1回のみ</string>
+    <string name="looper_wsola_tempo">WSOLA テンポ</string>
+    <string name="looper_speed_readout_format">%1$.2fx (%2$d%%)</string>
+    <string name="looper_speed_down_cd">速度を5パーセント下げる</string>
+    <string name="looper_speed_up_cd">速度を5パーセント上げる</string>
+    <string name="looper_pitch_transpose">ピッチ移調</string>
+    <string name="looper_transpose_down_cd">半音1つ下げる</string>
+    <string name="looper_transpose_up_cd">半音1つ上げる</string>
+    <string name="looper_transpose_reset_cd">移調をリセット</string>
+    <string name="looper_transpose_value_format">%1$d 半音</string>
+    <string name="looper_transpose_pos_format">+%1$d 半音</string>
+    <string name="looper_chord_lab_title">DSP コード・キー・BPM 解析</string>
+    <string name="looper_analyzing">解析中...</string>
+    <string name="looper_analyze">解析</string>
+    <string name="looper_chord_unlock_title">クロマグラム コード＆カポ抽出</string>
+    <string name="looper_chord_unlock_desc">コード・調・BPM・推奨カポ・押さえ方をオフライン自動解析。</string>
+    <string name="looper_chip_bpm">BPM</string>
+    <string name="looper_chip_key">キー</string>
+    <string name="looper_chip_capo">カポ</string>
+    <string name="looper_capo_open">開放</string>
+    <string name="looper_capo_fret_format">%1$dフレット</string>
+    <string name="looper_smart_capo_format">スマートカポ: %1$s</string>
+    <string name="looper_capo_none">カポなし</string>
+    <string name="looper_capo_open_format">カポなし · 開放 (%1$s)</string>
+    <string name="looper_capo_fret_summary_format">カポ %1$d (%2$s)</string>
+    <string name="looper_focus_ramp_title">HPSS パート分離＆スピードランプ</string>
+    <string name="looper_focus_unlock_title">フォーカス分離＆段階加速トレーナー</string>
+    <string name="looper_focus_unlock_desc">端末内HPSSでボーカル/ドラム/ベースを抽出・抑制し、自動で速度を段階アップ。</string>
+    <string name="looper_separating_stems">オフラインで調和音・打楽器成分を分離中...</string>
+    <string name="looper_speed_ramp_title">段階的スピードランプ・トレーナー</string>
+    <string name="looper_speed_ramp_format">%1$d%% → %2$d%% (%4$dループごとに+%3$d%%) · ループ %5$d/%6$d</string>
+    <string name="looper_export_notes_title">譜面書き出し＆練習メモ</string>
+    <string name="looper_export_unlock_title">ChordPro・PDF譜面・WAVループ書出</string>
+    <string name="looper_export_unlock_desc">印刷用練習譜面や減速・移調済みA-B区間WAVをオフライン書き出し。</string>
+    <string name="looper_preset_title_label">プリセット名</string>
+    <string name="looper_notes_label">練習メモ / 運指の備忘録</string>
+    <string name="looper_save_preset">練習プリセットを保存</string>
+    <string name="looper_export_cho">.cho</string>
+    <string name="looper_export_pdf">PDF</string>
+    <string name="looper_export_wav">WAVループ</string>
+    <string name="looper_waveform_cd">A-Bループマーカー付きインタラクティブ波形</string>
+    <string name="looper_jump_chord_cd_format">%2$s のコード %1$s へ移動</string>
+    <string name="looper_piano_keys_format">構成音: %1$s</string>
+    <string name="looper_fret_pos_format">%1$dフレット · %2$s</string>
+    <string name="looper_open_pos_format">開放弦 · %1$s</string>
+    <string name="looper_fretted_diagram_cd_format">%2$s の %1$s コード図</string>
+    <string name="looper_piano_diagram_cd_format">%1$s のピアノ鍵盤図: %2$s</string>
+    <string name="looper_status_loaded_format">\"%1$s\" を読み込みました（オフラインループ準備完了）</string>
+    <string name="looper_status_decode_failed">選択した音声ファイルをデコードできませんでした。</string>
+    <string name="looper_status_focus_pro">フォーカス分離（HPSS / Mid-Side）は Pro 機能です。「Proを試す」をタップしてください。</string>
+    <string name="looper_status_chord_pro">端末内クロマグラム コード/BPM解析は Pro 機能です。「Proを試す」をタップしてください。</string>
+    <string name="looper_status_analysis_format">解析結果: %1$d BPM · %2$s · %3$s</string>
+    <string name="looper_status_ramp_pro">段階的スピードランプは Pro 機能です。「Proを試す」をタップしてください。</string>
+    <string name="looper_status_saved_preset">練習プリセットを保存しました</string>
+    <string name="looper_status_export_pro">譜面・クリップ書き出しは Pro 機能です。「Proを試す」をタップしてください。</string>
+    <string name="looper_status_audio_not_loaded">音声が読み込まれていません</string>
+    <string name="looper_status_share_title_format">%1$s を共有</string>
+    <string name="looper_status_exported_format">%1$s を書き出しました</string>
+    <string name="looper_status_pro_enabled">Pro プレビューを有効にしました</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">ベンチ設定</string>
+    <string name="settings_workspace_format">%1$s · ワークスペース %2$s</string>
+    <string name="settings_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="settings_channel_play">Google Play</string>
+    <string name="settings_tier_title">プランプレビュー</string>
+    <string name="settings_tier_billing_live">Play 課金</string>
+    <string name="settings_tier_preview_mode">プレビューモード</string>
+    <string name="settings_tier_free_name">FREE</string>
+    <string name="settings_tier_pro_name">PRO</string>
+    <string name="settings_tier_desc_format">現在: %1$s (%2$s)。Freeには無制限オフラインチューナー・メトロノーム・A-Bルーパーが含まれ、Proでコード/BPM抽出・HPSS分離・スピードランプ・PDF/WAV書出が解放されます。</string>
+    <string name="settings_tier_free_chip">FREE プラン</string>
+    <string name="settings_tier_pro_chip">PRO プレビュー</string>
+    <string name="settings_stats_title">練習連続記録</string>
+    <string name="settings_stats_add_10m">+10分 記録</string>
+    <string name="settings_stat_streak">連続日数</string>
+    <string name="settings_stat_best">最長記録</string>
+    <string name="settings_stat_minutes">練習分</string>
+    <string name="settings_stat_tuned">最終音</string>
+    <string name="settings_stat_days_format">%1$d日</string>
+    <string name="settings_stat_minutes_format">%1$d分</string>
+    <string name="settings_appearance_title">テーマと校正</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_desc">初期状態ではオフ（アンバー＆エメラルド配色を維持）</string>
+    <string name="settings_strobe_title">ストロボリング解析</string>
+    <string name="settings_strobe_desc">チューナー弧の周囲に回転する倍音ロックリング</string>
+    <string name="settings_account_title">アカウントとローカルデータ</string>
+    <string name="settings_account_foss_desc" formatted="false">100% オープンソース FOSS ビルド — 通信権限ゼロ、Google/Firebase SDK 不使用。</string>
+    <string name="settings_export_json">JSON 書出</string>
+    <string name="settings_restore_json">JSON 復元</string>
+    <string name="settings_signed_in_format">ログイン中: %1$s (%2$s)</string>
+    <string name="settings_last_synced_format">最終同期: %1$s</string>
+    <string name="settings_syncing">同期中...</string>
+    <string name="settings_sync_backup">同期バックアップ</string>
+    <string name="settings_sign_out">ログアウト</string>
+    <string name="settings_sign_in_desc" formatted="false">個人用クラウドバックアップ向けの任意Googleログイン。主要機能は100%オフライン動作します。</string>
+    <string name="settings_sign_in_cta">ログイン（任意クラウド同期）</string>
+    <string name="settings_backup_export_title">ローカル JSON バックアップ</string>
+    <string name="settings_backup_copy">JSON 全文をコピー</string>
+    <string name="settings_backup_clip_label">FretPulse バックアップ JSON</string>
+    <string name="settings_backup_import_title">JSON バックアップを復元</string>
+    <string name="settings_backup_import_label">FretPulse バックアップ JSON を貼り付け</string>
+    <string name="settings_backup_restore_cta">復元</string>
+    <string name="settings_status_tier_switched_format">プレビューを %1$s に切り替えました</string>
+    <string name="settings_status_signed_out">ログアウトしました</string>
+    <string name="settings_status_signed_in_format">%1$s としてログインしました</string>
+    <string name="settings_status_sign_in_failed">ログインがキャンセルまたは失敗しました。</string>
+    <string name="settings_status_synced_format">%1$d 曲と %2$d 件のチューニングを同期 -> %3$s</string>
+    <string name="settings_status_sync_failed">クラウド同期に失敗しました。</string>
+    <string name="settings_status_logged_session_format">+%1$d 分の練習を記録しました</string>
+    <string name="settings_status_backup_ready_format">ローカル JSON バックアップの準備完了（%1$d 文字）</string>
+    <string name="settings_status_restored_format">バックアップから %1$d 件を復元しました</string>
+    <string name="settings_status_invalid_backup">バックアップ JSON が無効です</string>
+
+    <!-- Widget, Media Notification & PDF Export -->
+    <string name="widget_title">フレットパルス・ベンチ</string>
+    <string name="widget_stats_format">%1$d日連続 · 累計 %2$d分</string>
+    <string name="widget_last_note_format">前回: %1$s</string>
+    <string name="widget_quick_tuner">チューナー</string>
+    <string name="widget_ab_looper">A-Bルーパー</string>
+
+    <string name="media_default_title">練習ループ</string>
+    <string name="media_action_jump_a_long">Aへ戻る</string>
+    <string name="media_action_speed_down_long" formatted="false">-5% 速度</string>
+    <string name="media_artist_speed_format">FretPulse · %1$d%% 速度</string>
+    <string name="media_notif_text_format">A-B練習ループ · %1$d%% 速度</string>
+    <string name="media_channel_name">練習ループ操作</string>
+    <string name="media_channel_desc">A-B練習ループ用のロック画面・通知ハンズフリー操作</string>
+
+    <string name="pdf_sheet_subtitle">FretPulse 練習シート</string>
+    <string name="pdf_meta_line_format">%1$s  |  %2$d BPM  |  %3$s  |  キー: %4$s  |  カポ: %5$d</string>
+    <string name="pdf_loop_line_format">ループ: %1$s - %2$s  |  速度: %3$d%%  |  移調: %4$d 半音</string>
+    <string name="pdf_section_chords">検出コードタイムライン</string>
+    <string name="pdf_empty_chords">FretPulse の Pro コード解析を実行するとコードが表示されます。</string>
+    <string name="pdf_section_voicings">ギターコード押さえ方図</string>
+    <string name="pdf_section_notes">練習メモ</string>
+</resources>

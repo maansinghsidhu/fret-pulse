@@ -1,0 +1,26 @@
+¿Necesitas un ralentizador musical con bucle A-B sin conexión y sin anuncios para practicar tu instrumento? FretPulse combina un afinador estroboscópico cromático de precisión, metrónomo háptico sin deriva, reproductor A-B ilimitado y detector de acordes en el dispositivo en un banco de luthier de bolsillo.
+
+Transpón pistas sin conexión, ralentiza solos difíciles hasta 0,35x sin artefactos metálicos y afina con precisión sub-cent sin muros de pago ni cortes del 25 %.
+
+BANCO DE PRÁCTICA GRATUITO (100 % SIN CONEXIÓN)
+• Afinador cromático y estroboscópico YIN/MPM sub-cent: para guitarra, bajo, ukelele y violín con Drop-D, DADGAD, Sol abierto y afinaciones personalizadas, con aguja tipo osciloscopio y anillo estroboscópico que se fija en verde esmeralda al afinar.
+• Metrónomo háptico Tap-Tempo sin deriva: barras de acento personalizables, subdivisiones (negra, corchea, tresillo, semicorchea) y compases irregulares (5/4, 6/8, 7/8, 9/8 y 12/8).
+• Bucle de práctica A-B ilimitado y WSOLA: estiramiento temporal local (0,35x–1,5x preservando el tono) y transposición de +/-12 semitonos sin límite de duración ni anuncios.
+• Onda interactiva y preajustes: forma de onda deslizable con marcadores táctiles A-B y preajustes guardados en Room.
+
+LABORATORIO DSP PRO EN EL DISPOSITIVO (SIN NUBE)
+• Detector de acordes y línea temporal offline: cromagrama FFT + extractor Viterbi de acordes, tonalidad y BPM con diagramas de guitarra, ukelele y piano y sugeridor de cejilla.
+• Aislador de enfoque HPSS: separación armónica/percusiva y modos Mid-Side/pasabanda para aislar o atenuar voz, guitarra solista o bajo sin conexión.
+• Entrenador progresivo de velocidad: aumenta el tempo automáticamente (ej. 65 % a 100 % en pasos de +5 % cada N bucles).
+• Exportaciones sin conexión: gráficos ChordPro (.cho), hojas PDF A4 imprimibles con diagramas y clips WAV A-B ralentizados o transpuestos.
+
+SUPERPODERES NATIVOS DE ANDROID
+• Controles en pantalla de bloqueo y notificaciones (MediaSession): salta a A, reproduce/pausa o baja la velocidad un -5 % sin soltar tu instrumento.
+• Destino para compartir audio: abre archivos audio/* directamente desde Archivos o notas de voz en el Bucle A-B.
+• Widget Glance de inicio: racha de práctica, minutos totales, última nota afinada y accesos rápidos.
+• Atajos de aplicación: acceso directo a Afinador, Metrónomo y Bucle A-B.
+
+PRIVACIDAD Y CÓDIGO ABIERTO
+• Cero permiso de Internet (variante FOSS): la compilación de F-Droid y GitHub no solicita permiso INTERNET.
+• Cero anuncios y cero rastreadores: sin SDKs publicitarios ni telemetría.
+• Código abierto (Apache-2.0): Kotlin y Jetpack Compose con modo claro Papel Marfil y modo oscuro Baquelita.

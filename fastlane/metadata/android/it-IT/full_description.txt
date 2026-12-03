@@ -1,0 +1,26 @@
+Cerchi un rallentatore musicale con loop A-B offline e senza pubblicità per studiare il tuo strumento? FretPulse unisce un accordatore stroboscopico cromatico di precisione, metronomo aptico senza deriva, lettore loop A-B illimitato e rilevatore di accordi sul dispositivo in un banco da liutaio tascabile.
+
+Trasponi brani offline, rallenta gli assoli fino a 0,35x senza distorsioni artificiali e accorda con precisione sub-cent senza paywall o limiti del 25%.
+
+BANCO DI PRATICA GRATUITO (100% OFFLINE)
+• Accordatore cromatico e stroboscopico YIN/MPM sub-cent: per chitarra, basso, ukulele e violino con Drop-D, DADGAD, Open-G e accordature personalizzate, con ago da oscilloscopio e anello strobo smeraldo.
+• Metronomo aptico Tap-Tempo senza deriva: barre di accento personalizzabili, suddivisioni (quarto, ottavo, terzina, sedicesimo) e tempi dispari come 5/4, 6/8, 7/8, 9/8 e 12/8.
+• Looper A-B illimitato e WSOLA: time-stretching locale (0,35x–1,5x a intonazione invariata) e trasposizione +/-12 semitoni senza limiti di durata o annunci.
+• Forma d'onda interattiva e preset: forma d'onda scorrevole con marcatori tattili A-B e preset salvati in Room.
+
+LABORATORIO DSP PRO SUL DISPOSITIVO (SENZA CLOUD)
+• Rilevatore di accordi e timeline offline: cromagramma FFT + estrattore Viterbi di accordi, tonalità e BPM con diagrammi per chitarra, ukulele e pianoforte e suggerimento capotasto.
+• Isolatore focus HPSS: separazione armonica/percussiva e modalità Mid-Side/passabanda per isolare o attenuare voce, chitarra solista o basso offline.
+• Trainer progressivo di velocità: aumenta automaticamente il tempo (es. dal 65% al 100% a passi di +5% ogni N loop).
+• Esportazioni offline: file ChordPro (.cho), fogli PDF A4 stampabili con diagrammi e clip WAV A-B rallentati o trasposti.
+
+FUNZIONI NATIVE ANDROID
+• Controlli schermata di blocco e notifica (MediaSession): torna ad A, riproduci/pausa o riduci la velocità del -5% a mani libere.
+• Destinazione di condivisione audio: apri file audio/* direttamente da File o memo vocali nel Looper A-B.
+• Widget Glance: serie di pratica, minuti totali, ultima nota accordata e scorciatoie rapide.
+• Scorciatoie app: avvio diretto su Accordatore, Metronomo o Looper A-B.
+
+PRIVACY E OPEN SOURCE
+• Zero permessi di rete (variante FOSS): la build F-Droid / GitHub non richiede alcun permesso INTERNET.
+• Zero pubblicità e zero tracker: nessun SDK pubblicitario o telemetria.
+• Open Source (Apache-2.0): Kotlin e Jetpack Compose in modalità Carta Avorio chiara e Bachelite scura.

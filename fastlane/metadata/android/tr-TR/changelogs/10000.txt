@@ -1,0 +1,6 @@
+FretPulse ilk sürümü (v1.0.0):
+• Osiloskop kadranlı ve alternatif akortlu sent-altı YIN/MPM kromatik ve strob akort cihazı
+• Aksak ölçüler (5/4, 7/8, 9/8, 12/8) ve alt bölümlerle kaymasız dokunsal metronom
+• WSOLA (0,35x–1,5x) ve +/-12 yarım ton transpozlu sınırsız çevrimdışı A-B döngüleyici
+• Cihaz içi DSP akor/ton/BPM algılayıcı, HPSS izolatörü, hız rampası ve ChordPro/PDF/WAV dışa aktarım
+• MediaSession kontrolleri, audio/* paylaşım hedefi ve Glance widget\'ı

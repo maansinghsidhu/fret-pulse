@@ -1,0 +1,6 @@
+Version initiale (v1.0.0) de FretPulse :
+• Accordeur chromatique & stroboscopique YIN/MPM sub-cent avec oscilloscope et accordages alternatifs
+• Métronome haptique sans dérive avec mesures asymétriques (5/4, 7/8, 9/8, 12/8) et subdivisions
+• Boucleur A-B hors ligne illimité avec WSOLA (0,35x–1,5x) et transposition +/-12 demi-tons
+• Détecteur DSP accords/BPM, isolateur HPSS, rampe de vitesse & export ChordPro/PDF/WAV
+• Contrôles MediaSession, partage audio/* & widget Glance

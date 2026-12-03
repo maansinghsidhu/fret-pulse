@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">فريت بالس</string>
+    <string name="shortcut_tuner">موالف كروماتيكي</string>
+    <string name="shortcut_metronome">مترونوم النقر</string>
+    <string name="shortcut_looper">مكرر A-B</string>
+    <string name="widget_description">سلسلة التمرين، إجمالي الدقائق، آخر نغمة مضبوطة، وتشغيل سريع للموالف أو مكرر A-B.</string>
+
+    <!-- Navigation -->
+    <string name="nav_tuner">الموالف</string>
+    <string name="nav_tuner_cd">موالف الآلات الموسيقية</string>
+    <string name="nav_metronome">النبض</string>
+    <string name="nav_metronome_cd">مترونوم نقر الإيقاع</string>
+    <string name="nav_looper">المكرر</string>
+    <string name="nav_looper_cd">مكرر A-B ومختبر الكوردات</string>
+    <string name="nav_settings">الطاولة</string>
+    <string name="nav_settings_cd">إعدادات الطاولة والفئة</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="pro_badge">PRO</string>
+    <string name="pro_try_button">جرّب Pro</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_play">تشغيل</string>
+    <string name="action_pause">إيقاف مؤقت</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">افتراضي النظام</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Domain: Instruments & Tunings -->
+    <string name="instrument_guitar">غيتار</string>
+    <string name="instrument_bass">باص</string>
+    <string name="instrument_ukulele">يوكوليلي</string>
+    <string name="instrument_violin">كمان</string>
+    <string name="instrument_custom">مخصص</string>
+    <string name="voicing_piano">بيانو</string>
+
+    <string name="tuning_chromatic">كروماتيكي</string>
+    <string name="tuning_guitar_standard">غيتار قياسي</string>
+    <string name="tuning_guitar_drop_d">Drop D</string>
+    <string name="tuning_guitar_dadgad">DADGAD</string>
+    <string name="tuning_guitar_open_g">Open G مفتوح</string>
+    <string name="tuning_guitar_half_down">نصف درجة للأسفل</string>
+    <string name="tuning_bass_4_std">باص 4 أوتار</string>
+    <string name="tuning_bass_5_std">باص 5 أوتار</string>
+    <string name="tuning_ukulele_std">يوكوليلي قياسي</string>
+    <string name="tuning_violin_std">كمان قياسي</string>
+
+    <!-- Domain: Metronome, Focus & Chords -->
+    <string name="beat_accent_accent">نبرة قوية</string>
+    <string name="beat_accent_medium">متوسطة</string>
+    <string name="beat_accent_normal">عادية</string>
+    <string name="beat_accent_mute">صامت</string>
+
+    <string name="focus_full_mix_label">مزيج كامل</string>
+    <string name="focus_center_solo_label">عزل الوسط</string>
+    <string name="focus_backing_track_label">خلفية (-القيادي)</string>
+    <string name="focus_harmonic_solo_label">هارموني (HPSS)</string>
+    <string name="focus_percussive_solo_label">إيقاعي (HPSS)</string>
+    <string name="focus_bass_focus_label">باص (&lt;260 Hz)</string>
+
+    <string name="chord_quality_major">ماجور</string>
+    <string name="chord_quality_minor">ماينور</string>
+    <string name="chord_quality_dom7">سابع مسيطر</string>
+    <string name="chord_quality_min7">ماينور 7</string>
+    <string name="chord_quality_maj7">ماجور 7</string>
+    <string name="chord_quality_sus4">معلق 4 (sus4)</string>
+    <string name="chord_quality_dim">ناقص (dim)</string>
+
+    <!-- Domain: Theme & Tier -->
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">ورق عاجي</string>
+    <string name="theme_dark">باكليت</string>
+
+    <string name="entitlement_default_free">النسخة المجانية</string>
+    <string name="entitlement_local_preview">معاينة Pro المحلية</string>
+    <string name="entitlement_play_billing">Google Play Pro</string>
+
+    <!-- Tuner Screen -->
+    <string name="tuner_title">موالف صانع الأعواد</string>
+    <string name="tuner_subtitle">محلل YIN دقيق للطبقة الصوتية وحلقة ستروب</string>
+    <string name="tuner_a4_decrease_cd">خفض تردد معايرة A4</string>
+    <string name="tuner_a4_label_format">A4=%1$d Hz</string>
+    <string name="tuner_a4_increase_cd">رفع تردد معايرة A4</string>
+    <string name="tuner_strobe">ستروب</string>
+    <string name="tuner_delete_cd_format">حذف %1$s</string>
+    <string name="tuner_custom_button">مخصص</string>
+    <string name="tuner_prompt_idle">اضرب وتراً أو انقر على نغمة مرجعية</string>
+    <string name="tuner_lock_in_tune_format">مضبوط بدقة (%1$s)</string>
+    <string name="tuner_status_flat">منخفض — شُدّ الوتر</string>
+    <string name="tuner_status_sharp">مرتفع — أرخِ الوتر</string>
+    <string name="tuner_pegs_title">مفاتيح مرجع الأوتار</string>
+    <string name="tuner_pegs_hint">انقر لسماع النغمة</string>
+    <string name="tuner_peg_cd_format">الوتر %1$d، %2$s، %3$d هرتز</string>
+    <string name="tuner_hz_format">%1$d Hz</string>
+    <string name="tuner_mic_stop">إيقاف الميكروفون المباشر</string>
+    <string name="tuner_mic_start">تشغيل الميكروفون المباشر</string>
+    <string name="tuner_calibrator_title">معاير الطاولة (اختبار المؤشر وقفل الستروب)</string>
+    <string name="tuner_test_flat">-15¢ منخفض</string>
+    <string name="tuner_test_lock">0¢ مضبوط</string>
+    <string name="tuner_test_sharp">+15¢ مرتفع</string>
+    <string name="tuner_dialog_title">ضبط مخصص جديد</string>
+    <string name="tuner_dialog_name_label">اسم الضبط</string>
+    <string name="tuner_dialog_notes_label">4-12 نغمة CSV (مثل D2,A2,D3,F#3,A3,D4)</string>
+    <string name="tuner_dialog_save">حفظ الضبط</string>
+    <string name="tuner_cents_format">%1$+.1f ¢</string>
+    <string name="tuner_cents_zero">0.0 ¢</string>
+    <string name="tuner_freq_format">%1$.2f Hz</string>
+    <string name="tuner_freq_idle">--.-- Hz</string>
+    <string name="tuner_semantics_reading_format">قراءة الموالف %1$s، %2$s سنت، %3$s هرتز</string>
+    <string name="tuner_semantics_idle">الموالف في وضع الاستعداد، بانتظار إشارة الآلة</string>
+    <string name="tuner_status_mic_denied">تم رفض إذن الميكروفون — فعّل الميكروفون في إعدادات Android أو استخدم المفاتيح المرجعية.</string>
+    <string name="tuner_status_saved_format">تم حفظ الضبط \"%1$s\"</string>
+    <string name="tuner_status_invalid_notes">نغمات الضبط المخصص غير صالحة</string>
+
+    <!-- Metronome Screen -->
+    <string name="metronome_title">مترونوم النبض</string>
+    <string name="metronome_subtitle">ساعة PCM دقيقة بلا انحراف مع أوزان فردية ونبض لمسي</string>
+    <string name="metronome_tap_pad_cd">لوحة نقر الإيقاع</string>
+    <string name="metronome_tap_tempo">نقر الإيقاع</string>
+    <string name="metronome_tap_count_format">%1$d نقرات</string>
+    <string name="metronome_stop_pulse">إيقاف النبض</string>
+    <string name="metronome_start_pulse">بدء النبض</string>
+    <string name="metronome_sound_on">صوت النقرة مفعّل</string>
+    <string name="metronome_sound_muted">مكتوم</string>
+    <string name="metronome_haptics_on">النبض اللمسي مفعّل</string>
+    <string name="metronome_haptics_off">الاهتزاز معطّل</string>
+    <string name="metronome_beat_accents_title">نبرات الضربات (انقر للتبديل)</string>
+    <string name="metronome_beat_active_format">الضربة %1$d</string>
+    <string name="metronome_ready">جاهز</string>
+    <string name="metronome_beat_accent_cd_format">الضربة %1$d نبرة %2$s</string>
+    <string name="metronome_tempo_slider_cd_format">منزلق السرعة %1$d BPM</string>
+    <string name="metronome_meter_label">الميزان</string>
+    <string name="metronome_subdivision_label">التقسيم</string>
+    <string name="metronome_bpm_subtitle_format">BPM · %1$s (%2$s)</string>
+    <string name="metronome_decrease_5_cd">خفض السرعة 5 BPM</string>
+    <string name="metronome_increase_5_cd">رفع السرعة 5 BPM</string>
+    <string name="metronome_decrease_1_cd">خفض السرعة 1 BPM</string>
+    <string name="metronome_increase_1_cd">رفع السرعة 1 BPM</string>
+
+    <!-- Looper Screen -->
+    <string name="looper_title">مكرر التمرين A-B</string>
+    <string name="looper_subtitle">مبطئ صوتي غير محدود دون إنترنت ومختبر كوردات</string>
+    <string name="looper_import_short">استيراد</string>
+    <string name="looper_import_audio">استيراد صوت</string>
+    <string name="looper_loading_tracks">جارٍ تحضير مقاطع التمرين الصوتية دون إنترنت...</string>
+    <string name="looper_empty_title">لا يوجد مقطع صوتي محمّل</string>
+    <string name="looper_empty_body">استورد أي ملف WAV أو MP3 أو M4A أو FLAC أو OGG محلي للتكرار اللامحدود دون إنترنت.</string>
+    <string name="looper_delete_song_cd_format">حذف %1$s</string>
+    <string name="looper_set_a">تعيين A</string>
+    <string name="looper_set_b">تعيين B</string>
+    <string name="looper_full_track">المقطع كامل</string>
+    <string name="looper_jump_a">الانتقال إلى A</string>
+    <string name="looper_pause">إيقاف مؤقت</string>
+    <string name="looper_play_loop">تشغيل التكرار</string>
+    <string name="looper_mode_loop">تكرار</string>
+    <string name="looper_mode_once">مرة واحدة</string>
+    <string name="looper_wsola_tempo">سرعة WSOLA</string>
+    <string name="looper_speed_readout_format">%1$.2fx (%2$d%%)</string>
+    <string name="looper_speed_down_cd">إبطاء بنسبة 5 بالمئة</string>
+    <string name="looper_speed_up_cd">تسريع بنسبة 5 بالمئة</string>
+    <string name="looper_pitch_transpose">تغيير الطبقة</string>
+    <string name="looper_transpose_down_cd">خفض نصف درجة صوتية</string>
+    <string name="looper_transpose_up_cd">رفع نصف درجة صوتية</string>
+    <string name="looper_transpose_reset_cd">إعادة ضبط الطبقة</string>
+    <string name="looper_transpose_value_format">%1$d st</string>
+    <string name="looper_transpose_pos_format">+%1$d st</string>
+    <string name="looper_chord_lab_title">مختبر DSP للكوردات والمقام وBPM</string>
+    <string name="looper_analyzing">جارٍ التحليل...</string>
+    <string name="looper_analyze">تحليل</string>
+    <string name="looper_chord_unlock_title">مستخرج الكوردات والكابو الطيفي</string>
+    <string name="looper_chord_unlock_desc">اكتشف الكوردات والمقام وBPM والكابو الذكي وأشكال العزف دون إنترنت.</string>
+    <string name="looper_chip_bpm">BPM</string>
+    <string name="looper_chip_key">المقام</string>
+    <string name="looper_chip_capo">كابو</string>
+    <string name="looper_capo_open">مفتوح</string>
+    <string name="looper_capo_fret_format">خانة %1$d</string>
+    <string name="looper_smart_capo_format">كابو ذكي: %1$s</string>
+    <string name="looper_capo_none">بدون كابو</string>
+    <string name="looper_capo_open_format">بدون كابو · مفتوح (%1$s)</string>
+    <string name="looper_capo_fret_summary_format">كابو %1$d (%2$s)</string>
+    <string name="looper_focus_ramp_title">عازل HPSS والتسريع التدريجي</string>
+    <string name="looper_focus_unlock_title">عازل التركيز ومدرب التسريع</string>
+    <string name="looper_focus_unlock_desc">اعزل أو كتم الغناء أو الطبول أو الباص عبر HPSS محلي وزِد السرعة تلقائياً.</string>
+    <string name="looper_separating_stems">جارٍ فصل المسارات الهارمونية والإيقاعية دون إنترنت...</string>
+    <string name="looper_speed_ramp_title">مدرب التسريع التدريجي</string>
+    <string name="looper_speed_ramp_format">%1$d%% ← %2$d%% (+%3$d%% كل %4$d دورات) · دورة %5$d/%6$d</string>
+    <string name="looper_export_notes_title">تصدير النوتة وملاحظات التمرين</string>
+    <string name="looper_export_unlock_title">تصدير ChordPro وورقة PDF ومقطع WAV</string>
+    <string name="looper_export_unlock_desc">صدّر أوراق تمرين قابلة للطباعة ومقاطع WAV مبطأة أو منقولة الطبقة.</string>
+    <string name="looper_preset_title_label">عنوان الإعداد المسبق</string>
+    <string name="looper_notes_label">ملاحظات التمرين / تذكير الأصابع</string>
+    <string name="looper_save_preset">حفظ إعداد التمرين</string>
+    <string name="looper_export_cho">.cho</string>
+    <string name="looper_export_pdf">PDF</string>
+    <string name="looper_export_wav">مقطع WAV</string>
+    <string name="looper_waveform_cd">موجة صوتية تفاعلية مع علامات تكرار A-B</string>
+    <string name="looper_jump_chord_cd_format">الانتقال إلى كورد %1$s عند %2$s</string>
+    <string name="looper_piano_keys_format">المفاتيح: %1$s</string>
+    <string name="looper_fret_pos_format">خانة %1$d · %2$s</string>
+    <string name="looper_open_pos_format">وضعية مفتوحة · %1$s</string>
+    <string name="looper_fretted_diagram_cd_format">مخطط كورد %1$s لـ %2$s</string>
+    <string name="looper_piano_diagram_cd_format">مخطط لوحة مفاتيح بيانو لـ %1$s: %2$s</string>
+    <string name="looper_status_loaded_format">تم تحميل \"%1$s\" (جاهز للتكرار دون إنترنت)</string>
+    <string name="looper_status_decode_failed">تعذّر فك ترميز الملف الصوتي المحدد.</string>
+    <string name="looper_status_focus_pro">عازل التركيز (HPSS / Mid-Side) ميزة Pro. انقر على جرّب Pro للاختبار!</string>
+    <string name="looper_status_chord_pro">مستخرج الكوردات وBPM المحلي ميزة Pro. انقر على جرّب Pro للاختبار!</string>
+    <string name="looper_status_analysis_format">تم اكتشاف %1$d BPM · %2$s · %3$s</string>
+    <string name="looper_status_ramp_pro">مدرب التسريع التدريجي ميزة Pro. انقر على جرّب Pro للاختبار!</string>
+    <string name="looper_status_saved_preset">تم حفظ إعداد التمرين</string>
+    <string name="looper_status_export_pro">تصدير الأوراق والمقاطع ميزة Pro. انقر على جرّب Pro للاختبار!</string>
+    <string name="looper_status_audio_not_loaded">لم يتم تحميل الصوت</string>
+    <string name="looper_status_share_title_format">مشاركة %1$s</string>
+    <string name="looper_status_exported_format">تم تصدير %1$s</string>
+    <string name="looper_status_pro_enabled">تم تفعيل معاينة Pro</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">إعدادات الطاولة</string>
+    <string name="settings_workspace_format">%1$s · مساحة %2$s</string>
+    <string name="settings_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="settings_channel_play">Google Play</string>
+    <string name="settings_tier_title">معاينة فئة FretPulse</string>
+    <string name="settings_tier_billing_live">فوترة Play</string>
+    <string name="settings_tier_preview_mode">وضع المعاينة</string>
+    <string name="settings_tier_free_name">مجاني</string>
+    <string name="settings_tier_pro_name">PRO</string>
+    <string name="settings_tier_desc_format">النشط: %1$s (%2$s). يشمل المجاني موالفاً ومترونوماً ومكرر A-B بلا حدود دون إنترنت؛ يفتح Pro مستخرج الكوردات/BPM وعازل HPSS والتسريع وتصدير PDF/WAV.</string>
+    <string name="settings_tier_free_chip">الفئة المجانية</string>
+    <string name="settings_tier_pro_chip">معاينة PRO</string>
+    <string name="settings_stats_title">سلسلة التمرين</string>
+    <string name="settings_stats_add_10m">+10د جلسة</string>
+    <string name="settings_stat_streak">السلسلة</string>
+    <string name="settings_stat_best">الأفضل</string>
+    <string name="settings_stat_minutes">الدقائق</string>
+    <string name="settings_stat_tuned">مضبوطة</string>
+    <string name="settings_stat_days_format">%1$dي</string>
+    <string name="settings_stat_minutes_format">%1$dد</string>
+    <string name="settings_appearance_title">المظهر والمعايرة</string>
+    <string name="settings_dynamic_color_title">ألوان Material You الديناميكية</string>
+    <string name="settings_dynamic_color_desc">معطّل افتراضياً للحفاظ على لوحة الكهرمان والزمرد</string>
+    <string name="settings_strobe_title">محلل حلقة الستروب</string>
+    <string name="settings_strobe_desc">حلقة قفل توافقي دوّارة حول قوس الموالف</string>
+    <string name="settings_account_title">الحساب والملكية المحلية</string>
+    <string name="settings_account_foss_desc" formatted="false">بنية FOSS مفتوحة المصدر 100% — دون إذن شبكة ودون حزم Google/Firebase.</string>
+    <string name="settings_export_json">تصدير JSON</string>
+    <string name="settings_restore_json">استعادة JSON</string>
+    <string name="settings_signed_in_format">مسجل: %1$s (%2$s)</string>
+    <string name="settings_last_synced_format">آخر مزامنة: %1$s</string>
+    <string name="settings_syncing">جارٍ المزامنة...</string>
+    <string name="settings_sync_backup">مزامنة النسخة</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sign_in_desc" formatted="false">تسجيل دخول Google اختياري للنسخ السحابي الشخصي. يعمل التطبيق الأساسي 100% دون إنترنت.</string>
+    <string name="settings_sign_in_cta">تسجيل الدخول (مزامنة اختيارية)</string>
+    <string name="settings_backup_export_title">نسخة JSON المحلية</string>
+    <string name="settings_backup_copy">نسخ JSON الكامل</string>
+    <string name="settings_backup_clip_label">نسخة FretPulse الاحتياطية JSON</string>
+    <string name="settings_backup_import_title">استعادة نسخة JSON</string>
+    <string name="settings_backup_import_label">الصق نسخة FretPulse الاحتياطية JSON</string>
+    <string name="settings_backup_restore_cta">استعادة</string>
+    <string name="settings_status_tier_switched_format">تم تبديل المعاينة إلى %1$s</string>
+    <string name="settings_status_signed_out">تم تسجيل الخروج</string>
+    <string name="settings_status_signed_in_format">تم تسجيل الدخول باسم %1$s</string>
+    <string name="settings_status_sign_in_failed">تم إلغاء تسجيل الدخول أو فشل.</string>
+    <string name="settings_status_synced_format">تمت مزامنة %1$d مقاطع و%2$d أوضاع ضبط -> %3$s</string>
+    <string name="settings_status_sync_failed">فشلت المزامنة السحابية.</string>
+    <string name="settings_status_logged_session_format">تم تسجيل جلسة تمرين +%1$d د</string>
+    <string name="settings_status_backup_ready_format">نسخة JSON المحلية جاهزة (%1$d حرفاً)</string>
+    <string name="settings_status_restored_format">تمت استعادة %1$d عنصر من النسخة الاحتياطية</string>
+    <string name="settings_status_invalid_backup">ملف JSON للنسخة الاحتياطية غير صالح</string>
+
+    <!-- Widget, Media Notification & PDF Export -->
+    <string name="widget_title">طاولة فريت بالس</string>
+    <string name="widget_stats_format">%1$dي سلسلة · %2$dد تمرين</string>
+    <string name="widget_last_note_format">الأخيرة: %1$s</string>
+    <string name="widget_quick_tuner">موالف سريع</string>
+    <string name="widget_ab_looper">مكرر A-B</string>
+
+    <string name="media_default_title">دورة تمرين</string>
+    <string name="media_action_jump_a_long">الانتقال إلى A</string>
+    <string name="media_action_speed_down_long" formatted="false">-5% السرعة</string>
+    <string name="media_artist_speed_format">FretPulse · %1$d%% السرعة</string>
+    <string name="media_notif_text_format">دورة تمرين A-B · %1$d%% السرعة</string>
+    <string name="media_channel_name">عناصر تحكم دورة التمرين</string>
+    <string name="media_channel_desc">تحكم حر اليدين على شاشة القفل والإشعارات لدورات A-B</string>
+
+    <string name="pdf_sheet_subtitle">ورقة تمرين FretPulse</string>
+    <string name="pdf_meta_line_format">%1$s  |  %2$d BPM  |  %3$s  |  المقام: %4$s  |  كابو: %5$d</string>
+    <string name="pdf_loop_line_format">التكرار: %1$s - %2$s  |  السرعة: %3$d%%  |  النقل: %4$d st</string>
+    <string name="pdf_section_chords">الخط الزمني للكوردات المكتشفة</string>
+    <string name="pdf_empty_chords">شغّل مختبر الكوردات Pro في FretPulse لملء الكوردات.</string>
+    <string name="pdf_section_voicings">مخططات كوردات الغيتار</string>
+    <string name="pdf_section_notes">ملاحظات التمرين</string>
+</resources>

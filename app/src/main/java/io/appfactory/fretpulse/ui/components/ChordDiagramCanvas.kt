@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -15,9 +16,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.dsp.ChordVoicingLibrary
 import io.appfactory.fretpulse.domain.model.ChordEvent
 import io.appfactory.fretpulse.domain.model.FrettedVoicing
@@ -40,14 +45,16 @@ fun ChordDiagramCanvas(chord: ChordEvent, instrument: VoicingInstrument, modifie
     ) {
         if (instrument == VoicingInstrument.PIANO) {
             val piano = ChordVoicingLibrary.pianoVoicing(chord.symbol, chord.rootPitchClass, chord.quality)
-            PianoKeyboardDiagram(
-                voicing = piano,
-                activeKeyColor = dotColor,
-                borderColor = gridColor,
-            )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                PianoKeyboardDiagram(
+                    voicing = piano,
+                    activeKeyColor = dotColor,
+                    borderColor = gridColor,
+                )
+            }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Keys: ${piano.noteLabels.joinToString(" · ")}",
+                text = stringResource(R.string.looper_piano_keys_format, piano.noteLabels.joinToString(" · ")),
                 style = TabularMetricStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -58,21 +65,23 @@ fun ChordDiagramCanvas(chord: ChordEvent, instrument: VoicingInstrument, modifie
                 } else {
                     ChordVoicingLibrary.guitarVoicing(chord.symbol, chord.rootPitchClass, chord.quality)
                 }
-            FrettedChordDiagram(
-                voicing = voicing,
-                gridColor = gridColor,
-                nutColor = nutColor,
-                dotColor = dotColor,
-                openColor = openColor,
-            )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                FrettedChordDiagram(
+                    voicing = voicing,
+                    gridColor = gridColor,
+                    nutColor = nutColor,
+                    dotColor = dotColor,
+                    openColor = openColor,
+                )
+            }
             Spacer(modifier = Modifier.height(4.dp))
             val fretPattern = voicing.frets.joinToString("-") { if (it < 0) "x" else it.toString() }
             Text(
                 text =
                 if (voicing.baseFret > 1) {
-                    "Fret ${voicing.baseFret} · $fretPattern"
+                    stringResource(R.string.looper_fret_pos_format, voicing.baseFret, fretPattern)
                 } else {
-                    "Open pos · $fretPattern"
+                    stringResource(R.string.looper_open_pos_format, fretPattern)
                 },
                 style = TabularMetricStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -89,7 +98,8 @@ private fun FrettedChordDiagram(
     dotColor: Color,
     openColor: Color,
 ) {
-    val desc = "${voicing.instrument.label} chord diagram for ${voicing.chordSymbol}"
+    val instrumentLabel = stringResource(voicing.instrument.labelRes)
+    val desc = stringResource(R.string.looper_fretted_diagram_cd_format, instrumentLabel, voicing.chordSymbol)
     Canvas(
         modifier =
         Modifier
@@ -151,7 +161,12 @@ private fun FrettedChordDiagram(
 private fun PianoKeyboardDiagram(voicing: PianoVoicing, activeKeyColor: Color, borderColor: Color) {
     val whiteSemitones = listOf(0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23)
     val blackKeySlots = listOf(0 to 1, 1 to 3, 3 to 6, 4 to 8, 5 to 10, 7 to 13, 8 to 15, 10 to 18, 11 to 20, 12 to 22)
-    val desc = "Piano keyboard chord diagram for ${voicing.chordSymbol}: ${voicing.noteLabels.joinToString()}"
+    val desc =
+        stringResource(
+            R.string.looper_piano_diagram_cd_format,
+            voicing.chordSymbol,
+            voicing.noteLabels.joinToString(),
+        )
 
     Canvas(
         modifier =
@@ -195,4 +210,4 @@ private fun PianoKeyboardDiagram(voicing: PianoVoicing, activeKeyColor: Color, b
 }
 
 @Composable
-fun PianoKeyboardTitle(chord: ChordEvent): String = "${chord.symbol} (${chord.quality.displayName})"
+fun PianoKeyboardTitle(chord: ChordEvent): String = "${chord.symbol} (${stringResource(chord.quality.displayNameRes)})"

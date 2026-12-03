@@ -1,0 +1,6 @@
+Prima pubblicazione (v1.0.0) di FretPulse:
+• Accordatore cromatico e stroboscopico YIN/MPM sub-cent con oscilloscopio e accordature alternative
+• Metronomo aptico senza deriva con tempi dispari (5/4, 7/8, 9/8, 12/8) e suddivisioni
+• Looper A-B offline illimitato con WSOLA (0,35x–1,5x) e trasposizione +/-12 semitoni
+• Rilevatore DSP accordi/tonalità/BPM, isolatore HPSS, rampa velocità ed export ChordPro/PDF/WAV
+• Controlli MediaSession, Share Target audio/* e widget Glance

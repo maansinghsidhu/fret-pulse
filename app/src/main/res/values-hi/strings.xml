@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">फ़्रेटपल्स</string>
+    <string name="shortcut_tuner">क्रोमैटिक ट्यूनर</string>
+    <string name="shortcut_metronome">टैप मेट्रोनोम</string>
+    <string name="shortcut_looper">A-B लूपर</string>
+    <string name="widget_description">अभ्यास स्ट्रीक, कुल मिनट, अंतिम ट्यून किया गया स्वर और ट्यूनर या A-B लूपर तक त्वरित पहुँच।</string>
+
+    <!-- Navigation -->
+    <string name="nav_tuner">ट्यूनर</string>
+    <string name="nav_tuner_cd">वाद्य ट्यूनर</string>
+    <string name="nav_metronome">पल्स</string>
+    <string name="nav_metronome_cd">टैप टेम्पो मेट्रोनोम</string>
+    <string name="nav_looper">लूपर</string>
+    <string name="nav_looper_cd">A-B लूपर और कॉर्ड लैब</string>
+    <string name="nav_settings">बेंच</string>
+    <string name="nav_settings_cd">बेंच सेटिंग्स और स्तर</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="pro_badge">PRO</string>
+    <string name="pro_try_button">Pro आज़माएँ</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_play">चलाएँ</string>
+    <string name="action_pause">रोकें</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+
+    <!-- Domain: Instruments & Tunings -->
+    <string name="instrument_guitar">गिटार</string>
+    <string name="instrument_bass">बास</string>
+    <string name="instrument_ukulele">युकुलेले</string>
+    <string name="instrument_violin">वायलिन</string>
+    <string name="instrument_custom">कस्टम</string>
+    <string name="voicing_piano">पियानो</string>
+
+    <string name="tuning_chromatic">क्रोमैटिक</string>
+    <string name="tuning_guitar_standard">गिटार मानक</string>
+    <string name="tuning_guitar_drop_d">ड्रॉप D</string>
+    <string name="tuning_guitar_dadgad">DADGAD</string>
+    <string name="tuning_guitar_open_g">ओपन G</string>
+    <string name="tuning_guitar_half_down">आधा सुर नीचे</string>
+    <string name="tuning_bass_4_std">4-स्ट्रिंग बास</string>
+    <string name="tuning_bass_5_std">5-स्ट्रिंग बास</string>
+    <string name="tuning_ukulele_std">युकुलेले मानक</string>
+    <string name="tuning_violin_std">वायलिन मानक</string>
+
+    <!-- Domain: Metronome, Focus & Chords -->
+    <string name="beat_accent_accent">प्रबल</string>
+    <string name="beat_accent_medium">मध्यम</string>
+    <string name="beat_accent_normal">सामान्य</string>
+    <string name="beat_accent_mute">म्यूट</string>
+
+    <string name="focus_full_mix_label">पूर्ण मिक्स</string>
+    <string name="focus_center_solo_label">केंद्र सोलो</string>
+    <string name="focus_backing_track_label">बैकिंग (-लीड)</string>
+    <string name="focus_harmonic_solo_label">हार्मोनिक (HPSS)</string>
+    <string name="focus_percussive_solo_label">परकशन (HPSS)</string>
+    <string name="focus_bass_focus_label">बास (&lt;260 Hz)</string>
+
+    <string name="chord_quality_major">मेजर</string>
+    <string name="chord_quality_minor">माइनर</string>
+    <string name="chord_quality_dom7">डॉमिनेन्ट 7th</string>
+    <string name="chord_quality_min7">माइनर 7th</string>
+    <string name="chord_quality_maj7">मेजर 7th</string>
+    <string name="chord_quality_sus4">सस्पेंडेड 4th</string>
+    <string name="chord_quality_dim">डिमिनिश्ड</string>
+
+    <!-- Domain: Theme & Tier -->
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">पेपर आइवरी</string>
+    <string name="theme_dark">बेकेलाइट</string>
+
+    <string name="entitlement_default_free">मुफ़्त संस्करण</string>
+    <string name="entitlement_local_preview">लोकल Pro पूर्वावलोकन</string>
+    <string name="entitlement_play_billing">Google Play Pro</string>
+
+    <!-- Tuner Screen -->
+    <string name="tuner_title">लूथियर ट्यूनर</string>
+    <string name="tuner_subtitle">सब-सेंट YIN पिच और स्ट्रोब विश्लेषक</string>
+    <string name="tuner_a4_decrease_cd">A4 कैलिब्रेशन आवृत्ति घटाएँ</string>
+    <string name="tuner_a4_label_format">A4=%1$d Hz</string>
+    <string name="tuner_a4_increase_cd">A4 कैलिब्रेशन आवृत्ति बढ़ाएँ</string>
+    <string name="tuner_strobe">स्ट्रोब</string>
+    <string name="tuner_delete_cd_format">%1$s हटाएँ</string>
+    <string name="tuner_custom_button">कस्टम</string>
+    <string name="tuner_prompt_idle">तार बजाएँ या टोन बेंच पर टैप करें</string>
+    <string name="tuner_lock_in_tune_format">ट्यून लॉक (%1$s)</string>
+    <string name="tuner_status_flat">कम (फ़्लैट) — कसें</string>
+    <string name="tuner_status_sharp">ऊँचा (शार्प) — ढीला करें</string>
+    <string name="tuner_pegs_title">तार संदर्भ पेग्स</string>
+    <string name="tuner_pegs_hint">स्वर सुनने के लिए पेग टैप करें</string>
+    <string name="tuner_peg_cd_format">तार %1$d, %2$s, %3$d हर्ट्ज़</string>
+    <string name="tuner_hz_format">%1$d Hz</string>
+    <string name="tuner_mic_stop">लाइव माइक बंद करें</string>
+    <string name="tuner_mic_start">लाइव माइक शुरू करें</string>
+    <string name="tuner_calibrator_title">बेंच पिच कैलिब्रेटर (सुई और स्ट्रोब लॉक जाँचें)</string>
+    <string name="tuner_test_flat">-15¢ कम</string>
+    <string name="tuner_test_lock">0¢ सटीक</string>
+    <string name="tuner_test_sharp">+15¢ ऊँचा</string>
+    <string name="tuner_dialog_title">नई कस्टम ट्यूनिंग</string>
+    <string name="tuner_dialog_name_label">ट्यूनिंग का नाम</string>
+    <string name="tuner_dialog_notes_label">4-12 स्वर CSV (जैसे D2,A2,D3,F#3,A3,D4)</string>
+    <string name="tuner_dialog_save">ट्यूनिंग सहेजें</string>
+    <string name="tuner_cents_format">%1$+.1f ¢</string>
+    <string name="tuner_cents_zero">0.0 ¢</string>
+    <string name="tuner_freq_format">%1$.2f Hz</string>
+    <string name="tuner_freq_idle">--.-- Hz</string>
+    <string name="tuner_semantics_reading_format">ट्यूनर माप %1$s, %2$s सेंट, %3$s हर्ट्ज़</string>
+    <string name="tuner_semantics_idle">ट्यूनर प्रतीक्षारत, वाद्य संकेत की प्रतीक्षा</string>
+    <string name="tuner_status_mic_denied">माइक अनुमति अस्वीकृत — Android सेटिंग्स में माइक्रोफ़ोन चालू करें या संदर्भ पेग्स का उपयोग करें।</string>
+    <string name="tuner_status_saved_format">ट्यूनिंग \"%1$s\" सहेजी गई</string>
+    <string name="tuner_status_invalid_notes">अमान्य कस्टम ट्यूनिंग स्वर</string>
+
+    <!-- Metronome Screen -->
+    <string name="metronome_title">पल्स मेट्रोनोम</string>
+    <string name="metronome_subtitle">विषम ताल और हैप्टिक एक्सेंट के साथ शून्य-ड्रिफ्ट PCM घड़ी</string>
+    <string name="metronome_tap_pad_cd">टैप टेम्पो पैड</string>
+    <string name="metronome_tap_tempo">टैप टेम्पो</string>
+    <string name="metronome_tap_count_format">%1$d टैप</string>
+    <string name="metronome_stop_pulse">पल्स रोकें</string>
+    <string name="metronome_start_pulse">पल्स शुरू करें</string>
+    <string name="metronome_sound_on">क्लिक ध्वनि चालू</string>
+    <string name="metronome_sound_muted">म्यूट</string>
+    <string name="metronome_haptics_on">हैप्टिक पल्स चालू</string>
+    <string name="metronome_haptics_off">हैप्टिक बंद</string>
+    <string name="metronome_beat_accents_title">ताल एक्सेंट (बदलने के लिए टैप करें)</string>
+    <string name="metronome_beat_active_format">ताल %1$d</string>
+    <string name="metronome_ready">तैयार</string>
+    <string name="metronome_beat_accent_cd_format">ताल %1$d एक्सेंट %2$s</string>
+    <string name="metronome_tempo_slider_cd_format">टेम्पो स्लाइडर %1$d BPM</string>
+    <string name="metronome_meter_label">ताल (मीटर)</string>
+    <string name="metronome_subdivision_label">उपविभाजन</string>
+    <string name="metronome_bpm_subtitle_format">BPM · %1$s (%2$s)</string>
+    <string name="metronome_decrease_5_cd">टेम्पो 5 BPM घटाएँ</string>
+    <string name="metronome_increase_5_cd">टेम्पो 5 BPM बढ़ाएँ</string>
+    <string name="metronome_decrease_1_cd">टेम्पो 1 BPM घटाएँ</string>
+    <string name="metronome_increase_1_cd">टेम्पो 1 BPM बढ़ाएँ</string>
+
+    <!-- Looper Screen -->
+    <string name="looper_title">A-B अभ्यास लूपर</string>
+    <string name="looper_subtitle">असीमित ऑफ़लाइन स्लो-डाउनर और कॉर्ड लैब</string>
+    <string name="looper_import_short">आयात</string>
+    <string name="looper_import_audio">ऑडियो आयात करें</string>
+    <string name="looper_loading_tracks">ऑफ़लाइन ध्वनिक अभ्यास ट्रैक तैयार किए जा रहे हैं...</string>
+    <string name="looper_empty_title">कोई ऑडियो ट्रैक लोड नहीं है</string>
+    <string name="looper_empty_body">असीमित ऑफ़लाइन A-B लूपिंग के लिए कोई भी स्थानीय WAV, MP3, M4A, FLAC या OGG फ़ाइल आयात करें।</string>
+    <string name="looper_delete_song_cd_format">%1$s हटाएँ</string>
+    <string name="looper_set_a">A सेट करें</string>
+    <string name="looper_set_b">B सेट करें</string>
+    <string name="looper_full_track">पूरा ट्रैक</string>
+    <string name="looper_jump_a">A पर जाएँ</string>
+    <string name="looper_pause">रोकें</string>
+    <string name="looper_play_loop">लूप चलाएँ</string>
+    <string name="looper_mode_loop">लूप</string>
+    <string name="looper_mode_once">एक बार</string>
+    <string name="looper_wsola_tempo">WSOLA गति</string>
+    <string name="looper_speed_readout_format">%1$.2fx (%2$d%%)</string>
+    <string name="looper_speed_down_cd">गति 5 प्रतिशत कम करें</string>
+    <string name="looper_speed_up_cd">गति 5 प्रतिशत बढ़ाएँ</string>
+    <string name="looper_pitch_transpose">पिच ट्रांसपोज़</string>
+    <string name="looper_transpose_down_cd">1 सेमीटोन नीचे ट्रांसपोज़ करें</string>
+    <string name="looper_transpose_up_cd">1 सेमीटोन ऊपर ट्रांसपोज़ करें</string>
+    <string name="looper_transpose_reset_cd">ट्रांसपोज़ रीसेट करें</string>
+    <string name="looper_transpose_value_format">%1$d st</string>
+    <string name="looper_transpose_pos_format">+%1$d st</string>
+    <string name="looper_chord_lab_title">DSP कॉर्ड, की और BPM लैब</string>
+    <string name="looper_analyzing">विश्लेषण हो रहा है...</string>
+    <string name="looper_analyze">विश्लेषण करें</string>
+    <string name="looper_chord_unlock_title">क्रोमाग्राम कॉर्ड और कैपो एक्सट्रैक्टर</string>
+    <string name="looper_chord_unlock_desc">ऑफ़लाइन कॉर्ड, स्केल, BPM, स्मार्ट कैपो और लाइव वॉइसिंग स्वतः पहचानें।</string>
+    <string name="looper_chip_bpm">BPM</string>
+    <string name="looper_chip_key">स्केल</string>
+    <string name="looper_chip_capo">कैपो</string>
+    <string name="looper_capo_open">ओपन</string>
+    <string name="looper_capo_fret_format">फ़्रेट %1$d</string>
+    <string name="looper_smart_capo_format">स्मार्ट कैपो: %1$s</string>
+    <string name="looper_capo_none">कोई कैपो नहीं</string>
+    <string name="looper_capo_open_format">बिना कैपो · ओपन (%1$s)</string>
+    <string name="looper_capo_fret_summary_format">कैपो %1$d (%2$s)</string>
+    <string name="looper_focus_ramp_title">HPSS फ़ोकस आइसोलेटर और स्पीड-रैम्प</string>
+    <string name="looper_focus_unlock_title">फ़ोकस आइसोलेटर और स्पीड-रैम्प ट्रेनर</string>
+    <string name="looper_focus_unlock_desc">डिवाइस-आधारित HPSS से वोकल, ड्रम या बास को अलग/कम करें और गति स्वतः बढ़ाएँ।</string>
+    <string name="looper_separating_stems">ऑफ़लाइन हार्मोनिक/परकशन स्टेम अलग किए जा रहे हैं...</string>
+    <string name="looper_speed_ramp_title">प्रगतिशील स्पीड-रैम्प ट्रेनर</string>
+    <string name="looper_speed_ramp_format">%1$d%% → %2$d%% (हर %4$d लूप पर +%3$d%%) · लूप %5$d/%6$d</string>
+    <string name="looper_export_notes_title">शीट और अभ्यास नोट्स निर्यात करें</string>
+    <string name="looper_export_unlock_title">ChordPro, PDF शीट और WAV क्लिप निर्यात</string>
+    <string name="looper_export_unlock_desc">प्रिंट करने योग्य अभ्यास चार्ट और धीमे/ट्रांसपोज़ किए गए A-B WAV स्टेम निर्यात करें।</string>
+    <string name="looper_preset_title_label">प्रीसेट शीर्षक</string>
+    <string name="looper_notes_label">अभ्यास नोट्स / फिंगरिंग अनुस्मारक</string>
+    <string name="looper_save_preset">गीत अभ्यास प्रीसेट सहेजें</string>
+    <string name="looper_export_cho">.cho</string>
+    <string name="looper_export_pdf">PDF</string>
+    <string name="looper_export_wav">WAV लूप</string>
+    <string name="looper_waveform_cd">A-B लूप मार्करों के साथ इंटरैक्टिव ऑडियो वेवफ़ॉर्म</string>
+    <string name="looper_jump_chord_cd_format">%2$s पर कॉर्ड %1$s पर जाएँ</string>
+    <string name="looper_piano_keys_format">कुंजियाँ: %1$s</string>
+    <string name="looper_fret_pos_format">फ़्रेट %1$d · %2$s</string>
+    <string name="looper_open_pos_format">ओपन स्थिति · %1$s</string>
+    <string name="looper_fretted_diagram_cd_format">%2$s के लिए %1$s कॉर्ड आरेख</string>
+    <string name="looper_piano_diagram_cd_format">%1$s के लिए पियानो कीबोर्ड कॉर्ड आरेख: %2$s</string>
+    <string name="looper_status_loaded_format">\"%1$s\" लोड हुआ (ऑफ़लाइन लूप तैयार)</string>
+    <string name="looper_status_decode_failed">चयनित ऑडियो फ़ाइल डिकोड नहीं की जा सकी।</string>
+    <string name="looper_status_focus_pro">फ़ोकस आइसोलेटर (HPSS / Mid-Side) एक Pro सुविधा है। जाँचने के लिए Pro आज़माएँ दबाएँ!</string>
+    <string name="looper_status_chord_pro">ऑन-डिवाइस क्रोमाग्राम कॉर्ड/BPM एक्सट्रैक्टर Pro सुविधा है। जाँचने के लिए Pro आज़माएँ दबाएँ!</string>
+    <string name="looper_status_analysis_format">पहचाना गया: %1$d BPM · %2$s · %3$s</string>
+    <string name="looper_status_ramp_pro">प्रगतिशील स्पीड-रैम्प ट्रेनर Pro सुविधा है। जाँचने के लिए Pro आज़माएँ दबाएँ!</string>
+    <string name="looper_status_saved_preset">अभ्यास प्रीसेट सहेजा गया</string>
+    <string name="looper_status_export_pro">शीट और क्लिप निर्यात Pro सुविधा है। जाँचने के लिए Pro आज़माएँ दबाएँ!</string>
+    <string name="looper_status_audio_not_loaded">ऑडियो लोड नहीं है</string>
+    <string name="looper_status_share_title_format">%1$s साझा करें</string>
+    <string name="looper_status_exported_format">%1$s निर्यात किया गया</string>
+    <string name="looper_status_pro_enabled">Pro पूर्वावलोकन सक्षम</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">बेंच सेटिंग्स</string>
+    <string name="settings_workspace_format">%1$s · कार्यक्षेत्र %2$s</string>
+    <string name="settings_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="settings_channel_play">Google Play</string>
+    <string name="settings_tier_title">फ़्रेटपल्स स्तर पूर्वावलोकन</string>
+    <string name="settings_tier_billing_live">Play बिलिंग</string>
+    <string name="settings_tier_preview_mode">पूर्वावलोकन मोड</string>
+    <string name="settings_tier_free_name">मुफ़्त</string>
+    <string name="settings_tier_pro_name">PRO</string>
+    <string name="settings_tier_desc_format">सक्रिय: %1$s (%2$s)। मुफ़्त में असीमित ऑफ़लाइन ट्यूनर, मेट्रोनोम और A-B लूपर शामिल हैं; Pro कॉर्ड/BPM एक्सट्रैक्टर, HPSS आइसोलेटर, स्पीड-रैम्प और PDF/WAV निर्यात अनलॉक करता है।</string>
+    <string name="settings_tier_free_chip">मुफ़्त स्तर</string>
+    <string name="settings_tier_pro_chip">PRO पूर्वावलोकन</string>
+    <string name="settings_stats_title">अभ्यास बेंच स्ट्रीक</string>
+    <string name="settings_stats_add_10m">+10मि सत्र</string>
+    <string name="settings_stat_streak">स्ट्रीक</string>
+    <string name="settings_stat_best">सर्वश्रेष्ठ</string>
+    <string name="settings_stat_minutes">मिनट</string>
+    <string name="settings_stat_tuned">ट्यून स्वर</string>
+    <string name="settings_stat_days_format">%1$dदिन</string>
+    <string name="settings_stat_minutes_format">%1$dमि</string>
+    <string name="settings_appearance_title">थीम और कैलिब्रेशन</string>
+    <string name="settings_dynamic_color_title">Material You डायनामिक रंग</string>
+    <string name="settings_dynamic_color_desc">लूथियर एम्बर और एमराल्ड पैलेट बनाए रखने हेतु डिफ़ॉल्ट रूप से बंद</string>
+    <string name="settings_strobe_title">स्ट्रोब रिंग विश्लेषक</string>
+    <string name="settings_strobe_desc">ट्यूनर आर्क के चारों ओर घूमती हार्मोनिक लॉक रिंग</string>
+    <string name="settings_account_title">खाता और ऑफ़लाइन स्वामित्व</string>
+    <string name="settings_account_foss_desc" formatted="false">100% ओपन-सोर्स FOSS बिल्ड — शून्य नेटवर्क अनुमति, शून्य Google/Firebase SDK।</string>
+    <string name="settings_export_json">JSON निर्यात</string>
+    <string name="settings_restore_json">JSON पुनर्स्थापित</string>
+    <string name="settings_signed_in_format">साइन इन: %1$s (%2$s)</string>
+    <string name="settings_last_synced_format">अंतिम सिंक: %1$s</string>
+    <string name="settings_syncing">सिंक हो रहा है...</string>
+    <string name="settings_sync_backup">बैकअप सिंक</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_sign_in_desc" formatted="false">व्यक्तिगत क्लाउड बैकअप के लिए वैकल्पिक Google साइन-इन। मुख्य ऐप 100% ऑफ़लाइन चलता है।</string>
+    <string name="settings_sign_in_cta">साइन इन (वैकल्पिक क्लाउड सिंक)</string>
+    <string name="settings_backup_export_title">स्थानीय JSON बैकअप</string>
+    <string name="settings_backup_copy">पूरा JSON कॉपी करें</string>
+    <string name="settings_backup_clip_label">FretPulse बैकअप JSON</string>
+    <string name="settings_backup_import_title">JSON बैकअप पुनर्स्थापित करें</string>
+    <string name="settings_backup_import_label">FretPulse JSON बैकअप चिपकाएँ</string>
+    <string name="settings_backup_restore_cta">पुनर्स्थापित करें</string>
+    <string name="settings_status_tier_switched_format">पूर्वावलोकन %1$s पर बदला गया</string>
+    <string name="settings_status_signed_out">साइन आउट हो गया</string>
+    <string name="settings_status_signed_in_format">%1$s के रूप में साइन इन किया गया</string>
+    <string name="settings_status_sign_in_failed">साइन-इन रद्द या विफल।</string>
+    <string name="settings_status_synced_format">%1$d गीत और %2$d कस्टम ट्यूनिंग सिंक हुए -> %3$s</string>
+    <string name="settings_status_sync_failed">क्लाउड सिंक विफल।</string>
+    <string name="settings_status_logged_session_format">+%1$d मिनट अभ्यास सत्र दर्ज हुआ</string>
+    <string name="settings_status_backup_ready_format">स्थानीय JSON बैकअप तैयार (%1$d वर्ण)</string>
+    <string name="settings_status_restored_format">बैकअप से %1$d आइटम पुनर्स्थापित हुए</string>
+    <string name="settings_status_invalid_backup">अमान्य बैकअप JSON</string>
+
+    <!-- Widget, Media Notification & PDF Export -->
+    <string name="widget_title">फ़्रेटपल्स बेंच</string>
+    <string name="widget_stats_format">%1$dदिन स्ट्रीक · %2$dमि अभ्यास</string>
+    <string name="widget_last_note_format">अंतिम: %1$s</string>
+    <string name="widget_quick_tuner">त्वरित ट्यूनर</string>
+    <string name="widget_ab_looper">A-B लूपर</string>
+
+    <string name="media_default_title">अभ्यास लूप</string>
+    <string name="media_action_jump_a_long">A पर जाएँ</string>
+    <string name="media_action_speed_down_long" formatted="false">-5% गति</string>
+    <string name="media_artist_speed_format">FretPulse · %1$d%% गति</string>
+    <string name="media_notif_text_format">A-B अभ्यास लूप · %1$d%% गति</string>
+    <string name="media_channel_name">अभ्यास लूप नियंत्रण</string>
+    <string name="media_channel_desc">A-B अभ्यास लूप के लिए हैंड्स-फ़्री लॉक-स्क्रीन और सूचना नियंत्रण</string>
+
+    <string name="pdf_sheet_subtitle">FretPulse अभ्यास शीट</string>
+    <string name="pdf_meta_line_format">%1$s  |  %2$d BPM  |  %3$s  |  की: %4$s  |  कैपो: %5$d</string>
+    <string name="pdf_loop_line_format">लूप: %1$s - %2$s  |  गति: %3$d%%  |  ट्रांसपोज़: %4$d st</string>
+    <string name="pdf_section_chords">पहचानी गई कॉर्ड टाइमलाइन</string>
+    <string name="pdf_empty_chords">कॉर्ड भरने के लिए FretPulse में Pro कॉर्ड लैब चलाएँ।</string>
+    <string name="pdf_section_voicings">गिटार वॉइसिंग आरेख</string>
+    <string name="pdf_section_notes">अभ्यास नोट्स</string>
+</resources>

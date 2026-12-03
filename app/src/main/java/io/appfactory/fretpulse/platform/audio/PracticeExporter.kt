@@ -7,6 +7,7 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import androidx.core.content.FileProvider
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.dsp.ChordVoicingLibrary
 import io.appfactory.fretpulse.domain.dsp.FocusIsolator
 import io.appfactory.fretpulse.domain.dsp.StereoAudioData
@@ -15,6 +16,7 @@ import io.appfactory.fretpulse.domain.dsp.WsolaTimeStretcher
 import io.appfactory.fretpulse.domain.export.ChordProFormatter
 import io.appfactory.fretpulse.domain.model.FrettedVoicing
 import io.appfactory.fretpulse.domain.model.SongPracticePreset
+import io.appfactory.fretpulse.platform.AppLocaleManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -101,6 +103,7 @@ class PracticeExporter(private val context: Context) {
     }
 
     private fun drawPdfPracticePage(canvas: android.graphics.Canvas, song: SongPracticePreset) {
+        val locCtx = AppLocaleManager.wrapContext(context)
         val bgPaint = Paint().apply { color = Color.parseColor("#F7F4EC") }
         canvas.drawRect(0f, 0f, 595f, 842f, bgPaint)
 
@@ -124,14 +127,23 @@ class PracticeExporter(private val context: Context) {
 
         canvas.drawText(song.title, 42f, 56f, titlePaint)
         val metaLine =
-            "${song.artist.ifBlank { "FretPulse Practice Sheet" }}  |  " +
-                "${song.bpm} BPM  |  ${song.timeSignature.label}  |  " +
-                "Key: ${song.keySignature}  |  Capo: ${song.capoFret}"
+            locCtx.getString(
+                R.string.pdf_meta_line_format,
+                song.artist.ifBlank { locCtx.getString(R.string.pdf_sheet_subtitle) },
+                song.bpm,
+                song.timeSignature.label,
+                song.keySignature,
+                song.capoFret,
+            )
         canvas.drawText(metaLine, 42f, 78f, metaPaint)
         val loopLine =
-            "Loop: ${ChordProFormatter.formatClock(song.loopStartMs)} - " +
-                "${ChordProFormatter.formatClock(song.loopEndMs)}  |  " +
-                "Speed: ${song.speedPercent}%  |  Transpose: ${song.transposeSemitones} st"
+            locCtx.getString(
+                R.string.pdf_loop_line_format,
+                ChordProFormatter.formatClock(song.loopStartMs),
+                ChordProFormatter.formatClock(song.loopEndMs),
+                song.speedPercent,
+                song.transposeSemitones,
+            )
         canvas.drawText(loopLine, 42f, 96f, metaPaint)
         canvas.drawLine(42f, 110f, 553f, 110f, accentPaint)
 
@@ -141,26 +153,12 @@ class PracticeExporter(private val context: Context) {
                 textSize = 14f
                 typeface = Typeface.DEFAULT_BOLD
             }
-        canvas.drawText("Detected Chord Timeline", 42f, 138f, sectionPaint)
-
-        val chordLines = song.chords.chunked(4)
-        var y = 164f
-        if (chordLines.isEmpty()) {
-            canvas.drawText("Run Pro Chord Lab in FretPulse to populate chords.", 42f, y, metaPaint)
-            y += 24f
-        } else {
-            chordLines.take(10).forEach { row ->
-                val startClock = ChordProFormatter.formatClock(row.first().startMs)
-                val line = "[$startClock]  " + row.joinToString("   |   ") { it.symbol }
-                canvas.drawText(line, 42f, y, metaPaint)
-                y += 20f
-            }
-        }
+        var y = drawPdfChordTimeline(canvas, locCtx, song, sectionPaint, metaPaint)
 
         val uniqueChords = song.chords.distinctBy { it.symbol }.take(6)
         if (uniqueChords.isNotEmpty()) {
             y += 16f
-            canvas.drawText("Guitar Voicing Diagrams", 42f, y, sectionPaint)
+            canvas.drawText(locCtx.getString(R.string.pdf_section_voicings), 42f, y, sectionPaint)
             y += 18f
             uniqueChords.forEachIndexed { idx, chord ->
                 val col = idx % 3
@@ -175,13 +173,36 @@ class PracticeExporter(private val context: Context) {
 
         if (song.notes.isNotBlank()) {
             y += 16f
-            canvas.drawText("Practice Notes", 42f, y, sectionPaint)
+            canvas.drawText(locCtx.getString(R.string.pdf_section_notes), 42f, y, sectionPaint)
             y += 18f
             song.notes.chunked(78).take(6).forEach { line ->
                 canvas.drawText(line, 42f, y, metaPaint)
                 y += 16f
             }
         }
+    }
+
+    private fun drawPdfChordTimeline(
+        canvas: android.graphics.Canvas,
+        locCtx: Context,
+        song: SongPracticePreset,
+        sectionPaint: Paint,
+        metaPaint: Paint,
+    ): Float {
+        canvas.drawText(locCtx.getString(R.string.pdf_section_chords), 42f, 138f, sectionPaint)
+        val chordLines = song.chords.chunked(4)
+        var y = 164f
+        if (chordLines.isEmpty()) {
+            canvas.drawText(locCtx.getString(R.string.pdf_empty_chords), 42f, y, metaPaint)
+            return y + 24f
+        }
+        chordLines.take(10).forEach { row ->
+            val startClock = ChordProFormatter.formatClock(row.first().startMs)
+            val line = "[$startClock]  " + row.joinToString("   |   ") { it.symbol }
+            canvas.drawText(line, 42f, y, metaPaint)
+            y += 20f
+        }
+        return y
     }
 
     private fun drawPdfFretboard(canvas: android.graphics.Canvas, voicing: FrettedVoicing, x: Float, y: Float) {

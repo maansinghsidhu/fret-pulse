@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">弦脉冲</string>
+    <string name="shortcut_tuner">半音调音器</string>
+    <string name="shortcut_metronome">点按节拍器</string>
+    <string name="shortcut_looper">A-B 循环器</string>
+    <string name="widget_description">显示练习连击天数、总练习分钟数、上次调音音名，并一键进入调音器或 A-B 循环器。</string>
+
+    <!-- Navigation -->
+    <string name="nav_tuner">调音</string>
+    <string name="nav_tuner_cd">乐器调音器</string>
+    <string name="nav_metronome">节拍</string>
+    <string name="nav_metronome_cd">点按测速节拍器</string>
+    <string name="nav_looper">循环</string>
+    <string name="nav_looper_cd">A-B 循环器与和弦实验室</string>
+    <string name="nav_settings">工作台</string>
+    <string name="nav_settings_cd">工作台设置与版本</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="pro_badge">PRO</string>
+    <string name="pro_try_button">试用 Pro</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_play">播放</string>
+    <string name="action_pause">暂停</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Domain: Instruments & Tunings -->
+    <string name="instrument_guitar">吉他</string>
+    <string name="instrument_bass">贝斯</string>
+    <string name="instrument_ukulele">尤克里里</string>
+    <string name="instrument_violin">小提琴</string>
+    <string name="instrument_custom">自定义</string>
+    <string name="voicing_piano">钢琴</string>
+
+    <string name="tuning_chromatic">半音阶</string>
+    <string name="tuning_guitar_standard">吉他标准调弦</string>
+    <string name="tuning_guitar_drop_d">Drop D 降D</string>
+    <string name="tuning_guitar_dadgad">DADGAD</string>
+    <string name="tuning_guitar_open_g">开放 G (Open G)</string>
+    <string name="tuning_guitar_half_down">降半音</string>
+    <string name="tuning_bass_4_std">四弦贝斯</string>
+    <string name="tuning_bass_5_std">五弦贝斯</string>
+    <string name="tuning_ukulele_std">尤克里里标准</string>
+    <string name="tuning_violin_std">小提琴标准</string>
+
+    <!-- Domain: Metronome, Focus & Chords -->
+    <string name="beat_accent_accent">强拍</string>
+    <string name="beat_accent_medium">次强</string>
+    <string name="beat_accent_normal">常规</string>
+    <string name="beat_accent_mute">静音</string>
+
+    <string name="focus_full_mix_label">完整混音</string>
+    <string name="focus_center_solo_label">中央独奏</string>
+    <string name="focus_backing_track_label">伴奏 (-主音)</string>
+    <string name="focus_harmonic_solo_label">谐波音色 (HPSS)</string>
+    <string name="focus_percussive_solo_label">打击瞬态 (HPSS)</string>
+    <string name="focus_bass_focus_label">低音 (&lt;260 Hz)</string>
+
+    <string name="chord_quality_major">大三和弦</string>
+    <string name="chord_quality_minor">小三和弦</string>
+    <string name="chord_quality_dom7">属七和弦</string>
+    <string name="chord_quality_min7">小七和弦</string>
+    <string name="chord_quality_maj7">大七和弦</string>
+    <string name="chord_quality_sus4">挂四和弦</string>
+    <string name="chord_quality_dim">减三和弦</string>
+
+    <!-- Domain: Theme & Tier -->
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">象牙纸</string>
+    <string name="theme_dark">哑光胶木</string>
+
+    <string name="entitlement_default_free">免费版</string>
+    <string name="entitlement_local_preview">本地 Pro 预览</string>
+    <string name="entitlement_play_billing">Google Play Pro</string>
+
+    <!-- Tuner Screen -->
+    <string name="tuner_title">制琴师调音台</string>
+    <string name="tuner_subtitle">亚音分精度 YIN 音高与频闪分析器</string>
+    <string name="tuner_a4_decrease_cd">降低 A4 校准频率</string>
+    <string name="tuner_a4_label_format">A4=%1$d Hz</string>
+    <string name="tuner_a4_increase_cd">升高 A4 校准频率</string>
+    <string name="tuner_strobe">频闪环</string>
+    <string name="tuner_delete_cd_format">删除 %1$s</string>
+    <string name="tuner_custom_button">自定义</string>
+    <string name="tuner_prompt_idle">拨动琴弦或点击参考音弦钮</string>
+    <string name="tuner_lock_in_tune_format">音准锁定 (%1$s)</string>
+    <string name="tuner_status_flat">偏低 — 拧紧</string>
+    <string name="tuner_status_sharp">偏高 — 拧松</string>
+    <string name="tuner_pegs_title">琴弦参考音钮</string>
+    <string name="tuner_pegs_hint">点按音钮试听</string>
+    <string name="tuner_peg_cd_format">第 %1$d 弦，%2$s，%3$d 赫兹</string>
+    <string name="tuner_hz_format">%1$d Hz</string>
+    <string name="tuner_mic_stop">停止实时麦克风</string>
+    <string name="tuner_mic_start">开启实时麦克风</string>
+    <string name="tuner_calibrator_title">工作台校准测试（测试指针与频闪锁定）</string>
+    <string name="tuner_test_flat">-15¢ 偏低</string>
+    <string name="tuner_test_lock">0¢ 锁定</string>
+    <string name="tuner_test_sharp">+15¢ 偏高</string>
+    <string name="tuner_dialog_title">新建自定义调弦</string>
+    <string name="tuner_dialog_name_label">调弦名称</string>
+    <string name="tuner_dialog_notes_label">4-12 个音符 CSV（如 D2,A2,D3,F#3,A3,D4）</string>
+    <string name="tuner_dialog_save">保存调弦</string>
+    <string name="tuner_cents_format">%1$+.1f ¢</string>
+    <string name="tuner_cents_zero">0.0 ¢</string>
+    <string name="tuner_freq_format">%1$.2f Hz</string>
+    <string name="tuner_freq_idle">--.-- Hz</string>
+    <string name="tuner_semantics_reading_format">调音读数 %1$s，%2$s 音分，%3$s 赫兹</string>
+    <string name="tuner_semantics_idle">调音器待机，等待乐器信号</string>
+    <string name="tuner_status_mic_denied">麦克风权限被拒绝 — 请在系统设置中开启麦克风，或使用下方参考音钮。</string>
+    <string name="tuner_status_saved_format">已保存调弦 \"%1$s\"</string>
+    <string name="tuner_status_invalid_notes">自定义调弦音符无效</string>
+
+    <!-- Metronome Screen -->
+    <string name="metronome_title">脉冲节拍器</string>
+    <string name="metronome_subtitle">支持奇数拍号与触觉重音的无漂移 PCM 采样时钟</string>
+    <string name="metronome_tap_pad_cd">点按测速区</string>
+    <string name="metronome_tap_tempo">点按测速</string>
+    <string name="metronome_tap_count_format">%1$d 次点击</string>
+    <string name="metronome_stop_pulse">停止节拍</string>
+    <string name="metronome_start_pulse">开始节拍</string>
+    <string name="metronome_sound_on">滴答声开启</string>
+    <string name="metronome_sound_muted">静音</string>
+    <string name="metronome_haptics_on">触觉脉冲开启</string>
+    <string name="metronome_haptics_off">触觉关闭</string>
+    <string name="metronome_beat_accents_title">拍点重音（点按切换）</string>
+    <string name="metronome_beat_active_format">第 %1$d 拍</string>
+    <string name="metronome_ready">就绪</string>
+    <string name="metronome_beat_accent_cd_format">第 %1$d 拍重音 %2$s</string>
+    <string name="metronome_tempo_slider_cd_format">速度滑块 %1$d BPM</string>
+    <string name="metronome_meter_label">拍号</string>
+    <string name="metronome_subdivision_label">细分</string>
+    <string name="metronome_bpm_subtitle_format">BPM · %1$s (%2$s)</string>
+    <string name="metronome_decrease_5_cd">速度减 5 BPM</string>
+    <string name="metronome_increase_5_cd">速度加 5 BPM</string>
+    <string name="metronome_decrease_1_cd">速度减 1 BPM</string>
+    <string name="metronome_increase_1_cd">速度加 1 BPM</string>
+
+    <!-- Looper Screen -->
+    <string name="looper_title">A-B 练习循环器</string>
+    <string name="looper_subtitle">无限时长离线变速慢放与和弦实验室</string>
+    <string name="looper_import_short">导入</string>
+    <string name="looper_import_audio">导入音频</string>
+    <string name="looper_loading_tracks">正在准备离线声学练习曲目...</string>
+    <string name="looper_empty_title">未加载音频曲目</string>
+    <string name="looper_empty_body">导入本地 WAV、MP3、M4A、FLAC 或 OGG 文件，开启无限离线 A-B 循环练习。</string>
+    <string name="looper_delete_song_cd_format">删除 %1$s</string>
+    <string name="looper_set_a">设为 A</string>
+    <string name="looper_set_b">设为 B</string>
+    <string name="looper_full_track">整曲</string>
+    <string name="looper_jump_a">跳至 A</string>
+    <string name="looper_pause">暂停</string>
+    <string name="looper_play_loop">播放循环</string>
+    <string name="looper_mode_loop">循环</string>
+    <string name="looper_mode_once">单次</string>
+    <string name="looper_wsola_tempo">WSOLA 变速</string>
+    <string name="looper_speed_readout_format">%1$.2fx (%2$d%%)</string>
+    <string name="looper_speed_down_cd">减速百分之五</string>
+    <string name="looper_speed_up_cd">加速百分之五</string>
+    <string name="looper_pitch_transpose">变调移调</string>
+    <string name="looper_transpose_down_cd">降 1 个半音</string>
+    <string name="looper_transpose_up_cd">升 1 个半音</string>
+    <string name="looper_transpose_reset_cd">重置移调</string>
+    <string name="looper_transpose_value_format">%1$d 半音</string>
+    <string name="looper_transpose_pos_format">+%1$d 半音</string>
+    <string name="looper_chord_lab_title">DSP 和弦、调性与 BPM 实验室</string>
+    <string name="looper_analyzing">分析中...</string>
+    <string name="looper_analyze">分析</string>
+    <string name="looper_chord_unlock_title">色度图和弦与变调夹提取器</string>
+    <string name="looper_chord_unlock_desc">离线自动识别和弦、调性、BPM、智能变调夹指法与实时指型图。</string>
+    <string name="looper_chip_bpm">BPM</string>
+    <string name="looper_chip_key">调性</string>
+    <string name="looper_chip_capo">变调夹</string>
+    <string name="looper_capo_open">空弦</string>
+    <string name="looper_capo_fret_format">%1$d 品</string>
+    <string name="looper_smart_capo_format">智能变调夹：%1$s</string>
+    <string name="looper_capo_none">无变调夹</string>
+    <string name="looper_capo_open_format">无变调夹 · 开放指型 (%1$s)</string>
+    <string name="looper_capo_fret_summary_format">变调夹 %1$d 品 (%2$s)</string>
+    <string name="looper_focus_ramp_title">HPSS 焦点分离与渐进提速</string>
+    <string name="looper_focus_unlock_title">分轨聚焦与渐进提速训练器</string>
+    <string name="looper_focus_unlock_desc">通过端侧 HPSS 独奏/弱化人声、鼓或贝斯，并按循环次数自动提速。</string>
+    <string name="looper_separating_stems">正在离线分离谐波与打击分轨...</string>
+    <string name="looper_speed_ramp_title">渐进提速训练器</string>
+    <string name="looper_speed_ramp_format">%1$d%% → %2$d%% (每 %4$d 次循环 +%3$d%%) · 第 %5$d/%6$d 次</string>
+    <string name="looper_export_notes_title">导出谱表与练习笔记</string>
+    <string name="looper_export_unlock_title">ChordPro、PDF 练习谱与 WAV 片段导出</string>
+    <string name="looper_export_unlock_desc">导出可打印练习谱以及变速/变调后的 A-B WAV 音频片段。</string>
+    <string name="looper_preset_title_label">预设标题</string>
+    <string name="looper_notes_label">练习笔记 / 指法提示</string>
+    <string name="looper_save_preset">保存练习预设</string>
+    <string name="looper_export_cho">.cho</string>
+    <string name="looper_export_pdf">PDF</string>
+    <string name="looper_export_wav">WAV 循环</string>
+    <string name="looper_waveform_cd">带 A-B 循环标记的交互式音频波形</string>
+    <string name="looper_jump_chord_cd_format">跳转到 %2$s 处的和弦 %1$s</string>
+    <string name="looper_piano_keys_format">琴键：%1$s</string>
+    <string name="looper_fret_pos_format">%1$d 品 · %2$s</string>
+    <string name="looper_open_pos_format">开放把位 · %1$s</string>
+    <string name="looper_fretted_diagram_cd_format">%2$s 的 %1$s 和弦图</string>
+    <string name="looper_piano_diagram_cd_format">%1$s 的钢琴键盘和弦图：%2$s</string>
+    <string name="looper_status_loaded_format">已加载 \"%1$s\"（离线循环就绪）</string>
+    <string name="looper_status_decode_failed">无法解码所选音频文件。</string>
+    <string name="looper_status_focus_pro">焦点分离（HPSS / Mid-Side）为 Pro 功能，点击“试用 Pro”即可体验！</string>
+    <string name="looper_status_chord_pro">端侧色度图和弦/BPM 分析为 Pro 功能，点击“试用 Pro”即可体验！</string>
+    <string name="looper_status_analysis_format">识别结果：%1$d BPM · %2$s · %3$s</string>
+    <string name="looper_status_ramp_pro">渐进提速训练器为 Pro 功能，点击“试用 Pro”即可体验！</string>
+    <string name="looper_status_saved_preset">已保存练习预设</string>
+    <string name="looper_status_export_pro">谱表与音频片段导出为 Pro 功能，点击“试用 Pro”即可体验！</string>
+    <string name="looper_status_audio_not_loaded">尚未加载音频</string>
+    <string name="looper_status_share_title_format">分享 %1$s</string>
+    <string name="looper_status_exported_format">已导出 %1$s</string>
+    <string name="looper_status_pro_enabled">已启用 Pro 预览</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">工作台设置</string>
+    <string name="settings_workspace_format">%1$s · 工作区 %2$s</string>
+    <string name="settings_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="settings_channel_play">Google Play</string>
+    <string name="settings_tier_title">版本等级预览</string>
+    <string name="settings_tier_billing_live">Play 结算</string>
+    <string name="settings_tier_preview_mode">预览模式</string>
+    <string name="settings_tier_free_name">免费版</string>
+    <string name="settings_tier_pro_name">PRO</string>
+    <string name="settings_tier_desc_format">当前：%1$s (%2$s)。免费版包含无限离线调音器、节拍器与 A-B 循环器；Pro 解锁和弦/BPM 提取、HPSS 焦点分离、渐进提速及 PDF/WAV 导出。</string>
+    <string name="settings_tier_free_chip">免费版</string>
+    <string name="settings_tier_pro_chip">PRO 预览</string>
+    <string name="settings_stats_title">练习连击统计</string>
+    <string name="settings_stats_add_10m">+10分钟练习</string>
+    <string name="settings_stat_streak">连击</string>
+    <string name="settings_stat_best">最佳</string>
+    <string name="settings_stat_minutes">分钟</string>
+    <string name="settings_stat_tuned">已调音</string>
+    <string name="settings_stat_days_format">%1$d天</string>
+    <string name="settings_stat_minutes_format">%1$d分</string>
+    <string name="settings_appearance_title">外观与校准</string>
+    <string name="settings_dynamic_color_title">Material You 动态取色</string>
+    <string name="settings_dynamic_color_desc">默认关闭以保留制琴琥珀与祖母绿配色</string>
+    <string name="settings_strobe_title">频闪环分析器</string>
+    <string name="settings_strobe_desc">调音表盘外圈的旋转泛音锁定环</string>
+    <string name="settings_account_title">账户与本地备份</string>
+    <string name="settings_account_foss_desc" formatted="false">100% 开源 FOSS 构建 — 零网络权限，不含任何 Google/Firebase SDK。</string>
+    <string name="settings_export_json">导出 JSON</string>
+    <string name="settings_restore_json">恢复 JSON</string>
+    <string name="settings_signed_in_format">已登录：%1$s (%2$s)</string>
+    <string name="settings_last_synced_format">上次同步：%1$s</string>
+    <string name="settings_syncing">同步中...</string>
+    <string name="settings_sync_backup">同步备份</string>
+    <string name="settings_sign_out">退出登录</string>
+    <string name="settings_sign_in_desc" formatted="false">可选 Google 登录用于个人云端备份。核心功能 100% 离线运行。</string>
+    <string name="settings_sign_in_cta">登录（可选云同步）</string>
+    <string name="settings_backup_export_title">本地 JSON 备份</string>
+    <string name="settings_backup_copy">复制完整 JSON</string>
+    <string name="settings_backup_clip_label">FretPulse 备份 JSON</string>
+    <string name="settings_backup_import_title">恢复 JSON 备份</string>
+    <string name="settings_backup_import_label">粘贴 FretPulse JSON 备份内容</string>
+    <string name="settings_backup_restore_cta">恢复</string>
+    <string name="settings_status_tier_switched_format">已切换预览至 %1$s</string>
+    <string name="settings_status_signed_out">已退出登录</string>
+    <string name="settings_status_signed_in_format">已登录为 %1$s</string>
+    <string name="settings_status_sign_in_failed">登录已取消或失败。</string>
+    <string name="settings_status_synced_format">已同步 %1$d 首曲目与 %2$d 个调弦 -> %3$s</string>
+    <string name="settings_status_sync_failed">云端同步失败。</string>
+    <string name="settings_status_logged_session_format">已记录 +%1$d 分钟练习</string>
+    <string name="settings_status_backup_ready_format">本地 JSON 备份已就绪（%1$d 字符）</string>
+    <string name="settings_status_restored_format">已从备份恢复 %1$d 项</string>
+    <string name="settings_status_invalid_backup">备份 JSON 无效</string>
+
+    <!-- Widget, Media Notification & PDF Export -->
+    <string name="widget_title">弦脉冲工作台</string>
+    <string name="widget_stats_format">%1$d天连击 · 累计 %2$d分</string>
+    <string name="widget_last_note_format">上次：%1$s</string>
+    <string name="widget_quick_tuner">快速调音</string>
+    <string name="widget_ab_looper">A-B 循环</string>
+
+    <string name="media_default_title">练习循环</string>
+    <string name="media_action_jump_a_long">跳至 A 点</string>
+    <string name="media_action_speed_down_long" formatted="false">-5% 速度</string>
+    <string name="media_artist_speed_format">FretPulse · %1$d%% 速度</string>
+    <string name="media_notif_text_format">A-B 练习循环 · %1$d%% 速度</string>
+    <string name="media_channel_name">练习循环控制</string>
+    <string name="media_channel_desc">用于 A-B 练习循环的锁屏与通知栏免提控制</string>
+
+    <string name="pdf_sheet_subtitle">FretPulse 练习谱</string>
+    <string name="pdf_meta_line_format">%1$s  |  %2$d BPM  |  %3$s  |  调性：%4$s  |  变调夹：%5$d</string>
+    <string name="pdf_loop_line_format">循环：%1$s - %2$s  |  速度：%3$d%%  |  移调：%4$d 半音</string>
+    <string name="pdf_section_chords">识别的和弦时间线</string>
+    <string name="pdf_empty_chords">在 FretPulse 中运行 Pro 和弦实验室以填充和弦。</string>
+    <string name="pdf_section_voicings">吉他和弦指型图</string>
+    <string name="pdf_section_notes">练习笔记</string>
+</resources>

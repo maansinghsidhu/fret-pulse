@@ -50,11 +50,13 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.model.BeatAccent
 import io.appfactory.fretpulse.domain.model.Subdivision
 import io.appfactory.fretpulse.domain.model.TimeSignature
@@ -78,12 +80,12 @@ fun MetronomeScreen(state: MetronomeUiState, viewModel: MetronomeViewModel, modi
     ) {
         Column {
             Text(
-                text = "Pulse Metronome",
+                text = stringResource(R.string.metronome_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = "Zero-drift PCM sample clock with odd meters & haptic accents",
+                text = stringResource(R.string.metronome_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -138,6 +140,7 @@ private fun MetronomeTransportRow(
         label = "tapTempoScale",
     )
 
+    val tapPadCd = stringResource(R.string.metronome_tap_pad_cd)
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedButton(
             onClick = {
@@ -150,17 +153,17 @@ private fun MetronomeTransportRow(
                 .weight(1f)
                 .heightIn(min = 84.dp)
                 .scale(tapScale)
-                .semantics { contentDescription = "Tap tempo pad" },
+                .semantics { contentDescription = tapPadCd },
             shape = MaterialTheme.shapes.large,
             border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Outlined.TouchApp, contentDescription = null)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text("TAP TEMPO", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.metronome_tap_tempo), style = MaterialTheme.typography.titleMedium)
                 if (tapCount > 0) {
                     Text(
-                        text = "$tapCount taps",
+                        text = stringResource(R.string.metronome_tap_count_format, tapCount),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -184,7 +187,14 @@ private fun MetronomeTransportRow(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(if (isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, contentDescription = null)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(if (isPlaying) "STOP PULSE" else "START PULSE", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    if (isPlaying) {
+                        stringResource(R.string.metronome_stop_pulse)
+                    } else {
+                        stringResource(R.string.metronome_start_pulse)
+                    },
+                    style = MaterialTheme.typography.titleMedium,
+                )
             }
         }
     }
@@ -207,14 +217,30 @@ private fun MetronomeSensoryToggles(
                     contentDescription = null,
                 )
             },
-            label = { Text(if (soundEnabled) "Click Audio On" else "Muted") },
+            label = {
+                Text(
+                    if (soundEnabled) {
+                        stringResource(R.string.metronome_sound_on)
+                    } else {
+                        stringResource(R.string.metronome_sound_muted)
+                    },
+                )
+            },
             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
         )
         FilterChip(
             selected = hapticsEnabled,
             onClick = onToggleHaptics,
             leadingIcon = { Icon(Icons.Outlined.Vibration, contentDescription = null) },
-            label = { Text(if (hapticsEnabled) "Haptic Pulse On" else "Haptics Off") },
+            label = {
+                Text(
+                    if (hapticsEnabled) {
+                        stringResource(R.string.metronome_haptics_on)
+                    } else {
+                        stringResource(R.string.metronome_haptics_off)
+                    },
+                )
+            },
             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
         )
     }
@@ -230,9 +256,14 @@ private fun BeatAccentSequencerCard(
 ) {
     BenchSectionCard {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Beat Accents (Tap to Cycle)", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.metronome_beat_accents_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = if (isPlaying && activeBeatIndex >= 0) "Beat ${activeBeatIndex + 1}" else "Ready",
+                text =
+                if (isPlaying && activeBeatIndex >= 0) {
+                    stringResource(R.string.metronome_beat_active_format, activeBeatIndex + 1)
+                } else {
+                    stringResource(R.string.metronome_ready)
+                },
                 style = TabularMetricStyle,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -275,13 +306,15 @@ private fun BeatAccentBar(
             MaterialTheme.colorScheme.onSurface
         }
     val heightDp = beatBarHeight(accent)
+    val accentLabel = stringResource(accent.labelRes)
+    val accentCd = stringResource(R.string.metronome_beat_accent_cd_format, beatIndex + 1, accentLabel)
     Box(
         modifier =
         modifier
             .widthIn(min = 48.dp)
             .heightIn(min = 48.dp)
             .height(60.dp)
-            .semantics { contentDescription = "Beat ${beatIndex + 1} accent ${accent.name}" }
+            .semantics { contentDescription = accentCd }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.BottomCenter,
     ) {
@@ -336,6 +369,7 @@ private fun BpmTempoBenchCard(
     onSelectSignature: (TimeSignature) -> Unit,
     onSelectSubdivision: (Subdivision) -> Unit,
 ) {
+    val sliderCd = stringResource(R.string.metronome_tempo_slider_cd_format, state.bpm)
     BenchSectionCard {
         BpmHeaderRow(state = state, onSetBpm = onSetBpm)
         Slider(
@@ -346,9 +380,13 @@ private fun BpmTempoBenchCard(
             Modifier
                 .fillMaxWidth()
                 .padding(top = 6.dp)
-                .semantics { contentDescription = "Tempo slider ${state.bpm} BPM" },
+                .semantics { contentDescription = sliderCd },
         )
-        Text("Meter", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            stringResource(R.string.metronome_meter_label),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Spacer(modifier = Modifier.height(4.dp))
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -366,7 +404,7 @@ private fun BpmTempoBenchCard(
         }
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            "Subdivision",
+            stringResource(R.string.metronome_subdivision_label),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -390,6 +428,10 @@ private fun BpmTempoBenchCard(
 
 @Composable
 private fun BpmHeaderRow(state: MetronomeUiState, onSetBpm: (Int) -> Unit) {
+    val dec5Cd = stringResource(R.string.metronome_decrease_5_cd)
+    val inc5Cd = stringResource(R.string.metronome_increase_5_cd)
+    val dec1Cd = stringResource(R.string.metronome_decrease_1_cd)
+    val inc1Cd = stringResource(R.string.metronome_increase_1_cd)
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -402,7 +444,12 @@ private fun BpmHeaderRow(state: MetronomeUiState, onSetBpm: (Int) -> Unit) {
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = "BPM · ${state.tempoMarking} (${state.timeSignature.label})",
+                text =
+                stringResource(
+                    R.string.metronome_bpm_subtitle_format,
+                    state.tempoMarking,
+                    state.timeSignature.label,
+                ),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -411,21 +458,21 @@ private fun BpmHeaderRow(state: MetronomeUiState, onSetBpm: (Int) -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 OutlinedButton(
                     onClick = { onSetBpm(state.bpm - 5) },
-                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Decrease tempo 5 BPM" },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = dec5Cd },
                 ) { Text("-5", style = TabularMetricStyle) }
                 OutlinedButton(
                     onClick = { onSetBpm(state.bpm + 5) },
-                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Increase tempo 5 BPM" },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = inc5Cd },
                 ) { Text("+5", style = TabularMetricStyle) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 OutlinedButton(
                     onClick = { onSetBpm(state.bpm - 1) },
-                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Decrease tempo 1 BPM" },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = dec1Cd },
                 ) { Text("-1", style = TabularMetricStyle) }
                 OutlinedButton(
                     onClick = { onSetBpm(state.bpm + 1) },
-                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Increase tempo 1 BPM" },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = inc1Cd },
                 ) { Text("+1", style = TabularMetricStyle) }
             }
         }

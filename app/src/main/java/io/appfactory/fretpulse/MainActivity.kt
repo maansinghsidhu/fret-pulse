@@ -1,5 +1,6 @@
 package io.appfactory.fretpulse
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.fretpulse.domain.model.ThemeMode
 import io.appfactory.fretpulse.domain.model.UserSettings
+import io.appfactory.fretpulse.platform.AppLocaleManager
 import io.appfactory.fretpulse.ui.AppRoot
 import io.appfactory.fretpulse.ui.BenchTab
 import io.appfactory.fretpulse.ui.theme.FretPulseTheme
@@ -26,6 +28,10 @@ class MainActivity : ComponentActivity() {
     private var navDispatchNonce by mutableIntStateOf(0)
     private var requestedTab by mutableStateOf(BenchTab.TUNER)
     private var incomingAudioUri by mutableStateOf<Uri?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

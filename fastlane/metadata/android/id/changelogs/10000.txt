@@ -1,0 +1,6 @@
+Rilis perdana (v1.0.0) FretPulse:
+• Tuner kromatik & strobo YIN/MPM sub-cent dengan osiloskop dan setelan alternatif
+• Metronom tap-tempo haptik bebas-geser dengan birama ganjil (5/4, 7/8, 9/8, 12/8) dan subdivisi
+• Looper A-B offline tanpa batas dengan WSOLA (0,35x–1,5x) dan transposisi +/-12 seminada
+• Detektor DSP akor/kunci/BPM, isolator HPSS, pelatih speed-ramp & ekspor ChordPro/PDF/WAV
+• Kontrol MediaSession, Share Target audio/* & widget Glance

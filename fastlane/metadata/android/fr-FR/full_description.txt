@@ -1,0 +1,26 @@
+Besoin d'un ralentisseur musical en boucle A-B hors ligne et sans publicité pour travailler votre instrument ? FretPulse réunit un accordeur stroboscopique chromatique de précision, un métronome haptique sans dérive, un lecteur de boucles A-B illimité et un détecteur d'accords embarqué dans un établi de luthier de poche.
+
+Transposez vos morceaux hors ligne, ralentissez les solos jusqu'à 0,35x sans artefact métallique et accordez au centième près sans abonnement ni coupure à 25 %.
+
+ÉTABLI D'ENTRAÎNEMENT GRATUIT (100 % HORS LIGNE)
+• Accordeur chromatique & stroboscopique YIN/MPM sub-cent : conçu pour guitare, basse, ukulélé et violon (Drop-D, DADGAD, Open-G et accordages personnalisés) avec aiguille oscilloscope et anneau stroboscopique vert émeraude.
+• Métronome Tap-Tempo haptique sans dérive : barres d'accentuation réglables, subdivisions (noire, croche, triolet, double-croche) et mesures asymétriques (5/4, 6/8, 7/8, 9/8, 12/8).
+• Boucleur A-B illimité & WSOLA : étirement temporel local (0,35x–1,5x avec hauteur préservée) et transposition +/-12 demi-tons sans limite de durée ni pub.
+• Forme d'onde interactive & préréglages : navigation tactile avec marqueurs A-B et sauvegarde locale Room.
+
+LABO DSP PRO SUR L'APPAREIL (SANS CLOUD)
+• Détecteur d'accords & chronologie hors ligne : chromagramme FFT + extracteur Viterbi d'accords, tonalité et BPM avec diagrammes guitare, ukulélé et piano et suggestion de capodastre.
+• Isolateur de focus HPSS : séparation harmonique/percussive et modes Mid-Side/passe-bande pour isoler ou atténuer voix, guitare solo ou basse hors ligne.
+• Entraîneur de vitesse progressif : augmente automatiquement le tempo (ex. 65 % à 100 % par paliers de +5 % toutes les N boucles).
+• Exports hors ligne : grilles ChordPro (.cho), fiches PDF A4 imprimables avec diagrammes et extraits WAV A-B ralentis ou transposés.
+
+FONCTIONS NATIVES ANDROID
+• Contrôles écran verrouillé & notification (MediaSession) : retour à A, lecture/pause et -5 % de vitesse mains libres.
+• Cible de partage audio : ouvrez vos fichiers audio/* directement depuis Fichiers ou mémos vocaux.
+• Widget Glance : série de pratique, minutes totales, dernière note accordée et raccourcis directs.
+• Raccourcis d'application : accès instantané à l'Accordeur, au Métronome et au Boucleur A-B.
+
+CONFIDENTIALITÉ & OPEN SOURCE
+• Zéro permission Internet (variante FOSS) : la version F-Droid / GitHub ne demande aucune permission INTERNET.
+• Zéro pub & zéro traceur : aucun SDK publicitaire ni télémétrie.
+• Open Source (Apache-2.0) : code Kotlin & Jetpack Compose avec modes Papier Ivoire et Bakélite.

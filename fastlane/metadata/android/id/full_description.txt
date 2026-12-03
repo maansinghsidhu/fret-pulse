@@ -1,0 +1,26 @@
+Butuh pemutar musik lambat dan pengulang loop A-B offline tanpa iklan untuk latihan instrumen? FretPulse menggabungkan tuner strobo kromatik presisi, metronom haptik bebas-geser, pemutar loop A-B tanpa batas, dan detektor akor langsung di perangkat dalam satu meja kerja luthier saku.
+
+Transposisi lagu secara offline, perlambat solo rumit hingga 0,35x tanpa suara aneh, dan stem instrumen Anda dengan akurasi sub-cent tanpa paywall atau batas 25%.
+
+MEJA LATIHAN GRATIS (100% OFFLINE)
+• Tuner Kromatik & Strobo YIN/MPM Sub-Cent: Untuk Gitar, Bas, Ukulele, dan Biola dengan Drop-D, DADGAD, Open-G, serta setelan kustom, lengkap dengan jarum osiloskop dan cincin strobo hijau zamrud.
+• Metronom Tap-Tempo Haptik Bebas-Geser: Bilah aksen yang dapat diatur, subdivisi (seperempat, seperdelapan, triplet, seperenambelas), dan birama ganjil 5/4, 6/8, 7/8, 9/8, 12/8.
+• Looper Praktik A-B & WSOLA Tanpa Batas: Time-stretching lokal (0,35x–1,5x dengan nada terjaga) dan transposisi +/-12 seminada tanpa batas durasi dan tanpa iklan.
+• Gelombang Interaktif & Preset: Bentuk gelombang yang dapat digeser dengan penanda A-B dan preset tersimpan di Room.
+
+LAB DSP PRO DI PERANGKAT (TANPA CLOUD)
+• Detektor Akor, Kunci & BPM Offline: Kromagram FFT lokal + ekstraktor Viterbi lengkap dengan diagram Gitar, Ukulele, dan Piano serta saran kapo pintar.
+• Isolator Fokus HPSS: Pemisahan harmonik/perkusi dan mode Mid-Side/Bandpass untuk memisahkan atau meredam vokal, gitar utama, atau bas secara offline.
+• Pelatih Speed-Ramp Progresif: Menaikkan tempo otomatis (mis. 65% ke 100% tiap N loop) saat kedua tangan memegang instrumen.
+• Ekspor Latihan Offline: Ekspor bagan ChordPro (.cho), lembar latihan PDF A4 siap cetak dengan diagram akor, dan klip WAV A-B.
+
+FITUR NATIVE ANDROID
+• Kontrol Layar Kunci & Notifikasi (MediaSession): Lompat ke A, Putar/Jeda, atau turunkan kecepatan -5% tanpa menyentuh layar utama.
+• Target Berbagi Audio: Buka file audio/* langsung dari Pengelola File atau rekaman suara ke Looper A-B.
+• Widget Layar Utama Glance: Tampilkan streak latihan, total menit, nada terakhir, dan pintasan cepat.
+• Pintasan Aplikasi: Lompat langsung ke Tuner Kromatik, Metronom Ketuk, atau Looper A-B.
+
+JAMINAN PRIVASI & OPEN SOURCE
+• Tanpa Izin Internet (Varian FOSS): Build F-Droid / GitHub tidak meminta izin INTERNET sama sekali.
+• Tanpa Iklan & Pelacak: Bebas SDK iklan, telemetri, atau kewajiban daftar akun.
+• Open Source (Apache-2.0): Kotlin & Jetpack Compose dengan tema Paper Ivory (terang) dan Matte Bakelite (gelap).

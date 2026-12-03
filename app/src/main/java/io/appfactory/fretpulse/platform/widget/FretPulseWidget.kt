@@ -32,10 +32,13 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import io.appfactory.fretpulse.MainActivity
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.data.local.FretPulseDatabase
 import io.appfactory.fretpulse.domain.model.PracticeStats
+import io.appfactory.fretpulse.platform.AppLocaleManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.glance.unit.ColorProvider as GlanceColorProvider
 
 /**
  * Resizable Jetpack Glance Home Screen Widget showing Practice Streak, Total Minutes,
@@ -73,9 +76,11 @@ class FretPulseWidget : GlanceAppWidget() {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             }
 
+        val localizedContext = AppLocaleManager.wrapContext(context)
         provideContent {
             GlanceTheme {
                 FretPulseWidgetCard(
+                    localizedContext = localizedContext,
                     stats = stats,
                     tunerIntent = tunerIntent,
                     looperIntent = looperIntent,
@@ -86,7 +91,12 @@ class FretPulseWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun FretPulseWidgetCard(stats: PracticeStats, tunerIntent: Intent, looperIntent: Intent) {
+private fun FretPulseWidgetCard(
+    localizedContext: Context,
+    stats: PracticeStats,
+    tunerIntent: Intent,
+    looperIntent: Intent,
+) {
     val bg = ColorProvider(day = Color(0xFFF7F4EC), night = Color(0xFF131417))
     val panel = ColorProvider(day = Color(0xFFEAE4D6), night = Color(0xFF20232A))
     val ink = ColorProvider(day = Color(0xFF181715), night = Color(0xFFF2EFE7))
@@ -102,12 +112,17 @@ private fun FretPulseWidgetCard(stats: PracticeStats, tunerIntent: Intent, loope
         Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = GlanceModifier.defaultWeight()) {
                 Text(
-                    text = "FretPulse Bench",
+                    text = localizedContext.getString(R.string.widget_title),
                     style = TextStyle(color = ink, fontSize = 15.sp, fontWeight = FontWeight.Bold),
                     maxLines = 1,
                 )
                 Text(
-                    text = "${stats.currentStreakDays}d streak · ${stats.totalPracticeMinutes}m practiced",
+                    text =
+                    localizedContext.getString(
+                        R.string.widget_stats_format,
+                        stats.currentStreakDays,
+                        stats.totalPracticeMinutes,
+                    ),
                     style = TextStyle(color = muted, fontSize = 11.sp),
                     maxLines = 1,
                 )
@@ -120,7 +135,7 @@ private fun FretPulseWidgetCard(stats: PracticeStats, tunerIntent: Intent, loope
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             ) {
                 Text(
-                    text = "Last: ${stats.lastTunedNote}",
+                    text = localizedContext.getString(R.string.widget_last_note_format, stats.lastTunedNote),
                     style = TextStyle(color = emerald, fontSize = 11.sp, fontWeight = FontWeight.Bold),
                     maxLines = 1,
                 )
@@ -130,40 +145,48 @@ private fun FretPulseWidgetCard(stats: PracticeStats, tunerIntent: Intent, loope
         Spacer(modifier = GlanceModifier.height(10.dp))
 
         Row(modifier = GlanceModifier.fillMaxWidth()) {
-            Box(
-                modifier =
-                GlanceModifier
-                    .defaultWeight()
-                    .background(amber)
-                    .cornerRadius(10.dp)
-                    .padding(vertical = 10.dp, horizontal = 8.dp)
-                    .clickable(actionStartActivity(tunerIntent)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "Quick Tuner",
-                    style = TextStyle(color = white, fontSize = 12.sp, fontWeight = FontWeight.Bold),
-                    maxLines = 1,
-                )
-            }
+            WidgetLaunchButton(
+                label = localizedContext.getString(R.string.widget_quick_tuner),
+                background = amber,
+                textColor = white,
+                launchIntent = tunerIntent,
+                modifier = GlanceModifier.defaultWeight(),
+            )
             Spacer(modifier = GlanceModifier.width(8.dp))
-            Box(
-                modifier =
-                GlanceModifier
-                    .defaultWeight()
-                    .background(panel)
-                    .cornerRadius(10.dp)
-                    .padding(vertical = 10.dp, horizontal = 8.dp)
-                    .clickable(actionStartActivity(looperIntent)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "A-B Looper",
-                    style = TextStyle(color = ink, fontSize = 12.sp, fontWeight = FontWeight.Bold),
-                    maxLines = 1,
-                )
-            }
+            WidgetLaunchButton(
+                label = localizedContext.getString(R.string.widget_ab_looper),
+                background = panel,
+                textColor = ink,
+                launchIntent = looperIntent,
+                modifier = GlanceModifier.defaultWeight(),
+            )
         }
+    }
+}
+
+@Composable
+private fun WidgetLaunchButton(
+    label: String,
+    background: GlanceColorProvider,
+    textColor: GlanceColorProvider,
+    launchIntent: Intent,
+    modifier: GlanceModifier = GlanceModifier,
+) {
+    Box(
+        modifier =
+        GlanceModifier
+            .then(modifier)
+            .background(background)
+            .cornerRadius(10.dp)
+            .padding(vertical = 10.dp, horizontal = 8.dp)
+            .clickable(actionStartActivity(launchIntent)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            style = TextStyle(color = textColor, fontSize = 12.sp, fontWeight = FontWeight.Bold),
+            maxLines = 1,
+        )
     }
 }
 

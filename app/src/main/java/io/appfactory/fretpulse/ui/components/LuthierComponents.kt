@@ -23,8 +23,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.ui.theme.TabularMetricStyle
 
 @Composable
@@ -53,7 +55,7 @@ fun ProBadge(modifier: Modifier = Modifier) {
             .padding(horizontal = 7.dp, vertical = 2.dp),
     ) {
         Text(
-            text = "PRO",
+            text = stringResource(R.string.pro_badge),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onPrimaryContainer,
         )
@@ -125,7 +127,7 @@ fun ProPreviewUnlockBar(
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
         ) {
-            Text("Try Pro", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.pro_try_button), style = MaterialTheme.typography.labelLarge)
         }
     }
 }

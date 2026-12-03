@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.fretpulse.AppContainer
 import io.appfactory.fretpulse.BuildConfig
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.model.PracticeStats
 import io.appfactory.fretpulse.domain.model.ThemeMode
 import io.appfactory.fretpulse.domain.model.UserSettings
@@ -15,6 +16,7 @@ import io.appfactory.fretpulse.platform.CloudSyncRequest
 import io.appfactory.fretpulse.platform.DistributionInfo
 import io.appfactory.fretpulse.platform.EntitlementSource
 import io.appfactory.fretpulse.platform.widget.FretPulseWidgetUpdater
+import io.appfactory.fretpulse.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -36,7 +38,7 @@ data class SettingsUiState(
     val distributionChannel: String = DistributionInfo.CHANNEL,
     val stats: PracticeStats = PracticeStats(),
     val isSyncing: Boolean = false,
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
     val exportedBackupJson: String? = null,
 )
 
@@ -72,7 +74,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun setPreviewTier(tier: AppTier) {
         viewModelScope.launch {
             container.entitlementRepository.setPreviewTier(tier)
-            transientState.update { it.copy(statusMessage = "Switched tier preview to ${tier.name}") }
+            transientState.update {
+                it.copy(statusMessage = UiText.Resource(R.string.settings_status_tier_switched_format, tier.name))
+            }
         }
     }
 
@@ -95,14 +99,20 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             if (signOut) {
                 container.accountAuthRepository.signOut()
-                transientState.update { it.copy(statusMessage = "Signed out") }
+                transientState.update { it.copy(statusMessage = UiText.Resource(R.string.settings_status_signed_out)) }
             } else {
                 container.accountAuthRepository.signIn(activity).onSuccess { signedIn ->
-                    transientState.update { it.copy(statusMessage = "Signed in as ${signedIn.displayName}") }
-                }.onFailure { err ->
                     transientState.update {
-                        it.copy(statusMessage = err.message ?: "Sign-in cancelled or failed.")
+                        it.copy(
+                            statusMessage =
+                            UiText.Resource(R.string.settings_status_signed_in_format, signedIn.displayName),
+                        )
                     }
+                }.onFailure { err ->
+                    val msg =
+                        err.message?.let { UiText.Dynamic(it) }
+                            ?: UiText.Resource(R.string.settings_status_sign_in_failed)
+                    transientState.update { it.copy(statusMessage = msg) }
                 }
             }
         }
@@ -132,15 +142,22 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                     it.copy(
                         isSyncing = false,
                         statusMessage =
-                        "Synced ${summary.songsSynced} songs & ${summary.tuningsSynced} " +
-                            "custom tunings -> ${summary.destinationLabel}",
+                        UiText.Resource(
+                            R.string.settings_status_synced_format,
+                            summary.songsSynced,
+                            summary.tuningsSynced,
+                            summary.destinationLabel,
+                        ),
                     )
                 }
             }.onFailure { err ->
+                val msg =
+                    err.message?.let { UiText.Dynamic(it) }
+                        ?: UiText.Resource(R.string.settings_status_sync_failed)
                 transientState.update {
                     it.copy(
                         isSyncing = false,
-                        statusMessage = err.message ?: "Cloud sync failed.",
+                        statusMessage = msg,
                     )
                 }
             }
@@ -151,7 +168,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             container.practiceRepository.recordPracticeSession(minutes, LocalDate.now().toString())
             FretPulseWidgetUpdater.refreshAll(container.appContext)
-            transientState.update { it.copy(statusMessage = "Logged +$minutes min practice session") }
+            transientState.update {
+                it.copy(statusMessage = UiText.Resource(R.string.settings_status_logged_session_format, minutes))
+            }
         }
     }
 
@@ -161,7 +180,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
             transientState.update {
                 it.copy(
                     exportedBackupJson = json,
-                    statusMessage = "Local JSON backup ready (${json.length} chars)",
+                    statusMessage = UiText.Resource(R.string.settings_status_backup_ready_format, json.length),
                 )
             }
         }
@@ -171,9 +190,14 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             container.practiceRepository.importBackupJson(json).onSuccess { count ->
                 FretPulseWidgetUpdater.refreshAll(container.appContext)
-                transientState.update { it.copy(statusMessage = "Restored $count item(s) from backup") }
+                transientState.update {
+                    it.copy(statusMessage = UiText.Resource(R.string.settings_status_restored_format, count))
+                }
             }.onFailure { err ->
-                transientState.update { it.copy(statusMessage = err.message ?: "Invalid backup JSON") }
+                val msg =
+                    err.message?.let { UiText.Dynamic(it) }
+                        ?: UiText.Resource(R.string.settings_status_invalid_backup)
+                transientState.update { it.copy(statusMessage = msg) }
             }
         }
     }
@@ -184,7 +208,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     private data class TransientSettingsState(
         val isSyncing: Boolean = false,
-        val statusMessage: String? = null,
+        val statusMessage: UiText? = null,
         val exportedBackupJson: String? = null,
     )
 

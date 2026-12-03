@@ -43,6 +43,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,11 +55,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.model.InstrumentKind
 import io.appfactory.fretpulse.domain.model.StringTarget
 import io.appfactory.fretpulse.ui.components.BenchSectionCard
@@ -167,7 +172,7 @@ private fun TunerBodyContent(
     )
     state.statusMessage?.let { msg ->
         Text(
-            text = msg,
+            text = msg.asString(),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(horizontal = 4.dp),
@@ -197,10 +202,10 @@ private fun TunerDialSection(state: TunerUiState, isInTune: Boolean) {
             val reading = state.activeReading
             val lockLabel =
                 when {
-                    reading == null -> "Pluck a string or tap Tone Bench"
-                    isInTune -> "IN TUNE LOCK (${reading.noteLabel})"
-                    reading.centsOffset < 0f -> "FLAT — Tune Up"
-                    else -> "SHARP — Tune Down"
+                    reading == null -> stringResource(R.string.tuner_prompt_idle)
+                    isInTune -> stringResource(R.string.tuner_lock_in_tune_format, reading.noteLabel)
+                    reading.centsOffset < 0f -> stringResource(R.string.tuner_status_flat)
+                    else -> stringResource(R.string.tuner_status_sharp)
                 }
             Text(
                 text = lockLabel,
@@ -210,7 +215,7 @@ private fun TunerDialSection(state: TunerUiState, isInTune: Boolean) {
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = state.selectedTuning.name,
+                text = state.selectedTuning.nameRes?.let { stringResource(it) } ?: state.selectedTuning.name,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -226,15 +231,17 @@ private fun TunerHeaderRow(
     onAdjustA4: (Float) -> Unit,
     onToggleStrobe: () -> Unit,
 ) {
+    val decreaseCd = stringResource(R.string.tuner_a4_decrease_cd)
+    val increaseCd = stringResource(R.string.tuner_a4_increase_cd)
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column {
             Text(
-                text = "Luthier Tuner",
+                text = stringResource(R.string.tuner_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = "Sub-cent YIN pitch & strobe analyzer",
+                text = stringResource(R.string.tuner_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -249,13 +256,13 @@ private fun TunerHeaderRow(
                 modifier =
                 Modifier
                     .heightIn(min = 48.dp)
-                    .semantics { contentDescription = "Decrease A4 calibration frequency" },
+                    .semantics { contentDescription = decreaseCd },
                 contentPadding = PaddingValues(horizontal = 12.dp),
             ) {
                 Text("-", style = TabularMetricStyle)
             }
             Text(
-                text = "A4=${referenceA4Hz.roundToInt()} Hz",
+                text = stringResource(R.string.tuner_a4_label_format, referenceA4Hz.roundToInt()),
                 style = TabularMetricStyle.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.align(Alignment.CenterVertically).padding(horizontal = 4.dp),
@@ -265,7 +272,7 @@ private fun TunerHeaderRow(
                 modifier =
                 Modifier
                     .heightIn(min = 48.dp)
-                    .semantics { contentDescription = "Increase A4 calibration frequency" },
+                    .semantics { contentDescription = increaseCd },
                 contentPadding = PaddingValues(horizontal = 12.dp),
             ) {
                 Text("+", style = TabularMetricStyle)
@@ -273,7 +280,7 @@ private fun TunerHeaderRow(
             FilterChip(
                 selected = strobeEnabled,
                 onClick = onToggleStrobe,
-                label = { Text("Strobe", style = MaterialTheme.typography.labelMedium) },
+                label = { Text(stringResource(R.string.tuner_strobe), style = MaterialTheme.typography.labelMedium) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -293,15 +300,19 @@ private fun TuningPresetStrip(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         state.tunings.forEach { preset ->
+            val presetLabel = preset.nameRes?.let { stringResource(it) } ?: preset.name
             FilterChip(
                 selected = preset.id == state.selectedTuning.id,
                 onClick = { onSelectTuning(preset.id) },
-                label = { Text(preset.name, style = MaterialTheme.typography.bodySmall) },
+                label = { Text(presetLabel, style = MaterialTheme.typography.bodySmall) },
                 trailingIcon =
                 if (preset.isCustom) {
                     {
                         IconButton(onClick = { onDeleteCustom(preset.id) }) {
-                            Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete ${preset.name}")
+                            Icon(
+                                Icons.Outlined.DeleteOutline,
+                                contentDescription = stringResource(R.string.tuner_delete_cd_format, presetLabel),
+                            )
                         }
                     }
                 } else {
@@ -313,7 +324,7 @@ private fun TuningPresetStrip(
         OutlinedButton(onClick = onOpenCreateDialog, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.Add, contentDescription = null)
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Custom", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.tuner_custom_button), style = MaterialTheme.typography.labelLarge)
         }
     }
 }
@@ -331,7 +342,7 @@ private fun StringPegBenchCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = "String Reference Pegs", style = MaterialTheme.typography.titleMedium)
+            Text(text = stringResource(R.string.tuner_pegs_title), style = MaterialTheme.typography.titleMedium)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     Icons.AutoMirrored.Outlined.VolumeUp,
@@ -340,57 +351,60 @@ private fun StringPegBenchCard(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Tap peg to play tone",
+                    text = stringResource(R.string.tuner_pegs_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
         Spacer(modifier = Modifier.height(10.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            strings.forEach { target ->
-                val isSelected = activeTarget?.stringNumber == target.stringNumber
-                val bg =
-                    if (isSelected) {
-                        MaterialTheme.colorScheme.primaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainer
-                    }
-                val borderColor =
-                    if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
-                val hz = target.frequencyHz(referenceA4Hz).roundToInt()
-                Column(
-                    modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(bg)
-                        .border(1.dp, borderColor, RoundedCornerShape(10.dp))
-                        .semantics {
-                            contentDescription = "String ${target.stringNumber}, ${target.label}, $hz hertz"
-                        }
-                        .clickable { onTapString(target) }
-                        .heightIn(min = 56.dp)
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = target.label,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color =
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                strings.forEach { target ->
+                    val isSelected = activeTarget?.stringNumber == target.stringNumber
+                    val bg =
                         if (isSelected) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
+                            MaterialTheme.colorScheme.primaryContainer
                         } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
-                    )
-                    Text(
-                        text = "$hz Hz",
-                        style = TabularMetricStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                            MaterialTheme.colorScheme.surfaceContainer
+                        }
+                    val borderColor =
+                        if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+                    val hz = target.frequencyHz(referenceA4Hz).roundToInt()
+                    val pegCd = stringResource(R.string.tuner_peg_cd_format, target.stringNumber, target.label, hz)
+                    Column(
+                        modifier =
+                        Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(bg)
+                            .border(1.dp, borderColor, RoundedCornerShape(10.dp))
+                            .semantics {
+                                contentDescription = pegCd
+                            }
+                            .clickable { onTapString(target) }
+                            .heightIn(min = 56.dp)
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            text = target.label,
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color =
+                            if (isSelected) {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                        )
+                        Text(
+                            text = stringResource(R.string.tuner_hz_format, hz),
+                            style = TabularMetricStyle,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }
@@ -416,19 +430,28 @@ private fun TunerTransportCard(state: TunerUiState, onToggleMic: () -> Unit, onB
             Icon(if (state.isListeningMic) Icons.Outlined.MicOff else Icons.Outlined.Mic, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = if (state.isListeningMic) "Stop Live Mic Tuner" else "Start Live Mic Tuner",
+                text =
+                if (state.isListeningMic) {
+                    stringResource(R.string.tuner_mic_stop)
+                } else {
+                    stringResource(R.string.tuner_mic_start)
+                },
                 style = MaterialTheme.typography.titleMedium,
             )
         }
         Spacer(modifier = Modifier.height(10.dp))
         Text(
-            text = "Bench Pitch Calibrator (Test Needle & Strobe Lock)",
+            text = stringResource(R.string.tuner_calibrator_title),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(6.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(-15f to "-15¢ Flat", 0f to "0¢ Lock", 15f to "+15¢ Sharp").forEach { (cents, label) ->
+            listOf(
+                -15f to stringResource(R.string.tuner_test_flat),
+                0f to stringResource(R.string.tuner_test_lock),
+                15f to stringResource(R.string.tuner_test_sharp),
+            ).forEach { (cents, label) ->
                 OutlinedButton(
                     onClick = { onBenchTest(cents) },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
@@ -449,20 +472,20 @@ private fun CreateCustomTuningDialog(onDismiss: () -> Unit, onSave: (String, Ins
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Custom Tuning", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.tuner_dialog_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Tuning Name") },
+                    label = { Text(stringResource(R.string.tuner_dialog_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = notesCsv,
                     onValueChange = { notesCsv = it },
-                    label = { Text("4-12 Notes CSV (e.g. D2,A2,D3,F#3,A3,D4)") },
+                    label = { Text(stringResource(R.string.tuner_dialog_notes_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -475,7 +498,7 @@ private fun CreateCustomTuningDialog(onDismiss: () -> Unit, onSave: (String, Ins
                             FilterChip(
                                 selected = instrument == kind,
                                 onClick = { instrument = kind },
-                                label = { Text(kind.label) },
+                                label = { Text(stringResource(kind.labelRes)) },
                             )
                         }
                 }
@@ -483,12 +506,12 @@ private fun CreateCustomTuningDialog(onDismiss: () -> Unit, onSave: (String, Ins
         },
         confirmButton = {
             Button(onClick = { onSave(name, instrument, notesCsv) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Save Tuning")
+                Text(stringResource(R.string.tuner_dialog_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

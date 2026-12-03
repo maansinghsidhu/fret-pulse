@@ -1,9 +1,22 @@
 package io.appfactory.fretpulse.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.fretpulse.R
+
 enum class VoicingInstrument(val label: String) {
     GUITAR("Guitar"),
     UKULELE("Ukulele"),
     PIANO("Piano"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                GUITAR -> R.string.instrument_guitar
+                UKULELE -> R.string.instrument_ukulele
+                PIANO -> R.string.voicing_piano
+            }
 }
 
 data class FrettedVoicing(

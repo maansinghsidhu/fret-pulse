@@ -1,5 +1,7 @@
 package io.appfactory.fretpulse.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.fretpulse.R
 import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -10,6 +12,18 @@ enum class InstrumentKind(val label: String, val firestoreKey: String) {
     UKULELE("Ukulele", "ukulele"),
     VIOLIN("Violin", "custom"),
     CUSTOM("Custom", "custom"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                GUITAR -> R.string.instrument_guitar
+                BASS -> R.string.instrument_bass
+                UKULELE -> R.string.instrument_ukulele
+                VIOLIN -> R.string.instrument_violin
+                CUSTOM -> R.string.instrument_custom
+            }
 }
 
 data class StringTarget(val stringNumber: Int, val noteName: String, val octave: Int, val midiNote: Int) {
@@ -28,6 +42,10 @@ data class TuningPreset(
 ) {
     val notesCsv: String
         get() = strings.joinToString(",") { it.label }
+
+    @get:StringRes
+    val nameRes: Int?
+        get() = if (isCustom) null else BuiltInTunings.labelResForId(id)
 }
 
 object NotePitchMath {
@@ -139,4 +157,19 @@ object BuiltInTunings {
             preset("violin_std", "Violin Standard", InstrumentKind.VIOLIN, "G3", "D4", "A4", "E5"),
             chromatic,
         )
+
+    @StringRes
+    fun labelResForId(id: String): Int? = when (id) {
+        "chromatic" -> R.string.tuning_chromatic
+        "guitar_standard" -> R.string.tuning_guitar_standard
+        "guitar_drop_d" -> R.string.tuning_guitar_drop_d
+        "guitar_dadgad" -> R.string.tuning_guitar_dadgad
+        "guitar_open_g" -> R.string.tuning_guitar_open_g
+        "guitar_half_down" -> R.string.tuning_guitar_half_down
+        "bass_4_std" -> R.string.tuning_bass_4_std
+        "bass_5_std" -> R.string.tuning_bass_5_std
+        "ukulele_std" -> R.string.tuning_ukulele_std
+        "violin_std" -> R.string.tuning_violin_std
+        else -> null
+    }
 }

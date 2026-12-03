@@ -1,5 +1,7 @@
 package io.appfactory.fretpulse.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.fretpulse.R
 import kotlinx.serialization.Serializable
 
 enum class FocusMode(val label: String, val description: String, val isPro: Boolean = true) {
@@ -10,6 +12,18 @@ enum class FocusMode(val label: String, val description: String, val isPro: Bool
     PERCUSSIVE_SOLO("Percussive (HPSS)", "Isolate drums & pick transients", isPro = true),
     BASS_FOCUS("Bass (<260 Hz)", "Low-pass isolate bass & kick groove", isPro = true),
     ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                FULL_MIX -> R.string.focus_full_mix_label
+                CENTER_SOLO -> R.string.focus_center_solo_label
+                BACKING_TRACK -> R.string.focus_backing_track_label
+                HARMONIC_SOLO -> R.string.focus_harmonic_solo_label
+                PERCUSSIVE_SOLO -> R.string.focus_percussive_solo_label
+                BASS_FOCUS -> R.string.focus_bass_focus_label
+            }
 
     companion object {
         fun fromName(raw: String): FocusMode = entries.firstOrNull { it.name == raw } ?: FULL_MIX
@@ -35,6 +49,20 @@ enum class ChordQuality(val suffix: String, val displayName: String) {
     MAJOR_SEVEN("maj7", "Major 7th"),
     SUS4("sus4", "Suspended 4th"),
     DIMINISHED("dim", "Diminished"),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                MAJOR -> R.string.chord_quality_major
+                MINOR -> R.string.chord_quality_minor
+                DOMINANT_SEVEN -> R.string.chord_quality_dom7
+                MINOR_SEVEN -> R.string.chord_quality_min7
+                MAJOR_SEVEN -> R.string.chord_quality_maj7
+                SUS4 -> R.string.chord_quality_sus4
+                DIMINISHED -> R.string.chord_quality_dim
+            }
 }
 
 @Serializable
@@ -103,6 +131,15 @@ enum class ThemeMode {
     LIGHT,
     DARK,
     ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SYSTEM -> R.string.theme_system
+                LIGHT -> R.string.theme_light
+                DARK -> R.string.theme_dark
+            }
 
     companion object {
         fun fromName(raw: String?): ThemeMode = entries.firstOrNull { it.name == raw } ?: SYSTEM

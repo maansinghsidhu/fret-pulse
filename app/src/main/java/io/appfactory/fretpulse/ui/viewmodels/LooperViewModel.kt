@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.fretpulse.AppContainer
+import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.dsp.ChordKeyBpmAnalyzer
 import io.appfactory.fretpulse.domain.model.CapoRecommendation
 import io.appfactory.fretpulse.domain.model.ChordEvent
@@ -14,11 +15,13 @@ import io.appfactory.fretpulse.domain.model.SongPracticePreset
 import io.appfactory.fretpulse.domain.model.SpeedRampConfig
 import io.appfactory.fretpulse.domain.model.TimeSignature
 import io.appfactory.fretpulse.domain.model.VoicingInstrument
+import io.appfactory.fretpulse.platform.AppLocaleManager
 import io.appfactory.fretpulse.platform.AppTier
 import io.appfactory.fretpulse.platform.audio.LooperPlaybackSnapshot
 import io.appfactory.fretpulse.platform.audio.MediaSyncPayload
 import io.appfactory.fretpulse.platform.audio.PracticePlaybackService
 import io.appfactory.fretpulse.platform.widget.FretPulseWidgetUpdater
+import io.appfactory.fretpulse.ui.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -73,7 +76,7 @@ data class LooperUiState(
     val isAnalyzingChords: Boolean = false,
     val isImportingAudio: Boolean = false,
     val isExporting: Boolean = false,
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
     val pendingShareIntent: Intent? = null,
 ) {
     val activeChord: ChordEvent?
@@ -221,7 +224,7 @@ internal data class LocalLooperState(
     val isAnalyzingChords: Boolean = false,
     val isImportingAudio: Boolean = false,
     val isExporting: Boolean = false,
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
     val pendingShareIntent: Intent? = null,
 )
 
@@ -327,14 +330,17 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
                 localState.update {
                     it.copy(
                         isImportingAudio = false,
-                        statusMessage = "Loaded \"${newSong.title}\" (unlimited offline loop ready)",
+                        statusMessage = UiText.Resource(R.string.looper_status_loaded_format, newSong.title),
                     )
                 }
             }.onFailure { err ->
+                val msg =
+                    err.message?.let { UiText.Dynamic(it) }
+                        ?: UiText.Resource(R.string.looper_status_decode_failed)
                 localState.update {
                     it.copy(
                         isImportingAudio = false,
-                        statusMessage = err.message ?: "Could not decode selected audio file.",
+                        statusMessage = msg,
                     )
                 }
             }
@@ -367,7 +373,7 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
     fun selectFocusMode(mode: FocusMode) {
         if (mode.isPro && uiState.value.tier != AppTier.PRO) {
             localState.update {
-                it.copy(statusMessage = "Focus Isolator (HPSS / Mid-Side) is a Pro feature. Tap Try Pro to test!")
+                it.copy(statusMessage = UiText.Resource(R.string.looper_status_focus_pro))
             }
         } else {
             container.audioLooperEngine.setFocusMode(viewModelScope, mode)
@@ -381,7 +387,7 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
         if (uiState.value.tier != AppTier.PRO) {
             localState.update {
                 it.copy(
-                    statusMessage = "On-device Chromagram Chord/BPM extractor is Pro. Tap Try Pro to test!",
+                    statusMessage = UiText.Resource(R.string.looper_status_chord_pro),
                 )
             }
         } else if (active != null && audio != null) {
@@ -405,8 +411,12 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
                     it.copy(
                         isAnalyzingChords = false,
                         statusMessage =
-                        "Detected ${analysis.detectedBpm} BPM · ${analysis.detectedKey} · " +
+                        UiText.Resource(
+                            R.string.looper_status_analysis_format,
+                            analysis.detectedBpm,
+                            analysis.detectedKey,
                             analysis.capoRecommendation.summary,
+                        ),
                     )
                 }
             }
@@ -420,7 +430,7 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
         }
         if (enabled && uiState.value.tier != AppTier.PRO) {
             localState.update {
-                it.copy(statusMessage = "Progressive Speed-Ramp Trainer is a Pro feature. Tap Try Pro to test!")
+                it.copy(statusMessage = UiText.Resource(R.string.looper_status_ramp_pro))
             }
         } else {
             val next = localState.value.speedRamp.copy(enabled = enabled)
@@ -441,7 +451,7 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
             }
         } else if (title != null && notes != null && title.trim().isNotEmpty()) {
             coordinator.persistSong { it.copy(title = title.trim().take(120), notes = notes.take(2000)) }
-            localState.update { it.copy(statusMessage = "Saved practice preset") }
+            localState.update { it.copy(statusMessage = UiText.Resource(R.string.looper_status_saved_preset)) }
         }
     }
 
@@ -449,11 +459,12 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
         val song = uiState.value.activeSong
         if (uiState.value.tier != AppTier.PRO) {
             localState.update {
-                it.copy(statusMessage = "Practice sheet & clip export is a Pro feature. Tap Try Pro to test!")
+                it.copy(statusMessage = UiText.Resource(R.string.looper_status_export_pro))
             }
         } else if (song != null) {
             viewModelScope.launch {
                 localState.update { it.copy(isExporting = true) }
+                val locCtx = AppLocaleManager.wrapContext(container.appContext)
                 val exportResult =
                     when (format) {
                         PracticeExportFormat.CHORD_PRO ->
@@ -463,23 +474,31 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
                         PracticeExportFormat.WAV_LOOP -> {
                             val audio = container.audioLooperEngine.currentAudioData()
                             if (audio == null) {
-                                Result.failure(IllegalStateException("Audio not loaded"))
+                                Result.failure(
+                                    IllegalStateException(locCtx.getString(R.string.looper_status_audio_not_loaded)),
+                                )
                             } else {
                                 container.practiceExporter.exportLoopClipWav(song, audio).map { it to "audio/wav" }
                             }
                         }
                     }
                 exportResult.onSuccess { (file, mime) ->
-                    val share = container.practiceExporter.shareFileIntent(file, mime, "Share ${file.name}")
+                    val shareTitle = locCtx.getString(R.string.looper_status_share_title_format, file.name)
+                    val share = container.practiceExporter.shareFileIntent(file, mime, shareTitle)
                     localState.update {
                         it.copy(
                             isExporting = false,
                             pendingShareIntent = share,
-                            statusMessage = "Exported ${file.name}",
+                            statusMessage = UiText.Resource(R.string.looper_status_exported_format, file.name),
                         )
                     }
                 }.onFailure { err ->
-                    localState.update { it.copy(isExporting = false, statusMessage = err.message) }
+                    localState.update {
+                        it.copy(
+                            isExporting = false,
+                            statusMessage = err.message?.let { msg -> UiText.Dynamic(msg) },
+                        )
+                    }
                 }
             }
         }
@@ -492,7 +511,7 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
         if (unlockPro) {
             viewModelScope.launch {
                 container.entitlementRepository.setPreviewTier(AppTier.PRO)
-                localState.update { it.copy(statusMessage = "Pro Preview enabled") }
+                localState.update { it.copy(statusMessage = UiText.Resource(R.string.looper_status_pro_enabled)) }
             }
         }
     }

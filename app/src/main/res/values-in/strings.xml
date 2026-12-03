@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FretPulse</string>
+    <string name="shortcut_tuner">Tuner Kromatik</string>
+    <string name="shortcut_metronome">Metronom Ketuk</string>
+    <string name="shortcut_looper">Looper A-B</string>
+    <string name="widget_description">Streak latihan, total menit, nada terakhir yang disetem, dan peluncur cepat ke Tuner atau Looper A-B.</string>
+
+    <!-- Navigation -->
+    <string name="nav_tuner">Tuner</string>
+    <string name="nav_tuner_cd">Tuner Instrumen</string>
+    <string name="nav_metronome">Pulsa</string>
+    <string name="nav_metronome_cd">Metronom Tap Tempo</string>
+    <string name="nav_looper">Looper</string>
+    <string name="nav_looper_cd">Looper A-B dan Lab Akor</string>
+    <string name="nav_settings">Meja</string>
+    <string name="nav_settings_cd">Pengaturan Meja dan Paket</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="pro_badge">PRO</string>
+    <string name="pro_try_button">Coba Pro</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_play">Putar</string>
+    <string name="action_pause">Jeda</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa</string>
+
+    <!-- Domain: Instruments & Tunings -->
+    <string name="instrument_guitar">Gitar</string>
+    <string name="instrument_bass">Bas</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="instrument_violin">Biola</string>
+    <string name="instrument_custom">Kustom</string>
+    <string name="voicing_piano">Piano</string>
+
+    <string name="tuning_chromatic">Kromatik</string>
+    <string name="tuning_guitar_standard">Gitar Standar</string>
+    <string name="tuning_guitar_drop_d">Drop D</string>
+    <string name="tuning_guitar_dadgad">DADGAD</string>
+    <string name="tuning_guitar_open_g">Open G</string>
+    <string name="tuning_guitar_half_down">Turun Setengah Nada</string>
+    <string name="tuning_bass_4_std">Bas 4-Senar</string>
+    <string name="tuning_bass_5_std">Bas 5-Senar</string>
+    <string name="tuning_ukulele_std">Ukulele Standar</string>
+    <string name="tuning_violin_std">Biola Standar</string>
+
+    <!-- Domain: Metronome, Focus & Chords -->
+    <string name="beat_accent_accent">Aksen</string>
+    <string name="beat_accent_medium">Sedang</string>
+    <string name="beat_accent_normal">Normal</string>
+    <string name="beat_accent_mute">Bisu</string>
+
+    <string name="focus_full_mix_label">Mix Penuh</string>
+    <string name="focus_center_solo_label">Solo Tengah</string>
+    <string name="focus_backing_track_label">Pengiring (-Lead)</string>
+    <string name="focus_harmonic_solo_label">Harmonik (HPSS)</string>
+    <string name="focus_percussive_solo_label">Perkusi (HPSS)</string>
+    <string name="focus_bass_focus_label">Bas (&lt;260 Hz)</string>
+
+    <string name="chord_quality_major">Mayor</string>
+    <string name="chord_quality_minor">Minor</string>
+    <string name="chord_quality_dom7">Dominan 7</string>
+    <string name="chord_quality_min7">Minor 7</string>
+    <string name="chord_quality_maj7">Mayor 7</string>
+    <string name="chord_quality_sus4">Suspended 4</string>
+    <string name="chord_quality_dim">Diminished</string>
+
+    <!-- Domain: Theme & Tier -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Kertas Gading</string>
+    <string name="theme_dark">Bakelit</string>
+
+    <string name="entitlement_default_free">Edisi Gratis</string>
+    <string name="entitlement_local_preview">Pratinjau Pro Lokal</string>
+    <string name="entitlement_play_billing">Google Play Pro</string>
+
+    <!-- Tuner Screen -->
+    <string name="tuner_title">Tuner Luthier</string>
+    <string name="tuner_subtitle">Penganalisis nada YIN sub-cent &amp; cincin strobo</string>
+    <string name="tuner_a4_decrease_cd">Turunkan frekuensi kalibrasi A4</string>
+    <string name="tuner_a4_label_format">A4=%1$d Hz</string>
+    <string name="tuner_a4_increase_cd">Naikkan frekuensi kalibrasi A4</string>
+    <string name="tuner_strobe">Strobo</string>
+    <string name="tuner_delete_cd_format">Hapus %1$s</string>
+    <string name="tuner_custom_button">Kustom</string>
+    <string name="tuner_prompt_idle">Petik senar atau ketuk Meja Nada</string>
+    <string name="tuner_lock_in_tune_format">PAS TERKUNCI (%1$s)</string>
+    <string name="tuner_status_flat">RENDAH — Kencangkan</string>
+    <string name="tuner_status_sharp">TINGGI — Kendurkan</string>
+    <string name="tuner_pegs_title">Pasak Referensi Senar</string>
+    <string name="tuner_pegs_hint">Ketuk pasak untuk bunyi nada</string>
+    <string name="tuner_peg_cd_format">Senar %1$d, %2$s, %3$d hertz</string>
+    <string name="tuner_hz_format">%1$d Hz</string>
+    <string name="tuner_mic_stop">Hentikan Mikrofon Langsung</string>
+    <string name="tuner_mic_start">Mulai Mikrofon Langsung</string>
+    <string name="tuner_calibrator_title">Kalibrator Meja (Uji Jarum &amp; Kunci Strobo)</string>
+    <string name="tuner_test_flat">-15¢ Rendah</string>
+    <string name="tuner_test_lock">0¢ Kunci</string>
+    <string name="tuner_test_sharp">+15¢ Tinggi</string>
+    <string name="tuner_dialog_title">Setelan Kustom Baru</string>
+    <string name="tuner_dialog_name_label">Nama Setelan</string>
+    <string name="tuner_dialog_notes_label">4-12 Nada CSV (mis. D2,A2,D3,F#3,A3,D4)</string>
+    <string name="tuner_dialog_save">Simpan Setelan</string>
+    <string name="tuner_cents_format">%1$+.1f ¢</string>
+    <string name="tuner_cents_zero">0.0 ¢</string>
+    <string name="tuner_freq_format">%1$.2f Hz</string>
+    <string name="tuner_freq_idle">--.-- Hz</string>
+    <string name="tuner_semantics_reading_format">Pembacaan tuner %1$s, %2$s cent, %3$s hertz</string>
+    <string name="tuner_semantics_idle">Tuner siap, menunggu sinyal instrumen</string>
+    <string name="tuner_status_mic_denied">Izin mikrofon ditolak — aktifkan Mikrofon di Pengaturan Android atau gunakan Pasak Referensi.</string>
+    <string name="tuner_status_saved_format">Setelan \"%1$s\" disimpan</string>
+    <string name="tuner_status_invalid_notes">Nada setelan kustom tidak valid</string>
+
+    <!-- Metronome Screen -->
+    <string name="metronome_title">Metronom Pulsa</string>
+    <string name="metronome_subtitle">Jam sampel PCM bebas-geser dengan birama ganjil &amp; aksen haptik</string>
+    <string name="metronome_tap_pad_cd">Area ketuk tempo</string>
+    <string name="metronome_tap_tempo">KETUK TEMPO</string>
+    <string name="metronome_tap_count_format">%1$d ketukan</string>
+    <string name="metronome_stop_pulse">HENTIKAN PULSA</string>
+    <string name="metronome_start_pulse">MULAI PULSA</string>
+    <string name="metronome_sound_on">Suara Klik Aktif</string>
+    <string name="metronome_sound_muted">Bisu</string>
+    <string name="metronome_haptics_on">Pulsa Haptik Aktif</string>
+    <string name="metronome_haptics_off">Haptik Mati</string>
+    <string name="metronome_beat_accents_title">Aksen Ketukan (Ketuk untuk Ubah)</string>
+    <string name="metronome_beat_active_format">Ketukan %1$d</string>
+    <string name="metronome_ready">Siap</string>
+    <string name="metronome_beat_accent_cd_format">Ketukan %1$d aksen %2$s</string>
+    <string name="metronome_tempo_slider_cd_format">Penggeser tempo %1$d BPM</string>
+    <string name="metronome_meter_label">Birama</string>
+    <string name="metronome_subdivision_label">Subdivisi</string>
+    <string name="metronome_bpm_subtitle_format">BPM · %1$s (%2$s)</string>
+    <string name="metronome_decrease_5_cd">Kurangi tempo 5 BPM</string>
+    <string name="metronome_increase_5_cd">Tambah tempo 5 BPM</string>
+    <string name="metronome_decrease_1_cd">Kurangi tempo 1 BPM</string>
+    <string name="metronome_increase_1_cd">Tambah tempo 1 BPM</string>
+
+    <!-- Looper Screen -->
+    <string name="looper_title">Looper Latihan A-B</string>
+    <string name="looper_subtitle">Pemutar lambat offline tanpa batas &amp; lab akor</string>
+    <string name="looper_import_short">Impor</string>
+    <string name="looper_import_audio">Impor Audio</string>
+    <string name="looper_loading_tracks">Menyiapkan trek latihan akustik offline...</string>
+    <string name="looper_empty_title">Tidak ada trek audio dimuat</string>
+    <string name="looper_empty_body">Impor file lokal WAV, MP3, M4A, FLAC, atau OGG apa saja untuk loop A-B offline tanpa batas.</string>
+    <string name="looper_delete_song_cd_format">Hapus %1$s</string>
+    <string name="looper_set_a">Atur A</string>
+    <string name="looper_set_b">Atur B</string>
+    <string name="looper_full_track">Trek Penuh</string>
+    <string name="looper_jump_a">Ke Titik A</string>
+    <string name="looper_pause">Jeda</string>
+    <string name="looper_play_loop">Putar Loop</string>
+    <string name="looper_mode_loop">Loop</string>
+    <string name="looper_mode_once">Sekali</string>
+    <string name="looper_wsola_tempo">Tempo WSOLA</string>
+    <string name="looper_speed_readout_format">%1$.2fx (%2$d%%)</string>
+    <string name="looper_speed_down_cd">Perlambat 5 persen</string>
+    <string name="looper_speed_up_cd">Percepat 5 persen</string>
+    <string name="looper_pitch_transpose">Transposisi Nada</string>
+    <string name="looper_transpose_down_cd">Turunkan 1 seminada</string>
+    <string name="looper_transpose_up_cd">Naikkan 1 seminada</string>
+    <string name="looper_transpose_reset_cd">Reset transposisi</string>
+    <string name="looper_transpose_value_format">%1$d st</string>
+    <string name="looper_transpose_pos_format">+%1$d st</string>
+    <string name="looper_chord_lab_title">Lab DSP Akor, Kunci &amp; BPM</string>
+    <string name="looper_analyzing">Menganalisis...</string>
+    <string name="looper_analyze">Analisis</string>
+    <string name="looper_chord_unlock_title">Ekstraktor Akor &amp; Kapo Kromagram</string>
+    <string name="looper_chord_unlock_desc">Deteksi akor, kunci, BPM, rekomendasi kapo, dan penjarian secara offline.</string>
+    <string name="looper_chip_bpm">BPM</string>
+    <string name="looper_chip_key">KUNCI</string>
+    <string name="looper_chip_capo">KAPO</string>
+    <string name="looper_capo_open">Terbuka</string>
+    <string name="looper_capo_fret_format">Fret %1$d</string>
+    <string name="looper_smart_capo_format">Kapo Pintar: %1$s</string>
+    <string name="looper_capo_none">Tanpa Kapo</string>
+    <string name="looper_capo_open_format">Tanpa Kapo · Terbuka (%1$s)</string>
+    <string name="looper_capo_fret_summary_format">Kapo %1$d (%2$s)</string>
+    <string name="looper_focus_ramp_title">Isolator Fokus HPSS &amp; Speed-Ramp</string>
+    <string name="looper_focus_unlock_title">Isolator Fokus &amp; Pelatih Speed-Ramp</string>
+    <string name="looper_focus_unlock_desc">Solo/bisukan vokal, drum, atau bas via HPSS lokal &amp; tingkatkan kecepatan otomatis.</string>
+    <string name="looper_separating_stems">Memisahkan stem harmonik/perkusi secara offline...</string>
+    <string name="looper_speed_ramp_title">Pelatih Speed-Ramp Progresif</string>
+    <string name="looper_speed_ramp_format">%1$d%% → %2$d%% (+%3$d%% tiap %4$d loop) · Loop %5$d/%6$d</string>
+    <string name="looper_export_notes_title">Ekspor Lembar &amp; Catatan Latihan</string>
+    <string name="looper_export_unlock_title">Ekspor ChordPro, Lembar PDF &amp; Klip WAV</string>
+    <string name="looper_export_unlock_desc">Ekspor bagan latihan siap cetak dan klip WAV A-B yang diperlambat/ditransposisi.</string>
+    <string name="looper_preset_title_label">Judul Preset</string>
+    <string name="looper_notes_label">Catatan Latihan / Pengingat Penjarian</string>
+    <string name="looper_save_preset">Simpan Preset Latihan Lagu</string>
+    <string name="looper_export_cho">.cho</string>
+    <string name="looper_export_pdf">PDF</string>
+    <string name="looper_export_wav">Loop WAV</string>
+    <string name="looper_waveform_cd">Gelombang audio interaktif dengan penanda loop A-B</string>
+    <string name="looper_jump_chord_cd_format">Lompat ke akor %1$s di %2$s</string>
+    <string name="looper_piano_keys_format">Tuts: %1$s</string>
+    <string name="looper_fret_pos_format">Fret %1$d · %2$s</string>
+    <string name="looper_open_pos_format">Pos. terbuka · %1$s</string>
+    <string name="looper_fretted_diagram_cd_format">Diagram akor %1$s untuk %2$s</string>
+    <string name="looper_piano_diagram_cd_format">Diagram tuts piano untuk %1$s: %2$s</string>
+    <string name="looper_status_loaded_format">\"%1$s\" dimuat (loop offline siap)</string>
+    <string name="looper_status_decode_failed">Tidak dapat mendekode file audio yang dipilih.</string>
+    <string name="looper_status_focus_pro">Isolator Fokus (HPSS / Mid-Side) adalah fitur Pro. Ketuk Coba Pro!</string>
+    <string name="looper_status_chord_pro">Ekstraktor Akor/BPM lokal adalah fitur Pro. Ketuk Coba Pro!</string>
+    <string name="looper_status_analysis_format">Terdeteksi %1$d BPM · %2$s · %3$s</string>
+    <string name="looper_status_ramp_pro">Pelatih Speed-Ramp Progresif adalah fitur Pro. Ketuk Coba Pro!</string>
+    <string name="looper_status_saved_preset">Preset latihan disimpan</string>
+    <string name="looper_status_export_pro">Ekspor lembar &amp; klip adalah fitur Pro. Ketuk Coba Pro!</string>
+    <string name="looper_status_audio_not_loaded">Audio belum dimuat</string>
+    <string name="looper_status_share_title_format">Bagikan %1$s</string>
+    <string name="looper_status_exported_format">Diekspor %1$s</string>
+    <string name="looper_status_pro_enabled">Pratinjau Pro diaktifkan</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Pengaturan Meja</string>
+    <string name="settings_workspace_format">%1$s · Ruang Kerja %2$s</string>
+    <string name="settings_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="settings_channel_play">Google Play</string>
+    <string name="settings_tier_title">Pratinjau Paket FretPulse</string>
+    <string name="settings_tier_billing_live">Play Billing</string>
+    <string name="settings_tier_preview_mode">Mode Pratinjau</string>
+    <string name="settings_tier_free_name">GRATIS</string>
+    <string name="settings_tier_pro_name">PRO</string>
+    <string name="settings_tier_desc_format">Aktif: %1$s (%2$s). Gratis mencakup Tuner, Metronom &amp; Looper A-B offline tanpa batas; Pro membuka Ekstraktor Akor/BPM, Isolator HPSS, Speed-Ramp &amp; ekspor PDF/WAV.</string>
+    <string name="settings_tier_free_chip">Paket GRATIS</string>
+    <string name="settings_tier_pro_chip">Pratinjau PRO</string>
+    <string name="settings_stats_title">Streak Meja Latihan</string>
+    <string name="settings_stats_add_10m">+10m Sesi</string>
+    <string name="settings_stat_streak">STREAK</string>
+    <string name="settings_stat_best">TERBAIK</string>
+    <string name="settings_stat_minutes">MENIT</string>
+    <string name="settings_stat_tuned">NADA</string>
+    <string name="settings_stat_days_format">%1$dh</string>
+    <string name="settings_stat_minutes_format">%1$dm</string>
+    <string name="settings_appearance_title">Tema &amp; Kalibrasi</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_desc">Nonaktif secara default untuk menjaga palet Amber &amp; Zamrud</string>
+    <string name="settings_strobe_title">Penganalisis Cincin Strobo</string>
+    <string name="settings_strobe_desc">Cincin pengunci harmonik berputar di sekitar busur tuner</string>
+    <string name="settings_account_title">Akun &amp; Kepemilikan Offline</string>
+    <string name="settings_account_foss_desc" formatted="false">Build FOSS 100% Sumber Terbuka — tanpa izin jaringan, tanpa SDK Google/Firebase.</string>
+    <string name="settings_export_json">Ekspor JSON</string>
+    <string name="settings_restore_json">Pulihkan JSON</string>
+    <string name="settings_signed_in_format">Masuk: %1$s (%2$s)</string>
+    <string name="settings_last_synced_format">Terakhir disinkronkan: %1$s</string>
+    <string name="settings_syncing">Menyinkronkan...</string>
+    <string name="settings_sync_backup">Sinkronkan Cadangan</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sign_in_desc" formatted="false">Masuk Google opsional untuk cadangan cloud pribadi. Aplikasi inti berjalan 100% offline.</string>
+    <string name="settings_sign_in_cta">Masuk (Sinkronisasi Opsional)</string>
+    <string name="settings_backup_export_title">Cadangan JSON Lokal</string>
+    <string name="settings_backup_copy">Salin JSON Lengkap</string>
+    <string name="settings_backup_clip_label">JSON Cadangan FretPulse</string>
+    <string name="settings_backup_import_title">Pulihkan Cadangan JSON</string>
+    <string name="settings_backup_import_label">Tempel JSON cadangan FretPulse</string>
+    <string name="settings_backup_restore_cta">Pulihkan</string>
+    <string name="settings_status_tier_switched_format">Pratinjau paket diganti ke %1$s</string>
+    <string name="settings_status_signed_out">Keluar</string>
+    <string name="settings_status_signed_in_format">Masuk sebagai %1$s</string>
+    <string name="settings_status_sign_in_failed">Proses masuk dibatalkan atau gagal.</string>
+    <string name="settings_status_synced_format">%1$d lagu &amp; %2$d setelan disinkronkan -> %3$s</string>
+    <string name="settings_status_sync_failed">Sinkronisasi cloud gagal.</string>
+    <string name="settings_status_logged_session_format">Sesi latihan +%1$d mnt dicatat</string>
+    <string name="settings_status_backup_ready_format">Cadangan JSON lokal siap (%1$d karakter)</string>
+    <string name="settings_status_restored_format">%1$d item dipulihkan dari cadangan</string>
+    <string name="settings_status_invalid_backup">JSON cadangan tidak valid</string>
+
+    <!-- Widget, Media Notification & PDF Export -->
+    <string name="widget_title">Meja FretPulse</string>
+    <string name="widget_stats_format">%1$dh streak · %2$dm berlatih</string>
+    <string name="widget_last_note_format">Terakhir: %1$s</string>
+    <string name="widget_quick_tuner">Tuner Cepat</string>
+    <string name="widget_ab_looper">Looper A-B</string>
+
+    <string name="media_default_title">Loop Latihan</string>
+    <string name="media_action_jump_a_long">Lompat ke A</string>
+    <string name="media_action_speed_down_long" formatted="false">-5% Kecepatan</string>
+    <string name="media_artist_speed_format">FretPulse · %1$d%% Kecepatan</string>
+    <string name="media_notif_text_format">Loop Latihan A-B · %1$d%% Kecepatan</string>
+    <string name="media_channel_name">Kontrol Loop Latihan</string>
+    <string name="media_channel_desc">Kontrol bebas-genggam di layar kunci &amp; notifikasi untuk loop A-B</string>
+
+    <string name="pdf_sheet_subtitle">Lembar Latihan FretPulse</string>
+    <string name="pdf_meta_line_format">%1$s  |  %2$d BPM  |  %3$s  |  Kunci: %4$s  |  Kapo: %5$d</string>
+    <string name="pdf_loop_line_format">Loop: %1$s - %2$s  |  Kecepatan: %3$d%%  |  Transposisi: %4$d st</string>
+    <string name="pdf_section_chords">Linimasa Akor Terdeteksi</string>
+    <string name="pdf_empty_chords">Jalankan Lab Akor Pro di FretPulse untuk mengisi akor.</string>
+    <string name="pdf_section_voicings">Diagram Penjarian Gitar</string>
+    <string name="pdf_section_notes">Catatan Latihan</string>
+</resources>
