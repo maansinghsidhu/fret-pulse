@@ -57,6 +57,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.appfactory.fretpulse.BuildConfig
 import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.model.ThemeMode
 import io.appfactory.fretpulse.platform.AccountState
@@ -106,7 +107,9 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
             )
         }
 
-        TierPreviewCard(state = state, onSwitchTier = viewModel::setPreviewTier)
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            TierPreviewCard(state = state, onSwitchTier = viewModel::setPreviewTier)
+        }
         PracticeStatsCard(state = state, onLogTenMinutes = { viewModel.logPracticeSession(10) })
         AppearanceAndCalibrationCard(state = state, viewModel = viewModel)
         LanguageSectionCard(onOpenLanguagePicker = { showLanguageDialog = true })

@@ -1,0 +1,17 @@
+appId: io.appfactory.fretpulse
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Luthier Tuner"
+    timeout: 15000
+- assertVisible: "Guitar Standard"
+- scrollUntilVisible:
+    element: "0¢ Lock"
+    direction: DOWN
+- tapOn: "0¢ Lock"
+- scrollUntilVisible:
+    element: "Luthier Tuner"
+    direction: UP
+- assertVisible: ".*IN TUNE LOCK.*"
+- takeScreenshot: "01_tuner_in_tune_lock"
