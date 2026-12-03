@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -53,6 +54,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.model.FocusMode
@@ -265,36 +267,69 @@ private fun LooperWaveformAndTransportCard(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val compactPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
             OutlinedButton(
                 onClick = { viewModel.dispatch(LoopCommand.SetAAtPlayhead) },
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) { Text(stringResource(R.string.looper_set_a)) }
+                contentPadding = compactPadding,
+            ) {
+                Text(
+                    stringResource(R.string.looper_set_a),
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             OutlinedButton(
                 onClick = { viewModel.dispatch(LoopCommand.SetBAtPlayhead) },
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) { Text(stringResource(R.string.looper_set_b)) }
+                contentPadding = compactPadding,
+            ) {
+                Text(
+                    stringResource(R.string.looper_set_b),
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             OutlinedButton(
                 onClick = { viewModel.dispatch(LoopCommand.ResetFullTrack) },
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) { Text(stringResource(R.string.looper_full_track)) }
+                contentPadding = compactPadding,
+            ) {
+                Text(
+                    stringResource(R.string.looper_full_track),
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
 
 @Composable
 private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onDispatch: (LoopCommand) -> Unit) {
+    val compactPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
             onClick = { onDispatch(LoopCommand.JumpToA) },
             modifier = Modifier.weight(1f).heightIn(min = 50.dp),
+            contentPadding = compactPadding,
         ) {
             Icon(Icons.Outlined.Replay, contentDescription = null)
             Spacer(modifier = Modifier.width(4.dp))
-            Text(stringResource(R.string.looper_jump_a))
+            Text(
+                stringResource(R.string.looper_jump_a),
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         Button(
             onClick = { onDispatch(LoopCommand.TogglePlay) },
-            modifier = Modifier.weight(1.3f).heightIn(min = 50.dp),
+            modifier = Modifier.weight(1.25f).heightIn(min = 50.dp),
+            contentPadding = compactPadding,
             colors =
             ButtonDefaults.buttonColors(
                 containerColor =
@@ -302,13 +337,16 @@ private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onD
             ),
         ) {
             Icon(if (isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, contentDescription = null)
-            Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.width(4.dp))
             Text(
                 if (isPlaying) {
                     stringResource(R.string.looper_pause)
                 } else {
                     stringResource(R.string.looper_play_loop)
                 },
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         FilterChip(
@@ -322,6 +360,9 @@ private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onD
                     } else {
                         stringResource(R.string.looper_mode_once)
                     },
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
                 )
             },
             modifier = Modifier.heightIn(min = 50.dp),
