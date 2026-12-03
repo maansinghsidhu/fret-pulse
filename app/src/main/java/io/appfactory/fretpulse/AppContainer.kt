@@ -7,9 +7,11 @@ import io.appfactory.fretpulse.data.repository.PracticeRepository
 import io.appfactory.fretpulse.platform.AccountAuthRepository
 import io.appfactory.fretpulse.platform.CloudSyncRepository
 import io.appfactory.fretpulse.platform.EntitlementRepository
+import io.appfactory.fretpulse.platform.InAppReviewHelper
 import io.appfactory.fretpulse.platform.LocalPreviewEntitlementRepository
 import io.appfactory.fretpulse.platform.PlatformAccountAuthRepository
 import io.appfactory.fretpulse.platform.PlatformCloudSyncRepository
+import io.appfactory.fretpulse.platform.PlatformInAppReviewHelper
 import io.appfactory.fretpulse.platform.audio.AudioDecoder
 import io.appfactory.fretpulse.platform.audio.AudioLooperEngine
 import io.appfactory.fretpulse.platform.audio.AudioRecordTunerSource
@@ -26,6 +28,7 @@ class AppContainer(context: Context) {
     val entitlementRepository: EntitlementRepository by lazy { LocalPreviewEntitlementRepository(appContext) }
     val accountAuthRepository: AccountAuthRepository by lazy { PlatformAccountAuthRepository(appContext) }
     val cloudSyncRepository: CloudSyncRepository by lazy { PlatformCloudSyncRepository(appContext) }
+    val inAppReviewHelper: InAppReviewHelper by lazy { PlatformInAppReviewHelper() }
     val audioDecoder: AudioDecoder by lazy { AudioDecoder(appContext) }
     val audioLooperEngine: AudioLooperEngine by lazy { AudioLooperEngine() }
     val metronomeAudioEngine: MetronomeAudioEngine by lazy { MetronomeAudioEngine(appContext) }
