@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">Copia JSON local lista (%1$d caracteres)</string>
     <string name="settings_status_restored_format">Restaurado(s) %1$d elemento(s) desde la copia</string>
     <string name="settings_status_invalid_backup">JSON de copia no válido</string>
+    <string name="settings_privacy_section_title">Privacidad y derechos de cuenta</string>
+    <string name="settings_privacy_policy_button">Política de privacidad</string>
+    <string name="settings_privacy_policy_dialog_title">Política de privacidad de FretPulse</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">La edición FOSS funciona 100% sin conexión, sin permisos de red, analíticas ni SDK en la nube. Todo el DSP de audio, afinador, metrónomo y preajustes permanecen en tu dispositivo.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">El DSP de audio, afinador, metrónomo y bucle A-B funcionan 100% sin conexión en tu dispositivo. El inicio de sesión opcional con Google y la sincronización con Firebase solo suben tus canciones, afinaciones y estadísticas cuando pulsas Sincronizar copia.</string>
+    <string name="settings_privacy_policy_open_web">Abrir política de privacidad en línea</string>
+    <string name="settings_delete_account_button">Eliminar cuenta</string>
+    <string name="settings_delete_account_portal_button">Portal de eliminación de cuenta</string>
+    <string name="settings_delete_account_dialog_title">¿Eliminar cuenta y datos en la nube?</string>
+    <string name="settings_delete_account_dialog_body">Esto elimina permanentemente tus datos sincronizados en la nube de FretPulse (canciones, afinaciones personalizadas y estadísticas) y desconecta tu cuenta. Los archivos locales y preajustes sin conexión permanecen intactos.</string>
+    <string name="settings_delete_account_confirm">Eliminar permanentemente</string>
+    <string name="settings_deleting_account">Eliminando...</string>
+    <string name="settings_status_account_deleted">Cuenta y datos en la nube eliminados.</string>
+    <string name="settings_status_account_reauth_required">Cierra sesión y vuelve a iniciar sesión antes de eliminar tu cuenta.</string>
+    <string name="settings_status_account_delete_failed">No se pudo eliminar la cuenta. Inténtalo de nuevo o usa el Portal de eliminación de cuenta.</string>
+    <string name="settings_status_no_browser">No hay ninguna aplicación de navegador disponible para abrir el enlace.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">Banco FretPulse</string>

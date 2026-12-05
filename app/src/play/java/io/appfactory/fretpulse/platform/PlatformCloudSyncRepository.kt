@@ -56,6 +56,45 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
             }
         }
 
+    override suspend fun deleteUserCloudData(uid: String): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val previewSnapshot = File(File(context.filesDir, "backups"), "play-preview-snapshot.json")
+            if (previewSnapshot.exists()) previewSnapshot.delete()
+
+            val cleanUid = uid.trim()
+            val isRobolectric = Build.FINGERPRINT.contains("robolectric", ignoreCase = true)
+            val hasFirebase = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
+            if (!isRobolectric && hasFirebase && cleanUid.isNotEmpty() && !cleanUid.startsWith("preview-")) {
+                deleteFirestoreUserTree(cleanUid)
+            }
+            Unit
+        }
+    }
+
+    private suspend fun deleteFirestoreUserTree(uid: String) {
+        val firestore = resolveFirestore()
+        val userRef =
+            firestore
+                .collection("tenants")
+                .document(TenantConfig.APP_TENANT_ID)
+                .collection("users")
+                .document(uid)
+
+        withTimeoutOrNull(SYNC_TIMEOUT_MS) {
+            for (subcollection in listOf("songs", "tunings", "stats")) {
+                val snapshot = userRef.collection(subcollection).get().await()
+                if (!snapshot.isEmpty) {
+                    snapshot.documents.chunked(FIRESTORE_BATCH_LIMIT).forEach { chunk ->
+                        val batch = firestore.batch()
+                        chunk.forEach { doc -> batch.delete(doc.reference) }
+                        batch.commit().await()
+                    }
+                }
+            }
+            userRef.delete().await()
+        } ?: error("Firestore cloud data deletion timed out")
+    }
+
     private suspend fun syncToFirestore(
         uid: String,
         songs: List<SongPracticePreset>,
@@ -243,6 +282,7 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
     private companion object {
         const val SYNC_TIMEOUT_MS = 12_000L
         const val MAX_CHORD_JSON_CHARS = 65_536
+        const val FIRESTORE_BATCH_LIMIT = 400
         val ISO_DATE_REGEX = Regex("^\\d{4}-\\d{2}-\\d{2}$")
     }
 }

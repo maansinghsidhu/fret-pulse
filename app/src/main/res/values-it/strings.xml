@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">Backup JSON locale pronto (%1$d caratteri)</string>
     <string name="settings_status_restored_format">%1$d elemento/i ripristinato/i dal backup</string>
     <string name="settings_status_invalid_backup">JSON di backup non valido</string>
+    <string name="settings_privacy_section_title">Privacy e diritti dell\'account</string>
+    <string name="settings_privacy_policy_button">Informativa sulla privacy</string>
+    <string name="settings_privacy_policy_dialog_title">Informativa sulla privacy di FretPulse</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">L\'edizione FOSS funziona al 100% offline senza permessi di rete, analisi o SDK cloud. Tutto il DSP audio, accordatore, metronomo e preset restano sul dispositivo.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">DSP audio, accordatore, metronomo e looper A-B funzionano al 100% offline sul dispositivo. L\'accesso Google e la sincronizzazione Firebase opzionali caricano brani, accordature e statistiche solo quando tocchi Sincronizza backup.</string>
+    <string name="settings_privacy_policy_open_web">Apri informativa sulla privacy online</string>
+    <string name="settings_delete_account_button">Elimina account</string>
+    <string name="settings_delete_account_portal_button">Portale eliminazione account</string>
+    <string name="settings_delete_account_dialog_title">Eliminare account e dati cloud?</string>
+    <string name="settings_delete_account_dialog_body">Questa azione elimina definitivamente i dati cloud di FretPulse (brani, accordature personalizzate e statistiche) e rimuove l\'account collegato. I file locali e i preset offline restano intatti.</string>
+    <string name="settings_delete_account_confirm">Elimina definitivamente</string>
+    <string name="settings_deleting_account">Eliminazione...</string>
+    <string name="settings_status_account_deleted">Account e dati cloud eliminati.</string>
+    <string name="settings_status_account_reauth_required">Esci e accedi di nuovo prima di eliminare il tuo account.</string>
+    <string name="settings_status_account_delete_failed">Impossibile eliminare l\'account. Riprova o usa il Portale eliminazione account.</string>
+    <string name="settings_status_no_browser">Nessuna app browser disponibile per aprire il link.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">Banco FretPulse</string>

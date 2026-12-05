@@ -27,6 +27,7 @@ import io.appfactory.fretpulse.ui.theme.FretPulseTheme
 class MainActivity : ComponentActivity() {
     private var navDispatchNonce by mutableIntStateOf(0)
     private var requestedTab by mutableStateOf(BenchTab.TUNER)
+    private var audioDispatchNonce by mutableIntStateOf(0)
     private var incomingAudioUri by mutableStateOf<Uri?>(null)
 
     override fun attachBaseContext(newBase: Context) {
@@ -36,7 +37,20 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (savedInstanceState == null) {
+        if (savedInstanceState != null) {
+            navDispatchNonce = savedInstanceState.getInt(KEY_NAV_DISPATCH_NONCE, 0)
+            requestedTab =
+                savedInstanceState
+                    .getString(KEY_REQUESTED_TAB)
+                    ?.let { name -> BenchTab.entries.firstOrNull { it.name == name } }
+                    ?: BenchTab.TUNER
+            audioDispatchNonce = savedInstanceState.getInt(KEY_AUDIO_DISPATCH_NONCE, 0)
+            incomingAudioUri =
+                savedInstanceState
+                    .getString(KEY_INCOMING_AUDIO_URI)
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let(Uri::parse)
+        } else {
             handleIncomingIntent(intent)
         }
 
@@ -71,11 +85,20 @@ class MainActivity : ComponentActivity() {
                 AppRoot(
                     tabNavEvent = if (navDispatchNonce > 0) navDispatchNonce to requestedTab else null,
                     sharedAudioUri = incomingAudioUri,
+                    sharedAudioNonce = audioDispatchNonce,
                     onSharedUriHandled = { incomingAudioUri = null },
                     container = container,
                 )
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_NAV_DISPATCH_NONCE, navDispatchNonce)
+        outState.putString(KEY_REQUESTED_TAB, requestedTab.name)
+        outState.putInt(KEY_AUDIO_DISPATCH_NONCE, audioDispatchNonce)
+        outState.putString(KEY_INCOMING_AUDIO_URI, incomingAudioUri?.toString())
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -93,18 +116,22 @@ class MainActivity : ComponentActivity() {
             Intent.ACTION_SEND -> {
                 val uri = extractStreamUri(intent)
                 if (uri != null) {
-                    incomingAudioUri = uri
-                    triggerTabNavigation(BenchTab.LOOPER)
+                    triggerSharedAudioImport(uri)
                 }
             }
             Intent.ACTION_VIEW -> {
                 val uri = intent.data
                 if (uri != null) {
-                    incomingAudioUri = uri
-                    triggerTabNavigation(BenchTab.LOOPER)
+                    triggerSharedAudioImport(uri)
                 }
             }
         }
+    }
+
+    private fun triggerSharedAudioImport(uri: Uri) {
+        incomingAudioUri = uri
+        audioDispatchNonce++
+        triggerTabNavigation(BenchTab.LOOPER)
     }
 
     private fun triggerTabNavigation(tab: BenchTab) {
@@ -123,5 +150,10 @@ class MainActivity : ComponentActivity() {
         const val ACTION_OPEN_TUNER = "io.appfactory.fretpulse.action.OPEN_TUNER"
         const val ACTION_OPEN_METRONOME = "io.appfactory.fretpulse.action.OPEN_METRONOME"
         const val ACTION_OPEN_LOOPER = "io.appfactory.fretpulse.action.OPEN_LOOPER"
+
+        private const val KEY_NAV_DISPATCH_NONCE = "nav_dispatch_nonce"
+        private const val KEY_REQUESTED_TAB = "requested_tab"
+        private const val KEY_AUDIO_DISPATCH_NONCE = "audio_dispatch_nonce"
+        private const val KEY_INCOMING_AUDIO_URI = "incoming_audio_uri"
     }
 }

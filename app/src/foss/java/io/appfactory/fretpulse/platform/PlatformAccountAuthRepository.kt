@@ -30,4 +30,9 @@ class PlatformAccountAuthRepository(@Suppress("UNUSED_PARAMETER") context: Conte
     override suspend fun signOut() {
         _accountState.value = AccountState.SignedOut
     }
+
+    override suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): DeleteAccountResult {
+        _accountState.value = AccountState.SignedOut
+        return DeleteAccountResult.Deleted
+    }
 }

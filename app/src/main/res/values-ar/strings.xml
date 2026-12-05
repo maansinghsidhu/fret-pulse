@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">نسخة JSON المحلية جاهزة (%1$d حرفاً)</string>
     <string name="settings_status_restored_format">تمت استعادة %1$d عنصر من النسخة الاحتياطية</string>
     <string name="settings_status_invalid_backup">ملف JSON للنسخة الاحتياطية غير صالح</string>
+    <string name="settings_privacy_section_title">الخصوصية وحقوق الحساب</string>
+    <string name="settings_privacy_policy_button">سياسة الخصوصية</string>
+    <string name="settings_privacy_policy_dialog_title">سياسة خصوصية FretPulse</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">تعمل نسخة FOSS دون اتصال بالإنترنت بنسبة 100% دون أي أذونات شبكة أو تحليلات أو حزم سحابية. تبقى جميع معالجات الصوت والموالف والميترونوم والإعدادات على جهازك.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">تعمل معالجة الصوت الأساسية والموالف والميترونوم ومكرر A-B دون اتصال بنسبة 100% على جهازك. تسجيل الدخول الاختياري عبر Google ومزامنة Firebase السحابية لا ترفع إعدادات الأغاني والضبط المخصص وإحصائيات التمرين إلا عند الضغط على مزامنة النسخة الاحتياطية.</string>
+    <string name="settings_privacy_policy_open_web">فتح سياسة الخصوصية عبر الإنترنت</string>
+    <string name="settings_delete_account_button">حذف الحساب</string>
+    <string name="settings_delete_account_portal_button">بوابة حذف الحساب</string>
+    <string name="settings_delete_account_dialog_title">حذف الحساب والبيانات السحابية؟</string>
+    <string name="settings_delete_account_dialog_body">سيؤدي هذا إلى حذف بيانات المزامنة السحابية في FretPulse نهائياً (الأغاني والضبط المخصص والإحصائيات) وإزالة الحساب المرتبط. ستبقى الملفات المحلية والإعدادات المحفوظة على هذا الجهاز كما هي.</string>
+    <string name="settings_delete_account_confirm">حذف نهائي</string>
+    <string name="settings_deleting_account">جارٍ الحذف...</string>
+    <string name="settings_status_account_deleted">تم حذف الحساب والبيانات السحابية.</string>
+    <string name="settings_status_account_reauth_required">يرجى تسجيل الخروج ثم تسجيل الدخول مجدداً قبل حذف حسابك.</string>
+    <string name="settings_status_account_delete_failed">تعذر حذف الحساب. يرجى المحاولة مجدداً أو استخدام بوابة حذف الحساب.</string>
+    <string name="settings_status_no_browser">لا يوجد تطبيق متصفح متاح لفتح الرابط.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">طاولة فريت بالس</string>

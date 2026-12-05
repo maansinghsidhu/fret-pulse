@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">로컬 JSON 백업 준비됨 (%1$d자)</string>
     <string name="settings_status_restored_format">백업에서 %1$d개 항목 복원됨</string>
     <string name="settings_status_invalid_backup">유효하지 않은 백업 JSON</string>
+    <string name="settings_privacy_section_title">개인정보 보호 및 계정 권한</string>
+    <string name="settings_privacy_policy_button">개인정보처리방침</string>
+    <string name="settings_privacy_policy_dialog_title">FretPulse 개인정보처리방침</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">FOSS 버전은 네트워크 권한, 분석 또는 클라우드 SDK 없이 100% 오프라인으로 작동합니다. 모든 오디오 DSP, 튜너, 메트로놈 및 루프 프리셋은 기기에만 저장됩니다.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">핵심 오디오 DSP, 튜너, 메트로놈 및 A-B 루퍼는 기기에서 100% 오프라인으로 작동합니다. 선택적 Google 로그인 및 Firebase 클라우드 동기화는 백업 동기화를 탭할 때만 곡 프리셋, 사용자 지정 튜닝 및 연습 통계를 업로드합니다.</string>
+    <string name="settings_privacy_policy_open_web">온라인 개인정보처리방침 열기</string>
+    <string name="settings_delete_account_button">계정 삭제</string>
+    <string name="settings_delete_account_portal_button">계정 삭제 포털</string>
+    <string name="settings_delete_account_dialog_title">계정 및 클라우드 데이터를 삭제할까요?</string>
+    <string name="settings_delete_account_dialog_body">FretPulse 클라우드 동기화 데이터(곡, 사용자 지정 튜닝 및 통계)가 영구적으로 삭제되고 연결된 계정이 제거됩니다. 이 기기의 로컬 파일과 오프라인 프리셋은 유지됩니다.</string>
+    <string name="settings_delete_account_confirm">영구 삭제</string>
+    <string name="settings_deleting_account">삭제 중...</string>
+    <string name="settings_status_account_deleted">계정 및 클라우드 데이터가 삭제되었습니다.</string>
+    <string name="settings_status_account_reauth_required">계정을 삭제하기 전에 로그아웃 후 다시 로그인해 주세요.</string>
+    <string name="settings_status_account_delete_failed">계정을 삭제하지 못했습니다. 다시 시도하거나 계정 삭제 포털을 이용해 주세요.</string>
+    <string name="settings_status_no_browser">링크를 열 수 있는 브라우저 앱이 없습니다.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">프렛펄스 벤치</string>

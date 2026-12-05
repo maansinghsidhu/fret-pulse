@@ -13,10 +13,12 @@ import io.appfactory.fretpulse.domain.model.UserSettings
 import io.appfactory.fretpulse.platform.AccountState
 import io.appfactory.fretpulse.platform.AppTier
 import io.appfactory.fretpulse.platform.CloudSyncRequest
+import io.appfactory.fretpulse.platform.DeleteAccountResult
 import io.appfactory.fretpulse.platform.DistributionInfo
 import io.appfactory.fretpulse.platform.EntitlementSource
 import io.appfactory.fretpulse.platform.widget.FretPulseWidgetUpdater
 import io.appfactory.fretpulse.ui.UiText
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -38,6 +40,7 @@ data class SettingsUiState(
     val distributionChannel: String = DistributionInfo.CHANNEL,
     val stats: PracticeStats = PracticeStats(),
     val isSyncing: Boolean = false,
+    val isDeletingAccount: Boolean = false,
     val statusMessage: UiText? = null,
     val exportedBackupJson: String? = null,
 )
@@ -66,6 +69,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                 distributionChannel = DistributionInfo.CHANNEL,
                 stats = flows[4] as PracticeStats,
                 isSyncing = transient.isSyncing,
+                isDeletingAccount = transient.isDeletingAccount,
                 statusMessage = transient.statusMessage,
                 exportedBackupJson = transient.exportedBackupJson,
             )
@@ -119,48 +123,96 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun syncNow() {
+        if (transientState.value.isSyncing) return
         viewModelScope.launch {
             transientState.update { it.copy(isSyncing = true, statusMessage = null) }
-            val songs = container.practiceRepository.songs.first()
-            val customTunings = container.practiceRepository.allTunings.first().filter { it.isCustom }
-            val stats = container.practiceRepository.stats.first()
-            val settings = container.preferencesRepository.settings.first()
-            val res =
-                container.cloudSyncRepository.syncPracticeState(
-                    CloudSyncRequest(
-                        accountState = uiState.value.accountState,
-                        songs = songs,
-                        customTunings = customTunings,
-                        stats = stats,
-                        referenceA4Hz = settings.referenceA4Hz,
-                        appVersion = BuildConfig.VERSION_NAME,
-                    ),
-                )
-            res.onSuccess { summary ->
-                container.preferencesRepository.updateSyncMetadata(lastSyncedAtMs = summary.syncedAtMs)
-                transientState.update {
-                    it.copy(
-                        isSyncing = false,
-                        statusMessage =
-                        UiText.Resource(
-                            R.string.settings_status_synced_format,
-                            summary.songsSynced,
-                            summary.tuningsSynced,
-                            summary.destinationLabel,
-                        ),
-                    )
+            try {
+                val outcome =
+                    runCatching {
+                        val songs = container.practiceRepository.songs.first()
+                        val customTunings = container.practiceRepository.allTunings.first().filter { it.isCustom }
+                        val stats = container.practiceRepository.stats.first()
+                        val settings = container.preferencesRepository.settings.first()
+                        container.cloudSyncRepository.syncPracticeState(
+                            CloudSyncRequest(
+                                accountState = uiState.value.accountState,
+                                songs = songs,
+                                customTunings = customTunings,
+                                stats = stats,
+                                referenceA4Hz = settings.referenceA4Hz,
+                                appVersion = BuildConfig.VERSION_NAME,
+                            ),
+                        ).getOrThrow()
+                    }
+                val err = outcome.exceptionOrNull()
+                if (err is CancellationException) throw err
+                outcome.onSuccess { summary ->
+                    container.preferencesRepository.updateSyncMetadata(lastSyncedAtMs = summary.syncedAtMs)
+                    transientState.update {
+                        it.copy(
+                            statusMessage =
+                            UiText.Resource(
+                                R.string.settings_status_synced_format,
+                                summary.songsSynced,
+                                summary.tuningsSynced,
+                                summary.destinationLabel,
+                            ),
+                        )
+                    }
+                }.onFailure { failure ->
+                    val msg =
+                        failure.message?.takeIf { it.isNotBlank() }?.let { UiText.Dynamic(it) }
+                            ?: UiText.Resource(R.string.settings_status_sync_failed)
+                    transientState.update { it.copy(statusMessage = msg) }
                 }
-            }.onFailure { err ->
-                val msg =
-                    err.message?.let { UiText.Dynamic(it) }
-                        ?: UiText.Resource(R.string.settings_status_sync_failed)
-                transientState.update {
-                    it.copy(
-                        isSyncing = false,
-                        statusMessage = msg,
-                    )
-                }
+            } finally {
+                transientState.update { it.copy(isSyncing = false) }
             }
+        }
+    }
+
+    fun deleteAccount() {
+        if (transientState.value.isDeletingAccount) return
+        viewModelScope.launch {
+            transientState.update { it.copy(isDeletingAccount = true, statusMessage = null) }
+            try {
+                val outcome =
+                    runCatching {
+                        container.accountAuthRepository.deleteAccount { uid ->
+                            container.cloudSyncRepository.deleteUserCloudData(uid)
+                        }
+                    }
+                val err = outcome.exceptionOrNull()
+                if (err is CancellationException) throw err
+                outcome.onSuccess { result ->
+                    val msg =
+                        when (result) {
+                            DeleteAccountResult.Deleted -> {
+                                container.preferencesRepository.updateSyncMetadata(lastSyncedAtMs = 0L)
+                                UiText.Resource(R.string.settings_status_account_deleted)
+                            }
+                            DeleteAccountResult.RequiresRecentLogin ->
+                                UiText.Resource(R.string.settings_status_account_reauth_required)
+                            is DeleteAccountResult.Failure ->
+                                result.errorMessage?.takeIf { it.isNotBlank() }?.let { UiText.Dynamic(it) }
+                                    ?: UiText.Resource(R.string.settings_status_account_delete_failed)
+                        }
+                    transientState.update { it.copy(statusMessage = msg) }
+                }.onFailure { failure ->
+                    val msg =
+                        failure.message?.takeIf { it.isNotBlank() }?.let { UiText.Dynamic(it) }
+                            ?: UiText.Resource(R.string.settings_status_account_delete_failed)
+                    transientState.update { it.copy(statusMessage = msg) }
+                }
+            } finally {
+                transientState.update { it.copy(isDeletingAccount = false) }
+            }
+        }
+    }
+
+    fun reportExternalBrowserUnavailable() {
+        transientState.update {
+            it.copy(statusMessage = UiText.Resource(R.string.settings_status_no_browser))
         }
     }
 
@@ -176,12 +228,21 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun generateLocalBackup() {
         viewModelScope.launch {
-            val json = container.practiceRepository.exportBackupJson()
-            transientState.update {
-                it.copy(
-                    exportedBackupJson = json,
-                    statusMessage = UiText.Resource(R.string.settings_status_backup_ready_format, json.length),
-                )
+            val outcome = runCatching { container.practiceRepository.exportBackupJson() }
+            val err = outcome.exceptionOrNull()
+            if (err is CancellationException) throw err
+            outcome.onSuccess { json ->
+                transientState.update {
+                    it.copy(
+                        exportedBackupJson = json,
+                        statusMessage = UiText.Resource(R.string.settings_status_backup_ready_format, json.length),
+                    )
+                }
+            }.onFailure { failure ->
+                val msg =
+                    failure.message?.takeIf { it.isNotBlank() }?.let { UiText.Dynamic(it) }
+                        ?: UiText.Resource(R.string.settings_status_invalid_backup)
+                transientState.update { it.copy(statusMessage = msg) }
             }
         }
     }
@@ -208,6 +269,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     private data class TransientSettingsState(
         val isSyncing: Boolean = false,
+        val isDeletingAccount: Boolean = false,
         val statusMessage: UiText? = null,
         val exportedBackupJson: String? = null,
     )

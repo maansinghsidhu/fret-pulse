@@ -153,7 +153,8 @@ class MetronomeAudioEngine(private val context: Context) {
                 nextTickSample += samplesPerSub
             }
 
-            track.write(chunk, 0, CHUNK_SAMPLES)
+            val written = track.write(chunk, 0, CHUNK_SAMPLES)
+            if (written < 0) break
             totalSamplesWritten += CHUNK_SAMPLES
 
             val playedHead = track.playbackHeadPosition.toLong() and 0xFFFFFFFFL

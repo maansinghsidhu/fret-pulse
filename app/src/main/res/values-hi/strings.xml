@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">स्थानीय JSON बैकअप तैयार (%1$d वर्ण)</string>
     <string name="settings_status_restored_format">बैकअप से %1$d आइटम पुनर्स्थापित हुए</string>
     <string name="settings_status_invalid_backup">अमान्य बैकअप JSON</string>
+    <string name="settings_privacy_section_title">गोपनीयता और खाता अधिकार</string>
+    <string name="settings_privacy_policy_button">गोपनीयता नीति</string>
+    <string name="settings_privacy_policy_dialog_title">FretPulse गोपनीयता नीति</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">FOSS संस्करण बिना किसी नेटवर्क अनुमति, एनालिटिक्स या क्लाउड SDK के 100% ऑफ़लाइन चलता है। सभी ऑडियो DSP, ट्यूनर, मेट्रोनोम और लूप प्रीसेट आपके डिवाइस पर रहते हैं।</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">मुख्य ऑडियो DSP, ट्यूनर, मेट्रोनोम और A-B लूपिंग आपके डिवाइस पर 100% ऑफ़लाइन चलते हैं। वैकल्पिक Google साइन-इन और Firebase क्लाउड सिंक केवल तब आपके गीत प्रीसेट, कस्टम ट्यूनिंग और अभ्यास आँकड़े अपलोड करते हैं जब आप बैकअप सिंक दबाते हैं।</string>
+    <string name="settings_privacy_policy_open_web">ऑनलाइन गोपनीयता नीति खोलें</string>
+    <string name="settings_delete_account_button">खाता हटाएँ</string>
+    <string name="settings_delete_account_portal_button">खाता हटाने का पोर्टल</string>
+    <string name="settings_delete_account_dialog_title">खाता और क्लाउड डेटा हटाएँ?</string>
+    <string name="settings_delete_account_dialog_body">यह आपका FretPulse क्लाउड सिंक डेटा (गीत, कस्टम ट्यूनिंग और आँकड़े) स्थायी रूप से हटा देता है और कनेक्टेड खाता हटा देता है। इस डिवाइस पर स्थानीय फ़ाइलें और ऑफ़लाइन प्रीसेट सुरक्षित रहेंगे।</string>
+    <string name="settings_delete_account_confirm">स्थायी रूप से हटाएँ</string>
+    <string name="settings_deleting_account">हटाया जा रहा है...</string>
+    <string name="settings_status_account_deleted">खाता और क्लाउड डेटा हटा दिया गया।</string>
+    <string name="settings_status_account_reauth_required">खाता हटाने से पहले कृपया साइन आउट करके फिर से साइन इन करें।</string>
+    <string name="settings_status_account_delete_failed">खाता हटाया नहीं जा सका। कृपया पुनः प्रयास करें या खाता हटाने के पोर्टल का उपयोग करें।</string>
+    <string name="settings_status_no_browser">लिंक खोलने के लिए कोई ब्राउज़र ऐप उपलब्ध नहीं है।</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">फ़्रेटपल्स बेंच</string>

@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">ローカル JSON バックアップの準備完了（%1$d 文字）</string>
     <string name="settings_status_restored_format">バックアップから %1$d 件を復元しました</string>
     <string name="settings_status_invalid_backup">バックアップ JSON が無効です</string>
+    <string name="settings_privacy_section_title">プライバシーとアカウントの権利</string>
+    <string name="settings_privacy_policy_button">プライバシーポリシー</string>
+    <string name="settings_privacy_policy_dialog_title">FretPulse プライバシーポリシー</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">FOSS 版はネットワーク権限・分析・クラウド SDK を一切含まず 100% オフラインで動作します。音声 DSP、チューナー、メトロノーム、ループ設定はすべて端末内に保存されます。</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">音声 DSP、チューナー、メトロノーム、A-B ルーパーはすべて端末内でオフライン動作します。任意の Google ログインと Firebase クラウド同期は、「バックアップ同期」をタップしたときのみ曲設定・カスタムチューニング・練習統計を送信します。</string>
+    <string name="settings_privacy_policy_open_web">オンラインのプライバシーポリシーを開く</string>
+    <string name="settings_delete_account_button">アカウントを削除</string>
+    <string name="settings_delete_account_portal_button">アカウント削除ポータル</string>
+    <string name="settings_delete_account_dialog_title">アカウントとクラウドデータを削除しますか？</string>
+    <string name="settings_delete_account_dialog_body">FretPulse のクラウド同期データ（曲、カスタムチューニング、統計）を完全に削除し、連携アカウントを解除します。端末内のローカルファイルとオフライン設定は保持されます。</string>
+    <string name="settings_delete_account_confirm">完全に削除</string>
+    <string name="settings_deleting_account">削除中...</string>
+    <string name="settings_status_account_deleted">アカウントとクラウドデータを削除しました。</string>
+    <string name="settings_status_account_reauth_required">アカウントを削除する前に、一度サインアウトして再度サインインしてください。</string>
+    <string name="settings_status_account_delete_failed">アカウントを削除できませんでした。再試行するかアカウント削除ポータルをご利用ください。</string>
+    <string name="settings_status_no_browser">リンクを開くためのブラウザーアプリが見つかりません。</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">フレットパルス・ベンチ</string>

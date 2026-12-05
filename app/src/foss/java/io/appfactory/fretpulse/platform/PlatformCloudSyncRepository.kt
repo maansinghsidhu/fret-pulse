@@ -32,4 +32,12 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
                 )
             }
         }
+
+    override suspend fun deleteUserCloudData(uid: String): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val snapshot = File(File(context.filesDir, "backups"), "foss-local-snapshot.json")
+            if (snapshot.exists()) snapshot.delete()
+            Unit
+        }
+    }
 }

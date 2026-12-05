@@ -9,10 +9,13 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import io.appfactory.fretpulse.domain.dsp.StereoAudioData
 import io.appfactory.fretpulse.domain.dsp.WaveformMath
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import java.io.InputStream
+import java.io.OutputStream
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -44,16 +47,18 @@ private class CodecStreamState(
 class AudioDecoder(private val context: Context) {
     suspend fun importAudioUri(uri: Uri, targetWavFile: File): Result<ImportedAudioAsset> =
         withContext(Dispatchers.IO) {
-            runCatching {
-                val title = resolveDisplayName(uri)
-                val temp = File.createTempFile("fp_import_", ".audio", context.cacheDir)
-                try {
-                    context.contentResolver.openInputStream(uri)?.use { input ->
-                        FileOutputStream(temp).use { out -> input.copyTo(out) }
-                    } ?: error("Unable to read selected audio file.")
+            val result =
+                runCatching {
+                    val title = resolveDisplayName(uri)
+                    val temp = File.createTempFile("fp_import_", ".audio", context.cacheDir)
+                    try {
+                        context.contentResolver.openInputStream(uri)?.use { input ->
+                            FileOutputStream(temp).use { out ->
+                                copyStreamBounded(input, out, MAX_IMPORT_BYTES)
+                            }
+                        } ?: error("Unable to read selected audio file.")
 
-                    val wavAudio = WaveformMath.readWav(temp)
-                    val imported =
+                        val wavAudio = WaveformMath.readWav(temp)
                         if (wavAudio != null) {
                             val normalized = resampleStereoIfNeeded(wavAudio, WaveformMath.DEFAULT_SAMPLE_RATE)
                             WaveformMath.writeStereoWav(normalized, targetWavFile)
@@ -66,12 +71,31 @@ class AudioDecoder(private val context: Context) {
                         } else {
                             streamDecodeToTargetWav(title, temp, targetWavFile)
                         }
-                    imported
-                } finally {
-                    temp.delete()
+                    } finally {
+                        temp.delete()
+                    }
                 }
+            val failure = result.exceptionOrNull()
+            if (failure != null) {
+                targetWavFile.delete()
+                if (failure is CancellationException) throw failure
             }
+            result
         }
+
+    private fun copyStreamBounded(input: InputStream, out: OutputStream, maxBytes: Long) {
+        val buffer = ByteArray(8_192)
+        var total = 0L
+        while (true) {
+            val read = input.read(buffer)
+            if (read < 0) break
+            total += read
+            if (total > maxBytes) {
+                error("Selected audio file exceeds ${maxBytes / (1024 * 1024)} MB limit.")
+            }
+            out.write(buffer, 0, read)
+        }
+    }
 
     private fun resolveDisplayName(uri: Uri): String {
         val raw =
@@ -93,8 +117,18 @@ class AudioDecoder(private val context: Context) {
             extractor.selectTrack(trackIndex)
             val format = extractor.getTrackFormat(trackIndex)
             val mime = format.getString(MediaFormat.KEY_MIME) ?: error("Unknown audio MIME type.")
-            val initRate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE).coerceAtLeast(8_000)
-            val initCh = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT).coerceAtLeast(1)
+            val initRate =
+                if (format.containsKey(MediaFormat.KEY_SAMPLE_RATE)) {
+                    format.getInteger(MediaFormat.KEY_SAMPLE_RATE).coerceIn(8_000, 192_000)
+                } else {
+                    WaveformMath.DEFAULT_SAMPLE_RATE
+                }
+            val initCh =
+                if (format.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) {
+                    format.getInteger(MediaFormat.KEY_CHANNEL_COUNT).coerceIn(1, 8)
+                } else {
+                    2
+                }
             val initEnc =
                 if (format.containsKey(MediaFormat.KEY_PCM_ENCODING)) {
                     format.getInteger(MediaFormat.KEY_PCM_ENCODING)
@@ -143,17 +177,11 @@ class AudioDecoder(private val context: Context) {
             val outIndex = codec.dequeueOutputBuffer(info, TIMEOUT_US)
             when {
                 outIndex == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
-                    stallCount = 0
-                    val fmt = codec.outputFormat
-                    if (fmt.containsKey(MediaFormat.KEY_SAMPLE_RATE)) {
-                        state.srcRate = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE).coerceAtLeast(8_000)
+                    stallCount++
+                    if (stallCount > MAX_STALL_ITERATIONS) {
+                        error("Audio decoder stalled on malformed or unsupported stream.")
                     }
-                    if (fmt.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) {
-                        state.srcChannels = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT).coerceAtLeast(1)
-                    }
-                    if (fmt.containsKey(MediaFormat.KEY_PCM_ENCODING)) {
-                        state.pcmEncoding = fmt.getInteger(MediaFormat.KEY_PCM_ENCODING)
-                    }
+                    applyOutputFormatChanged(codec.outputFormat, state)
                 }
                 outIndex >= 0 -> {
                     stallCount = 0
@@ -164,13 +192,26 @@ class AudioDecoder(private val context: Context) {
                     codec.releaseOutputBuffer(outIndex, false)
                     if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) outputDone = true
                 }
-                outIndex == MediaCodec.INFO_TRY_AGAIN_LATER -> {
+                else -> {
+                    // Counts INFO_TRY_AGAIN_LATER, INFO_OUTPUT_BUFFERS_CHANGED, and any unknown negative status
                     stallCount++
                     if (stallCount > MAX_STALL_ITERATIONS) {
                         error("Audio decoder stalled on malformed or unsupported stream.")
                     }
                 }
             }
+        }
+    }
+
+    private fun applyOutputFormatChanged(fmt: MediaFormat, state: CodecStreamState) {
+        if (fmt.containsKey(MediaFormat.KEY_SAMPLE_RATE)) {
+            state.srcRate = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE).coerceIn(8_000, 192_000)
+        }
+        if (fmt.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) {
+            state.srcChannels = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT).coerceIn(1, 8)
+        }
+        if (fmt.containsKey(MediaFormat.KEY_PCM_ENCODING)) {
+            state.pcmEncoding = fmt.getInteger(MediaFormat.KEY_PCM_ENCODING)
         }
     }
 
@@ -214,6 +255,7 @@ class AudioDecoder(private val context: Context) {
         const val TIMEOUT_US = 10_000L
         const val MAX_STALL_ITERATIONS = 450
         const val MAX_TARGET_FRAMES = 44_100L * 60L * 15L
+        const val MAX_IMPORT_BYTES = 100L * 1024L * 1024L
     }
 }
 

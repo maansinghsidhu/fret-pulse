@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">Cadangan JSON lokal siap (%1$d karakter)</string>
     <string name="settings_status_restored_format">%1$d item dipulihkan dari cadangan</string>
     <string name="settings_status_invalid_backup">JSON cadangan tidak valid</string>
+    <string name="settings_privacy_section_title">Privasi &amp; Hak Akun</string>
+    <string name="settings_privacy_policy_button">Kebijakan Privasi</string>
+    <string name="settings_privacy_policy_dialog_title">Kebijakan Privasi FretPulse</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">Edisi FOSS berjalan 100% offline tanpa izin jaringan, analitik, atau SDK cloud. Semua DSP audio, tuner, metronom, dan preset loop tetap di perangkat Anda.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">DSP audio inti, tuner, metronom, dan looper A-B berjalan 100% offline di perangkat Anda. Login Google opsional &amp; sinkronisasi cloud Firebase hanya mengunggah preset lagu, setelan tala khusus, dan statistik latihan saat Anda mengetuk Sinkronkan Cadangan.</string>
+    <string name="settings_privacy_policy_open_web">Buka Kebijakan Privasi Online</string>
+    <string name="settings_delete_account_button">Hapus Akun</string>
+    <string name="settings_delete_account_portal_button">Portal Penghapusan Akun</string>
+    <string name="settings_delete_account_dialog_title">Hapus Akun &amp; Data Cloud?</string>
+    <string name="settings_delete_account_dialog_body">Tindakan ini menghapus permanen data sinkronisasi cloud FretPulse Anda (lagu, tala khusus, dan statistik) serta memutuskan akun terhubung. File lokal dan preset offline di perangkat ini tetap aman.</string>
+    <string name="settings_delete_account_confirm">Hapus Permanen</string>
+    <string name="settings_deleting_account">Menghapus...</string>
+    <string name="settings_status_account_deleted">Akun dan data cloud telah dihapus.</string>
+    <string name="settings_status_account_reauth_required">Silakan keluar lalu masuk kembali sebelum menghapus akun Anda.</string>
+    <string name="settings_status_account_delete_failed">Tidak dapat menghapus akun. Coba lagi atau gunakan Portal Penghapusan Akun.</string>
+    <string name="settings_status_no_browser">Tidak ada aplikasi browser untuk membuka tautan.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">Meja FretPulse</string>

@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">Yerel JSON yedeği hazır (%1$d karakter)</string>
     <string name="settings_status_restored_format">Yedekten %1$d öğe geri yüklendi</string>
     <string name="settings_status_invalid_backup">Geçersiz yedek JSON</string>
+    <string name="settings_privacy_section_title">Gizlilik ve Hesap Hakları</string>
+    <string name="settings_privacy_policy_button">Gizlilik Politikası</string>
+    <string name="settings_privacy_policy_dialog_title">FretPulse Gizlilik Politikası</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">FOSS sürümü ağ izni, analiz veya bulut SDK\'sı olmadan %100 çevrimdışı çalışır. Tüm ses DSP\'si, akort cihazı, metronom ve döngü ön ayarları cihazınızda kalır.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">Temel ses DSP\'si, akort cihazı, metronom ve A-B döngüleyici cihazınızda %100 çevrimdışı çalışır. İsteğe bağlı Google ile Giriş ve Firebase bulut eşitlemesi yalnızca Yedeği Eşitle\'ye dokunduğunuzda şarkı ön ayarlarını, özel akortları ve çalışma istatistiklerini yükler.</string>
+    <string name="settings_privacy_policy_open_web">Çevrimiçi Gizlilik Politikasını Aç</string>
+    <string name="settings_delete_account_button">Hesabı Sil</string>
+    <string name="settings_delete_account_portal_button">Hesap Silme Portalı</string>
+    <string name="settings_delete_account_dialog_title">Hesap ve Bulut Verileri Silinsin mi?</string>
+    <string name="settings_delete_account_dialog_body">Bu işlem FretPulse bulut eşitleme verilerinizi (şarkılar, özel akortlar ve istatistikler) kalıcı olarak siler ve bağlı hesabınızı kaldırır. Bu cihazdaki yerel dosyalar ve çevrimdışı ön ayarlar korunur.</string>
+    <string name="settings_delete_account_confirm">Kalıcı Olarak Sil</string>
+    <string name="settings_deleting_account">Siliniyor...</string>
+    <string name="settings_status_account_deleted">Hesap ve bulut verileri silindi.</string>
+    <string name="settings_status_account_reauth_required">Hesabınızı silmeden önce lütfen çıkış yapıp tekrar giriş yapın.</string>
+    <string name="settings_status_account_delete_failed">Hesap silinemedi. Lütfen tekrar deneyin veya Hesap Silme Portalını kullanın.</string>
+    <string name="settings_status_no_browser">Bağlantıyı açacak tarayıcı uygulaması bulunamadı.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">FretPulse Tezgâhı</string>

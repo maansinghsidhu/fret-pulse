@@ -1,6 +1,7 @@
 package io.appfactory.fretpulse.data.repository
 
 import io.appfactory.fretpulse.domain.dsp.WaveformMath
+import io.appfactory.fretpulse.domain.model.BuiltInTunings
 import io.appfactory.fretpulse.domain.model.ChordEvent
 import io.appfactory.fretpulse.domain.model.FocusMode
 import io.appfactory.fretpulse.domain.model.InstrumentKind
@@ -13,6 +14,7 @@ import io.appfactory.fretpulse.platform.TenantConfig
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.io.File
 
 @Serializable
 data class BackupSong(
@@ -72,7 +74,11 @@ data class FretPulseBackupPayload(
 )
 
 object LocalBackupCodec {
+    private const val MAX_BACKUP_JSON_CHARS = 1_048_576
+    private const val MAX_BACKUP_SONGS = 500
+    private const val MAX_BACKUP_CUSTOM_TUNINGS = 200
     private val ISO_DATE_REGEX = Regex("^\\d{4}-\\d{2}-\\d{2}$")
+    private val BUILT_IN_TUNING_IDS = BuiltInTunings.allBuiltIn.map { it.id }.toSet()
 
     val json: Json =
         Json {
@@ -80,6 +86,21 @@ object LocalBackupCodec {
             prettyPrint = true
             encodeDefaults = true
         }
+
+    fun isPathInsideManagedTracks(path: String, tracksDir: File): Boolean {
+        val clean = path.trim()
+        if (clean.isEmpty() || hasPathTraversal(clean)) return false
+        return runCatching {
+            val canonicalRoot = tracksDir.canonicalPath
+            val rootPrefix =
+                if (canonicalRoot.endsWith(File.separator)) {
+                    canonicalRoot
+                } else {
+                    canonicalRoot + File.separator
+                }
+            File(clean).canonicalPath.startsWith(rootPrefix)
+        }.getOrDefault(false)
+    }
 
     fun encode(payload: FretPulseBackupPayload): String = json.encodeToString(payload)
 
@@ -101,8 +122,11 @@ object LocalBackupCodec {
         return encode(payload)
     }
 
-    fun decode(jsonText: String): Result<FretPulseBackupPayload> = runCatching {
+    fun decode(jsonText: String, allowedTracksDir: File? = null): Result<FretPulseBackupPayload> = runCatching {
         require(jsonText.isNotBlank()) { "Backup JSON is empty." }
+        require(jsonText.length <= MAX_BACKUP_JSON_CHARS) {
+            "Backup JSON exceeds maximum allowed size ($MAX_BACKUP_JSON_CHARS chars)."
+        }
         val parsed = json.decodeFromString<FretPulseBackupPayload>(jsonText)
         require(parsed.tenantId == TenantConfig.APP_TENANT_ID) {
             "Unexpected tenantId '${parsed.tenantId}' (expected '${TenantConfig.APP_TENANT_ID}')."
@@ -110,8 +134,14 @@ object LocalBackupCodec {
         require(parsed.schemaVersion in 1..100) {
             "Unsupported schemaVersion ${parsed.schemaVersion}."
         }
+        require(parsed.songs.size <= MAX_BACKUP_SONGS) {
+            "Backup contains too many songs (${parsed.songs.size} > $MAX_BACKUP_SONGS)."
+        }
+        require(parsed.customTunings.size <= MAX_BACKUP_CUSTOM_TUNINGS) {
+            "Backup contains too many custom tunings (${parsed.customTunings.size} > $MAX_BACKUP_CUSTOM_TUNINGS)."
+        }
         val now = System.currentTimeMillis()
-        val sanitizedSongs = parsed.songs.mapNotNull { sanitizeSong(it, now) }
+        val sanitizedSongs = parsed.songs.mapNotNull { sanitizeSong(it, now, allowedTracksDir) }
         val sanitizedTunings = parsed.customTunings.mapNotNull { sanitizeTuning(it, now) }
         val sanitizedStats = sanitizeStats(parsed.stats)
         parsed.copy(
@@ -122,9 +152,20 @@ object LocalBackupCodec {
         )
     }
 
-    private fun sanitizeSong(song: BackupSong, fallbackTimeMs: Long): BackupSong? {
+    private fun sanitizeSong(song: BackupSong, fallbackTimeMs: Long, allowedTracksDir: File?): BackupSong? {
         val id = song.id.trim().take(128)
         if (id.isEmpty()) return null
+        val audioPath = song.audioFilePath.trim().take(512)
+        if (audioPath.isNotEmpty()) {
+            require(!hasPathTraversal(audioPath)) {
+                "Invalid audioFilePath traversal detected for song '$id'."
+            }
+            if (allowedTracksDir != null) {
+                require(isPathInsideManagedTracks(audioPath, allowedTracksDir)) {
+                    "audioFilePath for song '$id' must be inside managed tracks directory."
+                }
+            }
+        }
         val duration = song.durationMs.coerceAtLeast(0L)
         val loopStart = song.loopStartMs.coerceIn(0L, duration.coerceAtLeast(song.loopStartMs.coerceAtLeast(0L)))
         val loopEnd =
@@ -139,7 +180,7 @@ object LocalBackupCodec {
             id = id,
             title = song.title.trim().take(120).ifEmpty { "Untitled Track" },
             artist = song.artist.trim().take(120),
-            audioFilePath = song.audioFilePath.trim(),
+            audioFilePath = audioPath,
             durationMs = duration,
             bpm = song.bpm.coerceIn(20, 320),
             timeSignature = TimeSignature.fromLabel(song.timeSignature.trim()).label,
@@ -155,7 +196,7 @@ object LocalBackupCodec {
             waveformPeaks =
             song.waveformPeaks
                 .take(WaveformMath.WAVEFORM_BUCKETS * 2)
-                .map { it.coerceIn(0.03f, 1f) },
+                .map { if (it.isFinite()) it.coerceIn(0.03f, 1f) else 0.05f },
             chords =
             song.chords.take(512).map { c ->
                 val normRoot = ((c.rootPitchClass % 12) + 12) % 12
@@ -163,7 +204,7 @@ object LocalBackupCodec {
                     rootPitchClass = normRoot,
                     startMs = c.startMs.coerceAtLeast(0L),
                     endMs = c.endMs.coerceAtLeast(c.startMs),
-                    confidence = c.confidence.coerceIn(0f, 1f),
+                    confidence = if (c.confidence.isFinite()) c.confidence.coerceIn(0f, 1f) else 0f,
                 )
             },
             notes = song.notes.take(2000),
@@ -175,9 +216,13 @@ object LocalBackupCodec {
 
     private fun sanitizeTuning(tuning: BackupTuning, fallbackTimeMs: Long): BackupTuning? {
         val id = tuning.id.trim().take(128)
+        if (id.isEmpty()) return null
+        require(id !in BUILT_IN_TUNING_IDS) {
+            "Custom tuning id '$id' collides with a built-in tuning."
+        }
         val targets = NotePitchMath.parseNotesCsv(tuning.notesCsv)
         val normalizedCsv = targets.joinToString(",") { it.label }
-        val isValid = id.isNotEmpty() && targets.size in 4..12 && normalizedCsv.length in 7..64
+        val isValid = targets.size in 4..12 && normalizedCsv.length in 7..64
         return if (!isValid) {
             null
         } else {
@@ -257,4 +302,10 @@ object LocalBackupCodec {
         lastPracticeDate = lastPracticeDate,
         lastTunedNote = lastTunedNote,
     )
+}
+
+private fun hasPathTraversal(path: String): Boolean {
+    if (path.contains('\u0000')) return true
+    val segments = path.replace('\\', '/').split('/')
+    return segments.any { it == ".." }
 }

@@ -2,9 +2,13 @@ package io.appfactory.fretpulse.ui.viewmodels
 
 import android.content.Intent
 import android.net.Uri
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import io.appfactory.fretpulse.AppContainer
 import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.dsp.ChordKeyBpmAnalyzer
@@ -22,6 +26,7 @@ import io.appfactory.fretpulse.platform.audio.MediaSyncPayload
 import io.appfactory.fretpulse.platform.audio.PracticePlaybackService
 import io.appfactory.fretpulse.platform.widget.FretPulseWidgetUpdater
 import io.appfactory.fretpulse.ui.UiText
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -85,15 +90,20 @@ data class LooperUiState(
                 ?: activeSong?.chords?.firstOrNull()
 }
 
+private const val KEY_SELECTED_SONG_ID = "looper_selected_song_id"
+private const val KEY_VOICING_INSTRUMENT = "looper_voicing_instrument"
+
 private class LooperCoordinator(
     private val container: AppContainer,
     private val scope: kotlinx.coroutines.CoroutineScope,
+    private val savedStateHandle: SavedStateHandle,
     private val stateRef: () -> LooperUiState,
     private val localFlow: MutableStateFlow<LocalLooperState>,
 ) {
     var playStartedAtMs: Long = 0L
 
     suspend fun loadSong(song: SongPracticePreset) {
+        savedStateHandle[KEY_SELECTED_SONG_ID] = song.id
         localFlow.update { it.copy(selectedSongId = song.id) }
         val loaded = container.audioLooperEngine.loadWavFile(song.audioFilePath)
         if (loaded != null) {
@@ -228,9 +238,23 @@ internal data class LocalLooperState(
     val pendingShareIntent: Intent? = null,
 )
 
-class LooperViewModel(private val container: AppContainer) : ViewModel() {
-    private val localState = MutableStateFlow(LocalLooperState())
-    private val coordinator = LooperCoordinator(container, viewModelScope, { uiState.value }, localState)
+class LooperViewModel(
+    private val container: AppContainer,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : ViewModel() {
+    private val localState =
+        MutableStateFlow(
+            LocalLooperState(
+                selectedSongId = savedStateHandle[KEY_SELECTED_SONG_ID],
+                selectedVoicingInstrument =
+                savedStateHandle
+                    .get<String>(KEY_VOICING_INSTRUMENT)
+                    ?.let { name -> VoicingInstrument.entries.firstOrNull { it.name == name } }
+                    ?: VoicingInstrument.GUITAR,
+            ),
+        )
+    private val coordinator =
+        LooperCoordinator(container, viewModelScope, savedStateHandle, { uiState.value }, localState)
 
     val uiState: StateFlow<LooperUiState> =
         combine(
@@ -276,8 +300,14 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             runCatching { container.practiceRepository.ensureSeeded() }
             val initialSongs = container.practiceRepository.songs.first()
-            if (initialSongs.isNotEmpty() && localState.value.selectedSongId == null) {
-                coordinator.loadSong(initialSongs.first())
+            if (initialSongs.isNotEmpty()) {
+                val target =
+                    localState.value.selectedSongId
+                        ?.let { savedId -> initialSongs.firstOrNull { it.id == savedId } }
+                        ?: initialSongs.first()
+                coordinator.loadSong(target)
+            } else {
+                container.audioLooperEngine.clear()
             }
             localState.update { it.copy(isLoadingTracks = false) }
         }
@@ -295,8 +325,12 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             localState.update { it.copy(isImportingAudio = true, statusMessage = null) }
             val id = "song_${UUID.randomUUID()}"
-            val tracksDir = File(container.appContext.filesDir, "tracks").apply { mkdirs() }
-            val result = container.audioDecoder.importAudioUri(uri, File(tracksDir, "$id.wav"))
+            val targetWavFile =
+                withContext(Dispatchers.IO) {
+                    val tracksDir = File(container.appContext.filesDir, "tracks").apply { mkdirs() }
+                    File(tracksDir, "$id.wav")
+                }
+            val result = container.audioDecoder.importAudioUri(uri, targetWavFile)
             result.onSuccess { asset ->
                 val now = System.currentTimeMillis()
                 val durMs = asset.durationMs
@@ -391,33 +425,53 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
                 )
             }
         } else if (active != null && audio != null) {
+            val songId = active.id
             viewModelScope.launch {
                 localState.update { it.copy(isAnalyzingChords = true, statusMessage = null) }
-                val refA4 = container.preferencesRepository.settings.first().referenceA4Hz
-                val analysis =
-                    withContext(Dispatchers.Default) {
-                        ChordKeyBpmAnalyzer.analyze(audio.toMono(), audio.sampleRate, refA4)
+                try {
+                    val outcome =
+                        runCatching {
+                            val refA4 = container.preferencesRepository.settings.first().referenceA4Hz
+                            val analysis =
+                                withContext(Dispatchers.Default) {
+                                    ChordKeyBpmAnalyzer.analyze(audio.toMono(), audio.sampleRate, refA4)
+                                }
+                            val latest =
+                                container.practiceRepository.getSongById(songId)
+                                    ?: uiState.value.songs.firstOrNull { it.id == songId }
+                            if (latest != null) {
+                                container.practiceRepository.saveSong(
+                                    latest.copy(
+                                        bpm = analysis.detectedBpm,
+                                        keySignature = analysis.detectedKey,
+                                        capoFret = analysis.capoRecommendation.capoFret,
+                                        chords = analysis.chords,
+                                        updatedAtMs = System.currentTimeMillis(),
+                                    ),
+                                )
+                                localState.update {
+                                    it.copy(
+                                        statusMessage =
+                                        UiText.Resource(
+                                            R.string.looper_status_analysis_format,
+                                            analysis.detectedBpm,
+                                            analysis.detectedKey,
+                                            analysis.capoRecommendation.summary,
+                                        ),
+                                    )
+                                }
+                            }
+                        }
+                    val err = outcome.exceptionOrNull()
+                    if (err is CancellationException) throw err
+                    if (err != null) {
+                        val msg =
+                            err.message?.takeIf { it.isNotBlank() }?.let { UiText.Dynamic(it) }
+                                ?: UiText.Resource(R.string.looper_status_decode_failed)
+                        localState.update { it.copy(statusMessage = msg) }
                     }
-                container.practiceRepository.saveSong(
-                    active.copy(
-                        bpm = analysis.detectedBpm,
-                        keySignature = analysis.detectedKey,
-                        capoFret = analysis.capoRecommendation.capoFret,
-                        chords = analysis.chords,
-                        updatedAtMs = System.currentTimeMillis(),
-                    ),
-                )
-                localState.update {
-                    it.copy(
-                        isAnalyzingChords = false,
-                        statusMessage =
-                        UiText.Resource(
-                            R.string.looper_status_analysis_format,
-                            analysis.detectedBpm,
-                            analysis.detectedKey,
-                            analysis.capoRecommendation.summary,
-                        ),
-                    )
+                } finally {
+                    localState.update { it.copy(isAnalyzingChords = false) }
                 }
             }
         }
@@ -425,6 +479,7 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
 
     fun configureSpeedRamp(enabled: Boolean, instrument: VoicingInstrument? = null) {
         if (instrument != null) {
+            savedStateHandle[KEY_VOICING_INSTRUMENT] = instrument.name
             localState.update { it.copy(selectedVoicingInstrument = instrument) }
             return
         }
@@ -447,7 +502,13 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
                 if (uiState.value.activeSong?.id == deleteSongId) container.audioLooperEngine.pause()
                 container.practiceRepository.deleteSong(deleteSongId)
                 val remaining = container.practiceRepository.songs.first()
-                if (remaining.isNotEmpty()) coordinator.loadSong(remaining.first())
+                if (remaining.isNotEmpty()) {
+                    coordinator.loadSong(remaining.first())
+                } else {
+                    savedStateHandle[KEY_SELECTED_SONG_ID] = null
+                    localState.update { it.copy(selectedSongId = null) }
+                    container.audioLooperEngine.clear()
+                }
             }
         } else if (title != null && notes != null && title.trim().isNotEmpty()) {
             coordinator.persistSong { it.copy(title = title.trim().take(120), notes = notes.take(2000)) }
@@ -527,9 +588,10 @@ class LooperViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     companion object {
-        fun factory(container: AppContainer): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
-            @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T = LooperViewModel(container) as T
+        fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                LooperViewModel(container, createSavedStateHandle())
+            }
         }
     }
 }

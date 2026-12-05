@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">Lokales JSON-Backup bereit (%1$d Zeichen)</string>
     <string name="settings_status_restored_format">%1$d Element(e) aus Backup wiederhergestellt</string>
     <string name="settings_status_invalid_backup">Ungültiges Backup-JSON</string>
+    <string name="settings_privacy_section_title">Datenschutz &amp; Kontorechte</string>
+    <string name="settings_privacy_policy_button">Datenschutzerklärung</string>
+    <string name="settings_privacy_policy_dialog_title">FretPulse Datenschutzerklärung</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">Die FOSS-Edition läuft zu 100 % offline ohne Netzwerkberechtigung, Analyse oder Cloud-SDKs. Audio-DSP, Tuner, Metronom und Loop-Presets bleiben vollständig auf deinem Gerät.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">Audio-DSP, Tuner, Metronom und A-B-Looper laufen zu 100 % offline auf deinem Gerät. Optionales Google-Login und Firebase-Cloud-Sync laden Song-Presets, eigene Stimmungen und Übungsstatistiken nur hoch, wenn du auf Backup synchronisieren tippst.</string>
+    <string name="settings_privacy_policy_open_web">Online-Datenschutzerklärung öffnen</string>
+    <string name="settings_delete_account_button">Konto löschen</string>
+    <string name="settings_delete_account_portal_button">Kontolöschungs-Portal</string>
+    <string name="settings_delete_account_dialog_title">Konto &amp; Cloud-Daten löschen?</string>
+    <string name="settings_delete_account_dialog_body">Dies löscht dauerhaft deine FretPulse-Cloud-Sync-Daten (Songs, eigene Stimmungen und Statistiken) und entfernt dein verknüpftes Konto. Lokale Dateien und Offline-Presets auf diesem Gerät bleiben erhalten.</string>
+    <string name="settings_delete_account_confirm">Endgültig löschen</string>
+    <string name="settings_deleting_account">Wird gelöscht...</string>
+    <string name="settings_status_account_deleted">Konto und Cloud-Daten gelöscht.</string>
+    <string name="settings_status_account_reauth_required">Bitte melde dich ab und erneut an, bevor du dein Konto löschst.</string>
+    <string name="settings_status_account_delete_failed">Konto konnte nicht gelöscht werden. Bitte erneut versuchen oder das Löschportal nutzen.</string>
+    <string name="settings_status_no_browser">Keine Browser-App zum Öffnen des Links verfügbar.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">FretPulse Werkbank</string>

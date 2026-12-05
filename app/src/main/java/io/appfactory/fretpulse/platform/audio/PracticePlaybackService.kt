@@ -34,6 +34,7 @@ data class MediaSyncPayload(
  */
 class PracticePlaybackService : Service() {
     private var mediaSession: MediaSession? = null
+    private var isForegroundStarted: Boolean = false
 
     override fun onCreate() {
         super.onCreate()
@@ -87,14 +88,25 @@ class PracticePlaybackService : Service() {
             ACTION_STOP_SERVICE -> {
                 val app = application as? FretPulseApplication
                 app?.appContainer?.practiceTransportBridge?.onStopPlayback?.invoke()
-                stopForeground(STOP_FOREGROUND_REMOVE)
+                if (isForegroundStarted) {
+                    runCatching {
+                        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                    }
+                    isForegroundStarted = false
+                }
                 stopSelf()
+            }
+            null -> {
+                if (!isForegroundStarted) {
+                    stopSelf()
+                }
             }
         }
         return START_NOT_STICKY
     }
 
     override fun onDestroy() {
+        isForegroundStarted = false
         mediaSession?.isActive = false
         mediaSession?.release()
         mediaSession = null
@@ -152,15 +164,30 @@ class PracticePlaybackService : Service() {
         session.setMetadata(meta)
 
         val notification = buildNotification(session, payload, locCtx)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ServiceCompat.startForeground(
-                this,
-                NOTIFICATION_ID,
-                notification,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
-            )
+        val started =
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ServiceCompat.startForeground(
+                        this,
+                        NOTIFICATION_ID,
+                        notification,
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
+                    )
+                } else {
+                    startForeground(NOTIFICATION_ID, notification)
+                }
+                true
+            } catch (_: SecurityException) {
+                false
+            } catch (_: IllegalStateException) {
+                // Covers ForegroundServiceStartNotAllowedException on API 31+
+                false
+            }
+        if (started) {
+            isForegroundStarted = true
         } else {
-            startForeground(NOTIFICATION_ID, notification)
+            isForegroundStarted = false
+            stopSelf()
         }
     }
 

@@ -5,13 +5,16 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.fretpulse.domain.model.ThemeMode
+import io.appfactory.fretpulse.platform.AccountState
 import io.appfactory.fretpulse.platform.AppTier
+import io.appfactory.fretpulse.platform.DistributionInfo
 import io.appfactory.fretpulse.ui.AppRoot
 import io.appfactory.fretpulse.ui.theme.FretPulseTheme
 import kotlinx.coroutines.runBlocking
@@ -42,7 +45,9 @@ class AppRootUiTest {
         composeRule.onAllNodesWithText("Guitar Standard").onFirst().assertIsDisplayed()
         composeRule.onNodeWithText("Start Live Mic Tuner").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("0¢ Lock").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("IN TUNE LOCK", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithText("IN TUNE LOCK", substring = true).performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithText("Pulse").performClick()
@@ -150,5 +155,32 @@ class AppRootUiTest {
         composeRule.onNodeWithText("Local JSON Backup").assertIsDisplayed()
         composeRule.onNodeWithText("Close").performClick()
         composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Privacy Policy").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("FretPulse Privacy Policy").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("FretPulse Privacy Policy").assertIsDisplayed()
+        composeRule.onNodeWithText("Open Online Privacy Policy").assertIsDisplayed()
+        composeRule.onNodeWithText("Close").performClick()
+        composeRule.waitForIdle()
+
+        if (!DistributionInfo.IS_FOSS) {
+            composeRule.onNodeWithText("Sign In (Optional Cloud Sync)").performScrollTo().performClick()
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                composeRule.onAllNodesWithText("Delete Account").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithText("Delete Account").performScrollTo().performClick()
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                composeRule.onAllNodesWithText("Delete Account & Cloud Data?").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onAllNodesWithText("Delete Account Portal").onLast().assertIsDisplayed()
+            composeRule.onNodeWithText("Delete Permanently").performClick()
+            composeRule.waitUntil(timeoutMillis = 10_000) {
+                composeRule.onAllNodesWithText("Account and cloud data deleted.").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithText("Account and cloud data deleted.").performScrollTo().assertIsDisplayed()
+            org.junit.Assert.assertTrue(container.accountAuthRepository.accountState.value is AccountState.SignedOut)
+        }
     }
 }

@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">Local JSON backup ready (%1$d chars)</string>
     <string name="settings_status_restored_format">Restored %1$d item(s) from backup</string>
     <string name="settings_status_invalid_backup">Invalid backup JSON</string>
+    <string name="settings_privacy_section_title">Privacy &amp; Account Rights</string>
+    <string name="settings_privacy_policy_button">Privacy Policy</string>
+    <string name="settings_privacy_policy_dialog_title">FretPulse Privacy Policy</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">FOSS edition runs 100% offline with zero network permissions, analytics, or cloud SDKs. All audio DSP, tuning, metronome, and loop presets stay on your device.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">Core audio DSP, tuning, metronome, and A-B looping run 100% offline on your device. Optional Google Sign-In &amp; Firebase cloud sync only upload your song presets, custom tunings, and practice stats when you tap Sync Backup.</string>
+    <string name="settings_privacy_policy_open_web">Open Online Privacy Policy</string>
+    <string name="settings_delete_account_button">Delete Account</string>
+    <string name="settings_delete_account_portal_button">Delete Account Portal</string>
+    <string name="settings_delete_account_dialog_title">Delete Account &amp; Cloud Data?</string>
+    <string name="settings_delete_account_dialog_body">This permanently deletes your FretPulse cloud sync data (songs, custom tunings, and stats) and removes your connected account. Local files and offline presets on this device remain intact.</string>
+    <string name="settings_delete_account_confirm">Delete Permanently</string>
+    <string name="settings_deleting_account">Deleting...</string>
+    <string name="settings_status_account_deleted">Account and cloud data deleted.</string>
+    <string name="settings_status_account_reauth_required">Please sign out and sign in again before deleting your account.</string>
+    <string name="settings_status_account_delete_failed">Could not delete account. Please try again or use the Delete Account Portal.</string>
+    <string name="settings_status_no_browser">No browser app available to open link.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">FretPulse Bench</string>

@@ -1,10 +1,13 @@
 package io.appfactory.fretpulse.ui.screens
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,15 +27,19 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.CloudDone
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.Upload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -46,6 +53,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -79,6 +87,8 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
     val activity = context.findActivity()
     var showImportDialog by rememberSaveable { mutableStateOf(false) }
     var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
+    var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
+    var showDeleteAccountDialog by rememberSaveable { mutableStateOf(false) }
     val channelLabel =
         if (state.isFossFlavor) {
             stringResource(R.string.settings_channel_foss)
@@ -118,8 +128,16 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
             onSignIn = { viewModel.handleAuth(activity, signOut = false) },
             onSignOut = { viewModel.handleAuth(activity, signOut = true) },
             onSyncNow = viewModel::syncNow,
+            onRequestDeleteAccount = { showDeleteAccountDialog = true },
             onExportBackup = viewModel::generateLocalBackup,
             onOpenImportDialog = { showImportDialog = true },
+        )
+        PrivacyAndLegalCard(
+            isFossFlavor = state.isFossFlavor,
+            onOpenPrivacyPolicy = { showPrivacyDialog = true },
+            onOpenDeletePortal = {
+                openExternalUrl(context, DELETE_ACCOUNT_URL, viewModel::reportExternalBrowserUnavailable)
+            },
         )
 
         state.statusMessage?.let { msg ->
@@ -132,6 +150,35 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
         }
     }
 
+    SettingsDialogs(
+        context = context,
+        state = state,
+        viewModel = viewModel,
+        showImportDialog = showImportDialog,
+        showLanguageDialog = showLanguageDialog,
+        showPrivacyDialog = showPrivacyDialog,
+        showDeleteAccountDialog = showDeleteAccountDialog,
+        onDismissImport = { showImportDialog = false },
+        onDismissLanguage = { showLanguageDialog = false },
+        onDismissPrivacy = { showPrivacyDialog = false },
+        onDismissDeleteAccount = { showDeleteAccountDialog = false },
+    )
+}
+
+@Composable
+private fun SettingsDialogs(
+    context: Context,
+    state: SettingsUiState,
+    viewModel: SettingsViewModel,
+    showImportDialog: Boolean,
+    showLanguageDialog: Boolean,
+    showPrivacyDialog: Boolean,
+    showDeleteAccountDialog: Boolean,
+    onDismissImport: () -> Unit,
+    onDismissLanguage: () -> Unit,
+    onDismissPrivacy: () -> Unit,
+    onDismissDeleteAccount: () -> Unit,
+) {
     val clipLabel = stringResource(R.string.settings_backup_clip_label)
     state.exportedBackupJson?.let { json ->
         BackupExportDialog(
@@ -146,16 +193,39 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
 
     if (showImportDialog) {
         BackupImportDialog(
-            onDismiss = { showImportDialog = false },
+            onDismiss = onDismissImport,
             onRestore = { raw ->
                 viewModel.importLocalBackup(raw)
-                showImportDialog = false
+                onDismissImport()
             },
         )
     }
 
     if (showLanguageDialog) {
-        LanguagePickerDialog(onDismiss = { showLanguageDialog = false })
+        LanguagePickerDialog(onDismiss = onDismissLanguage)
+    }
+
+    if (showPrivacyDialog) {
+        PrivacyPolicyDialog(
+            onOpenWebPolicy = {
+                openExternalUrl(context, PRIVACY_POLICY_URL, viewModel::reportExternalBrowserUnavailable)
+            },
+            onDismiss = onDismissPrivacy,
+        )
+    }
+
+    if (showDeleteAccountDialog) {
+        DeleteAccountConfirmDialog(
+            isDeleting = state.isDeletingAccount,
+            onOpenPortal = {
+                openExternalUrl(context, DELETE_ACCOUNT_URL, viewModel::reportExternalBrowserUnavailable)
+            },
+            onConfirmDelete = {
+                onDismissDeleteAccount()
+                viewModel.deleteAccount()
+            },
+            onDismiss = onDismissDeleteAccount,
+        )
     }
 }
 
@@ -407,6 +477,7 @@ private fun BackupAndAccountCard(
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
     onSyncNow: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
     onExportBackup: () -> Unit,
     onOpenImportDialog: () -> Unit,
 ) {
@@ -431,7 +502,7 @@ private fun BackupAndAccountCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else {
-            PlayCloudSyncControls(state, onSignIn, onSignOut, onSyncNow)
+            PlayCloudSyncControls(state, onSignIn, onSignOut, onSyncNow, onRequestDeleteAccount)
         }
         Spacer(modifier = Modifier.height(10.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -463,6 +534,7 @@ private fun PlayCloudSyncControls(
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
     onSyncNow: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
 ) {
     val signedIn = state.accountState as? AccountState.SignedIn
     if (signedIn != null) {
@@ -484,7 +556,7 @@ private fun PlayCloudSyncControls(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 onClick = onSyncNow,
-                enabled = !state.isSyncing,
+                enabled = !state.isSyncing && !state.isDeletingAccount,
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) {
                 Icon(Icons.Outlined.Sync, contentDescription = null)
@@ -497,11 +569,33 @@ private fun PlayCloudSyncControls(
                     },
                 )
             }
-            OutlinedButton(onClick = onSignOut, modifier = Modifier.heightIn(min = 48.dp)) {
+            OutlinedButton(
+                onClick = onSignOut,
+                enabled = !state.isDeletingAccount,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null)
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(stringResource(R.string.settings_sign_out))
             }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = onRequestDeleteAccount,
+            enabled = !state.isDeletingAccount,
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Icon(Icons.Outlined.DeleteForever, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                if (state.isDeletingAccount) {
+                    stringResource(R.string.settings_deleting_account)
+                } else {
+                    stringResource(R.string.settings_delete_account_button)
+                },
+            )
         }
     } else {
         Text(
@@ -516,6 +610,141 @@ private fun PlayCloudSyncControls(
             Text(stringResource(R.string.settings_sign_in_cta))
         }
     }
+}
+
+@Composable
+private fun PrivacyAndLegalCard(
+    isFossFlavor: Boolean,
+    onOpenPrivacyPolicy: () -> Unit,
+    onOpenDeletePortal: () -> Unit,
+) {
+    BenchSectionCard {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(Icons.Outlined.Policy, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(
+                text = stringResource(R.string.settings_privacy_section_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = onOpenPrivacyPolicy,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        ) {
+            Icon(Icons.Outlined.Policy, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.settings_privacy_policy_button))
+        }
+        if (!isFossFlavor) {
+            Spacer(modifier = Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = onOpenDeletePortal,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(stringResource(R.string.settings_delete_account_portal_button))
+            }
+        }
+    }
+}
+
+@Composable
+private fun PrivacyPolicyDialog(onOpenWebPolicy: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = stringResource(R.string.settings_privacy_policy_dialog_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_privacy_policy_summary_foss),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text(
+                    text = stringResource(R.string.settings_privacy_policy_summary_play),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        },
+        confirmButton = {
+            Button(onClick = onOpenWebPolicy, modifier = Modifier.heightIn(min = 48.dp)) {
+                Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(stringResource(R.string.settings_privacy_policy_open_web))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_close))
+            }
+        },
+    )
+}
+
+@Composable
+private fun DeleteAccountConfirmDialog(
+    isDeleting: Boolean,
+    onOpenPortal: () -> Unit,
+    onConfirmDelete: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = stringResource(R.string.settings_delete_account_dialog_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_delete_account_dialog_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                TextButton(onClick = onOpenPortal, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.settings_delete_account_portal_button))
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirmDelete,
+                enabled = !isDeleting,
+                colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.settings_delete_account_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
 }
 
 @Composable
@@ -554,7 +783,7 @@ private fun BackupExportDialog(json: String, onCopy: () -> Unit, onDismiss: () -
 
 @Composable
 private fun BackupImportDialog(onDismiss: () -> Unit, onRestore: (String) -> Unit) {
-    var rawJson by rememberSaveable { mutableStateOf("") }
+    var rawJson by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -566,7 +795,7 @@ private fun BackupImportDialog(onDismiss: () -> Unit, onRestore: (String) -> Uni
         text = {
             OutlinedTextField(
                 value = rawJson,
-                onValueChange = { rawJson = it },
+                onValueChange = { rawJson = it.take(MAX_BACKUP_IMPORT_CHARS) },
                 label = { Text(stringResource(R.string.settings_backup_import_label)) },
                 minLines = 4,
                 maxLines = 8,
@@ -588,8 +817,29 @@ private fun BackupImportDialog(onDismiss: () -> Unit, onRestore: (String) -> Uni
     )
 }
 
+private fun openExternalUrl(context: Context, url: String, onUnavailable: () -> Unit) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    if (context.findActivity() == null) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    runCatching { context.startActivity(intent) }
+        .onFailure { err ->
+            if (err is ActivityNotFoundException || err is SecurityException) {
+                onUnavailable()
+            } else {
+                onUnavailable()
+            }
+        }
+}
+
 private tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
     else -> null
 }
+
+private const val MAX_BACKUP_IMPORT_CHARS = 524_288
+private const val PRIVACY_POLICY_URL =
+    "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#fret-pulse"
+private const val DELETE_ACCOUNT_URL =
+    "https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#fret-pulse"

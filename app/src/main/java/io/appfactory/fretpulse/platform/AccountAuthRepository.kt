@@ -15,6 +15,14 @@ sealed interface AccountState {
     ) : AccountState
 }
 
+sealed interface DeleteAccountResult {
+    data object Deleted : DeleteAccountResult
+
+    data object RequiresRecentLogin : DeleteAccountResult
+
+    data class Failure(val errorMessage: String? = null) : DeleteAccountResult
+}
+
 /**
  * Optional Google OAuth + Firebase Auth abstraction.
  * Never blocks offline-first launch; `foss` uses local-only profile storage and
@@ -27,4 +35,6 @@ interface AccountAuthRepository {
     suspend fun signIn(activity: Activity? = null): Result<AccountState.SignedIn>
 
     suspend fun signOut()
+
+    suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): DeleteAccountResult
 }

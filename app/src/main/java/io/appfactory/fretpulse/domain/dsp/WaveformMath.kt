@@ -27,6 +27,7 @@ object WaveformMath {
     const val DEFAULT_SAMPLE_RATE = 44_100
     const val WAVEFORM_BUCKETS = 96
     private const val MAX_WAV_FRAMES = 40_000_000L
+    private const val MAX_WAV_CHANNELS = 8
 
     fun computeEnvelope(mono: FloatArray, buckets: Int = WAVEFORM_BUCKETS): List<Float> {
         if (mono.isEmpty() || buckets <= 0) return List(buckets.coerceAtLeast(1)) { 0.1f }
@@ -39,7 +40,8 @@ object WaveformMath {
             val end = ((b + 1) * step).toInt().coerceIn(start + 1, mono.size)
             var peak = 0f
             for (i in start until end) {
-                val v = abs(mono[i])
+                val sample = mono[i]
+                val v = if (sample.isFinite()) abs(sample) else 0f
                 if (v > peak) peak = v
             }
             raw[b] = peak
@@ -47,16 +49,19 @@ object WaveformMath {
         }
         val norm = 1f / maxPeak
         for (b in 0 until buckets) {
-            result += (raw[b] * norm).coerceIn(0.05f, 1f)
+            val scaled = raw[b] * norm
+            result += if (scaled.isFinite()) scaled.coerceIn(0.05f, 1f) else 0.05f
         }
         return result
     }
 
-    fun peaksToCsv(peaks: List<Float>): String =
-        peaks.joinToString(",") { "%.3f".format(java.util.Locale.US, it.coerceIn(0f, 1f)) }
+    fun peaksToCsv(peaks: List<Float>): String = peaks.joinToString(",") {
+        val safe = if (it.isFinite()) it.coerceIn(0f, 1f) else 0f
+        "%.3f".format(java.util.Locale.US, safe)
+    }
 
     fun csvToPeaks(csv: String): List<Float> = csv.split(",")
-        .mapNotNull { it.trim().toFloatOrNull()?.coerceIn(0.03f, 1f) }
+        .mapNotNull { it.trim().toFloatOrNull()?.takeIf { v -> v.isFinite() }?.coerceIn(0.03f, 1f) }
         .ifEmpty { List(WAVEFORM_BUCKETS) { 0.2f } }
 
     fun writeStereoWav(audio: StereoAudioData, outFile: File) {
@@ -105,7 +110,7 @@ object WaveformMath {
         return runCatching {
             RandomAccessFile(file, "r").use { raf ->
                 val info = parseWavHeader(raf)
-                if (info != null && info.bitsPerSample == 16) {
+                if (info != null && info.isSupportedPcm16()) {
                     val frames = info.dataSize / (info.channels * 2L)
                     if (frames in 1L..MAX_WAV_FRAMES) decodePcm16Frames(raf, info, frames.toInt()) else null
                 } else {
@@ -114,6 +119,9 @@ object WaveformMath {
             }
         }.getOrNull()
     }
+
+    private fun WavHeaderInfo.isSupportedPcm16(): Boolean =
+        bitsPerSample == 16 && channels in 1..MAX_WAV_CHANNELS && sampleRate in 8_000..192_000
 
     private fun parseWavHeader(raf: RandomAccessFile): WavHeaderInfo? {
         val fileLen = raf.length()
@@ -206,9 +214,9 @@ private fun readFmtSpec(raf: RandomAccessFile): FmtSpec {
     raf.readFully(fmtBytes)
     val buf = ByteBuffer.wrap(fmtBytes).order(ByteOrder.LITTLE_ENDIAN)
     return FmtSpec(
-        isPcm = buf.getShort(0).toInt() == 1,
-        channels = buf.getShort(2).toInt().coerceAtLeast(1),
-        sampleRate = buf.getInt(4).coerceAtLeast(8000),
-        bitsPerSample = buf.getShort(14).toInt(),
+        isPcm = (buf.getShort(0).toInt() and 0xFFFF) == 1,
+        channels = buf.getShort(2).toInt() and 0xFFFF,
+        sampleRate = buf.getInt(4),
+        bitsPerSample = buf.getShort(14).toInt() and 0xFFFF,
     )
 }

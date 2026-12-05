@@ -51,6 +51,7 @@ fun AppRoot(
     initialTab: BenchTab = BenchTab.TUNER,
     tabNavEvent: Pair<Int, BenchTab>? = null,
     sharedAudioUri: Uri? = null,
+    sharedAudioNonce: Int = 0,
     onSharedUriHandled: () -> Unit = {},
     container: AppContainer? = null,
 ) {
@@ -69,7 +70,7 @@ fun AppRoot(
 
     var selectedTab by rememberSaveable { mutableStateOf(initialTab) }
     var lastHandledNonce by rememberSaveable { mutableIntStateOf(0) }
-    var lastHandledUri by rememberSaveable { mutableStateOf<String?>(null) }
+    var lastHandledAudioNonce by rememberSaveable { mutableIntStateOf(0) }
 
     LaunchedEffect(tabNavEvent) {
         if (tabNavEvent != null && tabNavEvent.first != lastHandledNonce) {
@@ -78,12 +79,13 @@ fun AppRoot(
         }
     }
 
-    LaunchedEffect(sharedAudioUri) {
-        val uriStr = sharedAudioUri?.toString()
-        if (sharedAudioUri != null && uriStr != lastHandledUri) {
-            lastHandledUri = uriStr
+    LaunchedEffect(sharedAudioUri, sharedAudioNonce) {
+        val uri = sharedAudioUri ?: return@LaunchedEffect
+        val shouldHandle = sharedAudioNonce == 0 || sharedAudioNonce != lastHandledAudioNonce
+        if (shouldHandle) {
+            if (sharedAudioNonce != 0) lastHandledAudioNonce = sharedAudioNonce
             selectedTab = BenchTab.LOOPER
-            looperVm.importAudioUri(sharedAudioUri)
+            looperVm.importAudioUri(uri)
             onSharedUriHandled()
         }
     }

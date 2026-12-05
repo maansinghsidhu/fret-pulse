@@ -41,8 +41,9 @@ private object LooperTrackSupport {
     const val SLICE_FRAMES = 3_600
     const val CROSSFADE_FRAMES = 160
 
-    fun writeCrossfaded(track: AudioTrack, data: StereoAudioData, prevTailL: FloatArray, prevTailR: FloatArray) {
+    fun writeCrossfaded(track: AudioTrack, data: StereoAudioData, prevTailL: FloatArray, prevTailR: FloatArray): Int {
         val frames = data.frameCount
+        if (frames <= 0) return 0
         val pcm = ShortArray(frames * 2)
         val fadeLen = minOf(prevTailL.size, frames / 2)
         for (i in 0 until frames) {
@@ -56,7 +57,7 @@ private object LooperTrackSupport {
             pcm[i * 2] = (l.coerceIn(-1f, 1f) * 32_767f).toInt().toShort()
             pcm[i * 2 + 1] = (r.coerceIn(-1f, 1f) * 32_767f).toInt().toShort()
         }
-        track.write(pcm, 0, pcm.size)
+        return track.write(pcm, 0, pcm.size)
     }
 
     fun createStreamingTrack(sampleRate: Int): AudioTrack? {
@@ -113,14 +114,28 @@ class AudioLooperEngine {
     @Volatile
     private var currentFrame: Int = 0
 
+    @Volatile
+    private var focusGeneration: Long = 0L
+
     private var playbackJob: Job? = null
     private var focusJob: Job? = null
 
     fun currentAudioData(): StereoAudioData? = rawAudio
 
-    suspend fun loadWavFile(path: String): StereoAudioData? = withContext(Dispatchers.IO) {
+    fun clear() {
+        pause()
         focusJob?.cancel()
         focusJob = null
+        focusGeneration++
+        rawAudio = null
+        processedFocusAudio = null
+        cachedHpss = null
+        currentFrame = 0
+        _snapshot.value = LooperPlaybackSnapshot()
+    }
+
+    suspend fun loadWavFile(path: String): StereoAudioData? = withContext(Dispatchers.IO) {
+        clear()
         val data = WaveformMath.readWav(File(path))
         if (data != null && data.frameCount > 0) {
             rawAudio = data
@@ -140,8 +155,10 @@ class AudioLooperEngine {
                     focusMode = FocusMode.FULL_MIX,
                     isProcessingFocus = false,
                 )
+            data
+        } else {
+            null
         }
-        data
     }
 
     fun updateParameters(
@@ -182,6 +199,7 @@ class AudioLooperEngine {
         _snapshot.update { it.copy(focusMode = mode) }
         if (base == null) return
         focusJob?.cancel()
+        val gen = ++focusGeneration
         if (mode == FocusMode.FULL_MIX) {
             processedFocusAudio = base
             _snapshot.update { it.copy(isProcessingFocus = false) }
@@ -190,14 +208,19 @@ class AudioLooperEngine {
         focusJob =
             scope.launch(Dispatchers.Default) {
                 _snapshot.update { it.copy(isProcessingFocus = true) }
-                val hpss =
-                    if (mode == FocusMode.HARMONIC_SOLO || mode == FocusMode.PERCUSSIVE_SOLO) {
-                        cachedHpss ?: HpssSeparator.separateMono(base.toMono()).also { cachedHpss = it }
-                    } else {
-                        null
+                try {
+                    val hpss =
+                        if (mode == FocusMode.HARMONIC_SOLO || mode == FocusMode.PERCUSSIVE_SOLO) {
+                            cachedHpss ?: HpssSeparator.separateMono(base.toMono()).also { cachedHpss = it }
+                        } else {
+                            null
+                        }
+                    processedFocusAudio = FocusIsolator.apply(base, mode, hpss)
+                } finally {
+                    if (focusGeneration == gen) {
+                        _snapshot.update { it.copy(isProcessingFocus = false) }
                     }
-                processedFocusAudio = FocusIsolator.apply(base, mode, hpss)
-                _snapshot.update { it.copy(isProcessingFocus = false) }
+                }
             }
     }
 
@@ -209,7 +232,13 @@ class AudioLooperEngine {
                 val sampleRate = rawAudio?.sampleRate ?: WaveformMath.DEFAULT_SAMPLE_RATE
                 val track = LooperTrackSupport.createStreamingTrack(sampleRate)
                 if (track == null) {
-                    runHeadlessFallback(onLoopWrapped)
+                    runHeadlessLoop(
+                        snapshot = _snapshot,
+                        sampleRateProvider = { rawAudio?.sampleRate ?: WaveformMath.DEFAULT_SAMPLE_RATE },
+                        frameCountProvider = { (rawAudio?.frameCount ?: 1).coerceAtLeast(1) },
+                        onFrameUpdate = { currentFrame = it },
+                        onLoopWrapped = onLoopWrapped,
+                    )
                 } else {
                     try {
                         runAudioLoop(track, onLoopWrapped)
@@ -291,42 +320,57 @@ class AudioLooperEngine {
                 speedRatio = snap.speedPercent / 100f,
                 transposeSemitones = snap.transposeSemitones,
             )
-        LooperTrackSupport.writeCrossfaded(track, transformed, prevTailL, prevTailR)
-
-        currentFrame = sliceEnd
-        if (snap.loopEnabled && currentFrame >= loopEndFrame) {
-            currentFrame = loopStartFrame
-            onLoopWrapped()
-        }
-        val posMs = ((currentFrame * 1_000L) / audio.sampleRate).coerceIn(0L, audio.durationMs)
-        _snapshot.update { it.copy(positionMs = posMs) }
-
-        val overlap = minOf(LooperTrackSupport.CROSSFADE_FRAMES, transformed.frameCount / 4)
-        return transformed.left.copyOfRange(transformed.frameCount - overlap, transformed.frameCount) to
-            transformed.right.copyOfRange(transformed.frameCount - overlap, transformed.frameCount)
-    }
-
-    private suspend fun runHeadlessFallback(onLoopWrapped: () -> Unit) {
-        var keepRunning = true
-        while (kotlinx.coroutines.currentCoroutineContext().isActive && keepRunning) {
-            delay(80L)
-            val snap = _snapshot.value
-            val dur = snap.durationMs.coerceAtLeast(1L)
-            val advanceMs = (80L * snap.speedPercent / 100L).coerceAtLeast(20L)
-            var nextPos = snap.positionMs + advanceMs
-            if (snap.loopEnabled && nextPos >= snap.loopEndMs) {
-                nextPos = snap.loopStartMs
+        val writeCount =
+            if (transformed.frameCount > 0) {
+                LooperTrackSupport.writeCrossfaded(track, transformed, prevTailL, prevTailR)
+            } else {
+                -1
+            }
+        var nextTail: Pair<FloatArray, FloatArray>? = null
+        if (writeCount >= 0) {
+            currentFrame = sliceEnd
+            if (snap.loopEnabled && currentFrame >= loopEndFrame) {
+                currentFrame = loopStartFrame
                 onLoopWrapped()
-            } else if (!snap.loopEnabled && nextPos >= dur) {
-                _snapshot.update { it.copy(isPlaying = false, positionMs = 0L) }
-                keepRunning = false
             }
-            if (keepRunning) {
-                val sr = rawAudio?.sampleRate ?: WaveformMath.DEFAULT_SAMPLE_RATE
-                val maxF = (rawAudio?.frameCount ?: 1).coerceAtLeast(1)
-                currentFrame = ((nextPos / 1_000.0) * sr).roundToInt().coerceIn(0, maxF - 1)
-                _snapshot.update { it.copy(positionMs = nextPos) }
-            }
+            val posMs = ((currentFrame * 1_000L) / audio.sampleRate).coerceIn(0L, audio.durationMs)
+            _snapshot.update { it.copy(positionMs = posMs) }
+
+            val overlap = minOf(LooperTrackSupport.CROSSFADE_FRAMES, transformed.frameCount / 4)
+            nextTail =
+                transformed.left.copyOfRange(transformed.frameCount - overlap, transformed.frameCount) to
+                transformed.right.copyOfRange(transformed.frameCount - overlap, transformed.frameCount)
+        }
+        return nextTail
+    }
+}
+
+private suspend fun runHeadlessLoop(
+    snapshot: MutableStateFlow<LooperPlaybackSnapshot>,
+    sampleRateProvider: () -> Int,
+    frameCountProvider: () -> Int,
+    onFrameUpdate: (Int) -> Unit,
+    onLoopWrapped: () -> Unit,
+) {
+    var keepRunning = true
+    while (kotlinx.coroutines.currentCoroutineContext().isActive && keepRunning) {
+        delay(80L)
+        val snap = snapshot.value
+        val dur = snap.durationMs.coerceAtLeast(1L)
+        val advanceMs = (80L * snap.speedPercent / 100L).coerceAtLeast(20L)
+        var nextPos = snap.positionMs + advanceMs
+        if (snap.loopEnabled && nextPos >= snap.loopEndMs) {
+            nextPos = snap.loopStartMs
+            onLoopWrapped()
+        } else if (!snap.loopEnabled && nextPos >= dur) {
+            snapshot.update { it.copy(isPlaying = false, positionMs = 0L) }
+            keepRunning = false
+        }
+        if (keepRunning) {
+            val sr = sampleRateProvider()
+            val maxF = frameCountProvider()
+            onFrameUpdate(((nextPos / 1_000.0) * sr).roundToInt().coerceIn(0, maxF - 1))
+            snapshot.update { it.copy(positionMs = nextPos) }
         }
     }
 }

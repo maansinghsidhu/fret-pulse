@@ -9,8 +9,10 @@ import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
 import com.google.firebase.auth.GoogleAuthProvider
 import io.appfactory.fretpulse.BuildConfig
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -111,5 +113,37 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
             runCatching { tenantAuth().signOut() }
         }
         _accountState.value = AccountState.SignedOut
+    }
+
+    override suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): DeleteAccountResult {
+        val currentState = _accountState.value
+        val hasFirebase =
+            !isRobolectricHost &&
+                runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
+        val firebaseUser = if (hasFirebase) runCatching { tenantAuth().currentUser }.getOrNull() else null
+
+        if ((currentState is AccountState.SignedIn && currentState.isPreviewSession) || firebaseUser == null) {
+            val previewUid = (currentState as? AccountState.SignedIn)?.uid ?: "preview-google-user"
+            beforeAuthDelete(previewUid)
+            _accountState.value = AccountState.SignedOut
+            return DeleteAccountResult.Deleted
+        }
+
+        val cloudCleanup = beforeAuthDelete(firebaseUser.uid)
+        if (cloudCleanup.isFailure) {
+            return DeleteAccountResult.Failure(cloudCleanup.exceptionOrNull()?.message)
+        }
+
+        return try {
+            firebaseUser.delete().await()
+            _accountState.value = AccountState.SignedOut
+            DeleteAccountResult.Deleted
+        } catch (_: FirebaseAuthRecentLoginRequiredException) {
+            DeleteAccountResult.RequiresRecentLogin
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (t: Throwable) {
+            DeleteAccountResult.Failure(t.message)
+        }
     }
 }

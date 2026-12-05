@@ -30,8 +30,9 @@ class PracticeRepository(
     private val database: FretPulseDatabase = FretPulseDatabase.getInstance(context),
 ) {
     private val seedMutex = Mutex()
+    private val statsMutex = Mutex()
     private val tracksDir: File
-        get() = File(context.filesDir, "tracks").apply { mkdirs() }
+        get() = File(context.filesDir, "tracks")
 
     val songs: Flow<List<SongPracticePreset>> =
         database.songDao().observeSongs().map { entities ->
@@ -58,7 +59,7 @@ class PracticeRepository(
                 }
 
                 val now = System.currentTimeMillis()
-                val dir = tracksDir
+                val dir = tracksDir.apply { mkdirs() }
                 SynthesizedPracticeTracks.blueprints.forEachIndexed { index, blueprint ->
                     val wavFile = File(dir, "${blueprint.id}.wav")
                     val audio = SynthesizedPracticeTracks.synthesize(blueprint)
@@ -111,6 +112,10 @@ class PracticeRepository(
                 )
             }
         }
+    }
+
+    suspend fun getSongById(songId: String): SongPracticePreset? = withContext(Dispatchers.IO) {
+        database.songDao().getSongById(songId)?.let { PracticeEntityMapper.toDomain(it) }
     }
 
     suspend fun saveSong(song: SongPracticePreset) {
@@ -189,6 +194,7 @@ class PracticeRepository(
     }
 
     suspend fun deleteCustomTuning(tuningId: String) {
+        if (BuiltInTunings.allBuiltIn.any { it.id == tuningId }) return
         withContext(Dispatchers.IO) {
             database.customTuningDao().deleteById(tuningId)
         }
@@ -196,47 +202,51 @@ class PracticeRepository(
 
     suspend fun recordPracticeSession(minutesPracticed: Int, todayIsoDate: String) {
         withContext(Dispatchers.IO) {
-            val statsDao = database.practiceStatsDao()
-            val existing = statsDao.getStats()
-            val now = System.currentTimeMillis()
-            val validMinutes = minutesPracticed.coerceAtLeast(0)
-            val today = runCatching { LocalDate.parse(todayIsoDate.trim()) }.getOrElse { LocalDate.now() }
-            val prevDate =
-                existing
-                    ?.lastPracticeDate
-                    ?.takeIf { it.isNotBlank() }
-                    ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            statsMutex.withLock {
+                database.withTransaction {
+                    val statsDao = database.practiceStatsDao()
+                    val existing = statsDao.getStats()
+                    val now = System.currentTimeMillis()
+                    val validMinutes = minutesPracticed.coerceAtLeast(0)
+                    val today = runCatching { LocalDate.parse(todayIsoDate.trim()) }.getOrElse { LocalDate.now() }
+                    val prevDate =
+                        existing
+                            ?.lastPracticeDate
+                            ?.takeIf { it.isNotBlank() }
+                            ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
 
-            val newStreak =
-                when {
-                    prevDate == null -> 1
-                    prevDate == today -> existing.currentStreakDays.coerceAtLeast(1)
-                    prevDate.plusDays(1) == today -> existing.currentStreakDays + 1
-                    prevDate.isAfter(today) -> existing.currentStreakDays.coerceAtLeast(1)
-                    else -> 1
-                }
-            val newLongest = maxOf(existing?.longestStreakDays ?: 0, newStreak)
-            val updatedDate =
-                if (prevDate != null && prevDate.isAfter(today)) {
-                    existing.lastPracticeDate
-                } else {
-                    today.toString()
-                }
+                    val newStreak =
+                        when {
+                            prevDate == null -> 1
+                            prevDate == today -> existing.currentStreakDays.coerceAtLeast(1)
+                            prevDate.plusDays(1) == today -> existing.currentStreakDays + 1
+                            prevDate.isAfter(today) -> existing.currentStreakDays.coerceAtLeast(1)
+                            else -> 1
+                        }
+                    val newLongest = maxOf(existing?.longestStreakDays ?: 0, newStreak)
+                    val updatedDate =
+                        if (prevDate != null && prevDate.isAfter(today)) {
+                            existing.lastPracticeDate
+                        } else {
+                            today.toString()
+                        }
 
-            statsDao.upsert(
-                PracticeStatsEntity(
-                    id = SUMMARY_STATS_ID,
-                    currentStreakDays = newStreak.coerceIn(0, 36_500),
-                    longestStreakDays = newLongest.coerceIn(newStreak, 36_500),
-                    totalPracticeMinutes = ((existing?.totalPracticeMinutes ?: 0) + validMinutes)
-                        .coerceIn(0, 10_000_000),
-                    totalSessions = ((existing?.totalSessions ?: 0) + 1).coerceIn(0, 10_000_000),
-                    lastPracticeDate = updatedDate,
-                    lastTunedNote = existing?.lastTunedNote?.ifBlank { "E2" } ?: "E2",
-                    createdAtMs = existing?.createdAtMs ?: now,
-                    updatedAtMs = now,
-                ),
-            )
+                    statsDao.upsert(
+                        PracticeStatsEntity(
+                            id = SUMMARY_STATS_ID,
+                            currentStreakDays = newStreak.coerceIn(0, 36_500),
+                            longestStreakDays = newLongest.coerceIn(newStreak, 36_500),
+                            totalPracticeMinutes = ((existing?.totalPracticeMinutes ?: 0) + validMinutes)
+                                .coerceIn(0, 10_000_000),
+                            totalSessions = ((existing?.totalSessions ?: 0) + 1).coerceIn(0, 10_000_000),
+                            lastPracticeDate = updatedDate,
+                            lastTunedNote = existing?.lastTunedNote?.ifBlank { "E2" } ?: "E2",
+                            createdAtMs = existing?.createdAtMs ?: now,
+                            updatedAtMs = now,
+                        ),
+                    )
+                }
+            }
         }
     }
 
@@ -244,22 +254,26 @@ class PracticeRepository(
         val clean = noteLabel.trim().take(16)
         if (clean.isEmpty()) return
         withContext(Dispatchers.IO) {
-            val statsDao = database.practiceStatsDao()
-            val existing = statsDao.getStats()
-            val now = System.currentTimeMillis()
-            statsDao.upsert(
-                PracticeStatsEntity(
-                    id = SUMMARY_STATS_ID,
-                    currentStreakDays = existing?.currentStreakDays ?: 0,
-                    longestStreakDays = existing?.longestStreakDays ?: 0,
-                    totalPracticeMinutes = existing?.totalPracticeMinutes ?: 0,
-                    totalSessions = existing?.totalSessions ?: 0,
-                    lastPracticeDate = existing?.lastPracticeDate ?: "",
-                    lastTunedNote = clean,
-                    createdAtMs = existing?.createdAtMs ?: now,
-                    updatedAtMs = now,
-                ),
-            )
+            statsMutex.withLock {
+                database.withTransaction {
+                    val statsDao = database.practiceStatsDao()
+                    val existing = statsDao.getStats()
+                    val now = System.currentTimeMillis()
+                    statsDao.upsert(
+                        PracticeStatsEntity(
+                            id = SUMMARY_STATS_ID,
+                            currentStreakDays = existing?.currentStreakDays ?: 0,
+                            longestStreakDays = existing?.longestStreakDays ?: 0,
+                            totalPracticeMinutes = existing?.totalPracticeMinutes ?: 0,
+                            totalSessions = existing?.totalSessions ?: 0,
+                            lastPracticeDate = existing?.lastPracticeDate ?: "",
+                            lastTunedNote = clean,
+                            createdAtMs = existing?.createdAtMs ?: now,
+                            updatedAtMs = now,
+                        ),
+                    )
+                }
+            }
         }
     }
 
@@ -276,13 +290,14 @@ class PracticeRepository(
     }
 
     suspend fun importBackupJson(json: String): Result<Int> = withContext(Dispatchers.IO) {
-        LocalBackupCodec.decode(json).map { payload ->
+        val dir = tracksDir.apply { mkdirs() }
+        LocalBackupCodec.decode(json, allowedTracksDir = dir).map { payload ->
             val now = System.currentTimeMillis()
             database.withTransaction {
                 val songDao = database.songDao()
                 payload.songs.forEach { backupSong ->
                     val existing = songDao.getSongById(backupSong.id)
-                    val resolvedPath = resolveRestoredAudioPath(backupSong.audioFilePath, existing?.audioFilePath)
+                    val resolvedPath = resolveRestoredAudioPath(backupSong.audioFilePath, existing?.audioFilePath, dir)
                     songDao.upsert(PracticeEntityMapper.backupToSongEntity(backupSong, resolvedPath, now))
                 }
 
@@ -310,13 +325,17 @@ class PracticeRepository(
         }
     }
 
-    private fun resolveRestoredAudioPath(backupPath: String, existingPath: String?): String = when {
-        backupPath.isNotEmpty() && File(backupPath).exists() -> backupPath
-        !existingPath.isNullOrEmpty() && File(existingPath).exists() -> existingPath
-        else -> backupPath
-    }
-
     private companion object {
         const val SUMMARY_STATS_ID = "summary"
     }
+}
+
+private fun resolveRestoredAudioPath(backupPath: String, existingPath: String?, dir: File): String = when {
+    backupPath.isNotEmpty() &&
+        LocalBackupCodec.isPathInsideManagedTracks(backupPath, dir) &&
+        File(backupPath).exists() -> backupPath
+    !existingPath.isNullOrEmpty() &&
+        LocalBackupCodec.isPathInsideManagedTracks(existingPath, dir) &&
+        File(existingPath).exists() -> existingPath
+    else -> ""
 }

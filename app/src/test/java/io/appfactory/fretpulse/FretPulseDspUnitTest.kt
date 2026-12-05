@@ -137,6 +137,15 @@ class FretPulseDspUnitTest {
     }
 
     @Test
+    fun wsolaTimeStretcher_frameSizeExactInput_doesNotReturnSilence() {
+        val input = sineMono(440f, 44_100, length = 1024, amplitude = 0.6f)
+        val out = WsolaTimeStretcher.timeScaleMono(input, 0.75f)
+        assertEquals(1024, out.size)
+        val rms = FocusIsolator.computeRmsEnergy(out)
+        assertTrue("Expected non-silent output for 1024-sample input, got RMS=$rms", rms > 0.3f)
+    }
+
+    @Test
     fun wsolaTimeStretcher_preservesPitchOnSlowdown_andTransposesOctaveWithoutDurationDrift() {
         val sampleRate = 44_100
         val detector = PitchDetector(sampleRate = sampleRate)
@@ -356,6 +365,29 @@ class FretPulseDspUnitTest {
             malformedFile.writeBytes(header.array())
 
             assertNull(WaveformMath.readWav(malformedFile))
+
+            val hugeChannelsFile = File(tempDir, "huge_channels.wav")
+            val badFmt = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
+            badFmt.put("RIFF".toByteArray(Charsets.US_ASCII))
+            badFmt.putInt(36)
+            badFmt.put("WAVE".toByteArray(Charsets.US_ASCII))
+            badFmt.put("fmt ".toByteArray(Charsets.US_ASCII))
+            badFmt.putInt(16)
+            badFmt.putShort(1)
+            badFmt.putShort(256)
+            badFmt.putInt(44_100)
+            badFmt.putInt(44_100 * 256 * 2)
+            badFmt.putShort(512)
+            badFmt.putShort(16)
+            badFmt.put("data".toByteArray(Charsets.US_ASCII))
+            badFmt.putInt(1024)
+            hugeChannelsFile.writeBytes(badFmt.array())
+            assertNull(WaveformMath.readWav(hugeChannelsFile))
+
+            val nonFinite = floatArrayOf(Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, 0.5f, -0.5f)
+            val envelope = WaveformMath.computeEnvelope(nonFinite, buckets = 5)
+            assertEquals(5, envelope.size)
+            assertTrue("Expected all envelope values finite", envelope.all { it.isFinite() && it in 0.05f..1f })
         } finally {
             tempDir.deleteRecursively()
         }

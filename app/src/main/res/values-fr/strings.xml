@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">Sauvegarde JSON prête (%1$d caractères)</string>
     <string name="settings_status_restored_format">%1$d élément(s) restauré(s) depuis la sauvegarde</string>
     <string name="settings_status_invalid_backup">JSON de sauvegarde invalide</string>
+    <string name="settings_privacy_section_title">Confidentialité et droits du compte</string>
+    <string name="settings_privacy_policy_button">Politique de confidentialité</string>
+    <string name="settings_privacy_policy_dialog_title">Politique de confidentialité FretPulse</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">L\'édition FOSS fonctionne 100 % hors ligne, sans permission réseau, analyse ni SDK cloud. Tout le traitement DSP audio, l\'accordeur, le métronome et les boucles restent sur votre appareil.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">Le DSP audio, l\'accordeur, le métronome et le looper A-B fonctionnent 100 % hors ligne sur votre appareil. La connexion Google et la synchronisation Firebase facultatives n\'envoient vos morceaux, accordages et statistiques que lorsque vous appuyez sur Synchroniser.</string>
+    <string name="settings_privacy_policy_open_web">Ouvrir la politique de confidentialité en ligne</string>
+    <string name="settings_delete_account_button">Supprimer le compte</string>
+    <string name="settings_delete_account_portal_button">Portail de suppression de compte</string>
+    <string name="settings_delete_account_dialog_title">Supprimer le compte et les données cloud ?</string>
+    <string name="settings_delete_account_dialog_body">Cela supprime définitivement vos données cloud FretPulse (morceaux, accordages personnalisés et statistiques) et retire votre compte connecté. Les fichiers locaux et préréglages hors ligne restent intacts.</string>
+    <string name="settings_delete_account_confirm">Supprimer définitivement</string>
+    <string name="settings_deleting_account">Suppression...</string>
+    <string name="settings_status_account_deleted">Compte et données cloud supprimés.</string>
+    <string name="settings_status_account_reauth_required">Veuillez vous déconnecter puis vous reconnecter avant de supprimer votre compte.</string>
+    <string name="settings_status_account_delete_failed">Impossible de supprimer le compte. Réessayez ou utilisez le portail de suppression.</string>
+    <string name="settings_status_no_browser">Aucun navigateur disponible pour ouvrir le lien.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">Établi FretPulse</string>

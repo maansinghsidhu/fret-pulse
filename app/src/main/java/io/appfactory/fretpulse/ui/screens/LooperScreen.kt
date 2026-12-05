@@ -45,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -657,8 +658,8 @@ private fun ProExportAndNotesCard(
     isPro: Boolean,
     viewModel: LooperViewModel,
 ) {
-    var titleDraft by rememberSaveable(song.id) { mutableStateOf(song.title) }
-    var notesDraft by rememberSaveable(song.id) { mutableStateOf(song.notes) }
+    var titleDraft by rememberSaveable(song.id) { mutableStateOf(song.title.take(MAX_PRESET_TITLE_CHARS)) }
+    var notesDraft by remember(song.id) { mutableStateOf(song.notes.take(MAX_PRESET_NOTES_CHARS)) }
 
     BenchSectionCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -679,7 +680,7 @@ private fun ProExportAndNotesCard(
         Spacer(modifier = Modifier.height(12.dp))
         OutlinedTextField(
             value = titleDraft,
-            onValueChange = { titleDraft = it },
+            onValueChange = { titleDraft = it.take(MAX_PRESET_TITLE_CHARS) },
             label = { Text(stringResource(R.string.looper_preset_title_label)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
@@ -687,7 +688,7 @@ private fun ProExportAndNotesCard(
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedTextField(
             value = notesDraft,
-            onValueChange = { notesDraft = it },
+            onValueChange = { notesDraft = it.take(MAX_PRESET_NOTES_CHARS) },
             label = { Text(stringResource(R.string.looper_notes_label)) },
             minLines = 2,
             maxLines = 4,
@@ -740,3 +741,6 @@ private fun ExportButtonsRow(isExporting: Boolean, onExport: (PracticeExportForm
         }
     }
 }
+
+private const val MAX_PRESET_TITLE_CHARS = 120
+private const val MAX_PRESET_NOTES_CHARS = 2_000

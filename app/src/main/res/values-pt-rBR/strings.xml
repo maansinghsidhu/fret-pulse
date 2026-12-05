@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">Backup JSON local pronto (%1$d caracteres)</string>
     <string name="settings_status_restored_format">%1$d item(ns) restaurado(s) do backup</string>
     <string name="settings_status_invalid_backup">JSON de backup inválido</string>
+    <string name="settings_privacy_section_title">Privacidade e direitos da conta</string>
+    <string name="settings_privacy_policy_button">Política de Privacidade</string>
+    <string name="settings_privacy_policy_dialog_title">Política de Privacidade do FretPulse</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">A edição FOSS funciona 100% offline, sem permissões de rede, análises ou SDKs de nuvem. Todo o DSP de áudio, afinador, metrônomo e predefinições permanecem no seu dispositivo.</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">O DSP de áudio, afinador, metrônomo e looper A-B funcionam 100% offline no seu dispositivo. O login opcional do Google e a sincronização no Firebase enviam músicas, afinações e estatísticas apenas quando você toca em Sincronizar Backup.</string>
+    <string name="settings_privacy_policy_open_web">Abrir Política de Privacidade Online</string>
+    <string name="settings_delete_account_button">Excluir conta</string>
+    <string name="settings_delete_account_portal_button">Portal de exclusão de conta</string>
+    <string name="settings_delete_account_dialog_title">Excluir conta e dados na nuvem?</string>
+    <string name="settings_delete_account_dialog_body">Isso exclui permanentemente seus dados de sincronização na nuvem do FretPulse (músicas, afinações personalizadas e estatísticas) e remove sua conta conectada. Arquivos locais e predefinições offline permanecem intactos.</string>
+    <string name="settings_delete_account_confirm">Excluir permanentemente</string>
+    <string name="settings_deleting_account">Excluindo...</string>
+    <string name="settings_status_account_deleted">Conta e dados na nuvem excluídos.</string>
+    <string name="settings_status_account_reauth_required">Saia e entre novamente antes de excluir sua conta.</string>
+    <string name="settings_status_account_delete_failed">Não foi possível excluir a conta. Tente novamente ou use o Portal de exclusão de conta.</string>
+    <string name="settings_status_no_browser">Nenhum navegador disponível para abrir o link.</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">Bancada FretPulse</string>

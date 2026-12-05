@@ -26,4 +26,6 @@ data class CloudSyncSummary(
  */
 interface CloudSyncRepository {
     suspend fun syncPracticeState(request: CloudSyncRequest): Result<CloudSyncSummary>
+
+    suspend fun deleteUserCloudData(uid: String): Result<Unit>
 }

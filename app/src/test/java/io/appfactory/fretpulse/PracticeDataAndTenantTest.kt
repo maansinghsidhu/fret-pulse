@@ -16,9 +16,11 @@ import io.appfactory.fretpulse.domain.model.TimeSignature
 import io.appfactory.fretpulse.platform.AccountState
 import io.appfactory.fretpulse.platform.AppTier
 import io.appfactory.fretpulse.platform.CloudSyncRequest
+import io.appfactory.fretpulse.platform.DeleteAccountResult
 import io.appfactory.fretpulse.platform.PlatformAccountAuthRepository
 import io.appfactory.fretpulse.platform.PlatformCloudSyncRepository
 import io.appfactory.fretpulse.platform.TenantConfig
+import io.appfactory.fretpulse.platform.audio.AudioDecoder
 import io.appfactory.fretpulse.platform.audio.AudioLooperEngine
 import io.appfactory.fretpulse.platform.audio.PracticeExporter
 import io.appfactory.fretpulse.ui.viewmodels.MetronomeViewModel
@@ -145,6 +147,75 @@ class PracticeDataAndTenantTest {
         val foreignPayload = json.replace("\"fret-pulse\"", "\"veil-cam\"")
         val rejected = LocalBackupCodec.decode(foreignPayload)
         assertTrue("Expected foreign tenantId payload to be rejected", rejected.isFailure)
+
+        val tracksDir = File(context.filesDir, "tracks")
+        val traversalPath = "${tracksDir.absolutePath}/../../shared_prefs/secret.xml"
+        fun encodeSongWithPath(path: String): String = LocalBackupCodec.encode(
+            songs =
+            listOf(
+                SongPracticePreset(
+                    id = "bad_song",
+                    title = "Traversal",
+                    artist = "",
+                    audioFilePath = path,
+                    durationMs = 1_000L,
+                    bpm = 100,
+                    timeSignature = TimeSignature.FOUR_FOUR,
+                    keySignature = "C",
+                    capoFret = 0,
+                    tuningId = "guitar_standard",
+                    loopStartMs = 0L,
+                    loopEndMs = 1_000L,
+                    loopBars = 1,
+                    speedPercent = 100,
+                    transposeSemitones = 0,
+                    focusMode = FocusMode.FULL_MIX,
+                    waveformPeaks = emptyList(),
+                    chords = emptyList(),
+                    notes = "",
+                    isDemoSeed = false,
+                    createdAtMs = 1L,
+                    updatedAtMs = 1L,
+                ),
+            ),
+            customTunings = emptyList(),
+            stats = PracticeStats(),
+        )
+        assertTrue(
+            "Expected path traversal in audioFilePath to be rejected",
+            LocalBackupCodec.decode(encodeSongWithPath(traversalPath), allowedTracksDir = tracksDir).isFailure,
+        )
+        assertTrue(
+            "Expected audioFilePath outside managed tracksDir to be rejected",
+            LocalBackupCodec.decode(encodeSongWithPath("/etc/passwd"), allowedTracksDir = tracksDir).isFailure,
+        )
+
+        val directCollidingJson =
+            """
+            {
+              "schemaVersion": 1,
+              "tenantId": "fret-pulse",
+              "exportedAtMs": 1000,
+              "songs": [],
+              "customTunings": [
+                {
+                  "id": "guitar_standard",
+                  "name": "Hijack Standard",
+                  "instrument": "GUITAR",
+                  "notesCsv": "E2,A2,D3,G3,B3,E4"
+                }
+              ],
+              "stats": {}
+            }
+            """.trimIndent()
+        assertTrue(
+            "Expected built-in tuning ID collision to be rejected",
+            LocalBackupCodec.decode(directCollidingJson).isFailure,
+        )
+        assertTrue(
+            "Expected oversized backup JSON to be rejected",
+            LocalBackupCodec.decode(" ".repeat(1_050_000)).isFailure,
+        )
     }
 
     @Test
@@ -172,6 +243,39 @@ class PracticeDataAndTenantTest {
             )
         assertTrue(syncResult.isSuccess)
         assertTrue(syncResult.getOrThrow().isPreviewOnly)
+
+        val deleteResult = authRepo.deleteAccount { uid -> syncRepo.deleteUserCloudData(uid) }
+        assertEquals(DeleteAccountResult.Deleted, deleteResult)
+        assertTrue(authRepo.accountState.value is AccountState.SignedOut)
+    }
+
+    @Test
+    fun audioDecoder_deletesTargetOnMalformedFailure_andEngineResetsOnMissingWav() = runTest {
+        val badSource = File(context.cacheDir, "malformed_audio.bin").apply {
+            writeBytes(byteArrayOf(0x01, 0x02, 0x03, 0x04))
+        }
+        val targetWav = File(context.cacheDir, "should_be_deleted.wav").apply {
+            writeBytes(byteArrayOf(0x09, 0x09))
+        }
+        val decoder = AudioDecoder(context)
+        val importRes = decoder.importAudioUri(android.net.Uri.fromFile(badSource), targetWav)
+        assertTrue("Expected malformed audio import to fail", importRes.isFailure)
+        assertTrue("Expected partial targetWavFile to be deleted on failure", !targetWav.exists())
+        badSource.delete()
+
+        val validAudio = StereoAudioData(44_100, FloatArray(100) { 0.25f }, FloatArray(100) { 0.25f })
+        val validWav = File(context.cacheDir, "valid_before_fail.wav")
+        WaveformMath.writeStereoWav(validAudio, validWav)
+
+        val engine = AudioLooperEngine()
+        assertNotNull(engine.loadWavFile(validWav.absolutePath))
+        assertNotNull(engine.currentAudioData())
+
+        val missingResult = engine.loadWavFile(File(context.cacheDir, "nonexistent_track.wav").absolutePath)
+        assertEquals(null, missingResult)
+        assertEquals(null, engine.currentAudioData())
+        assertEquals(0L, engine.snapshot.value.durationMs)
+        validWav.delete()
     }
 
     @Test

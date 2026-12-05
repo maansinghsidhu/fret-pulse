@@ -23,7 +23,7 @@ object WsolaTimeStretcher {
      */
     fun timeScaleMono(input: FloatArray, speedRatio: Float): FloatArray {
         val ratio = speedRatio.coerceIn(0.25f, 2.5f)
-        if (input.size < FRAME_SIZE || kotlin.math.abs(ratio - 1f) < 0.005f) {
+        if (input.size <= FRAME_SIZE || kotlin.math.abs(ratio - 1f) < 0.005f) {
             return input.copyOf()
         }
 

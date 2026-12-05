@@ -1,8 +1,12 @@
 package io.appfactory.fretpulse.ui.viewmodels
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import io.appfactory.fretpulse.AppContainer
 import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.dsp.PitchDetector
@@ -13,6 +17,7 @@ import io.appfactory.fretpulse.domain.model.StringTarget
 import io.appfactory.fretpulse.domain.model.TuningPreset
 import io.appfactory.fretpulse.platform.widget.FretPulseWidgetUpdater
 import io.appfactory.fretpulse.ui.UiText
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -20,6 +25,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.pow
 import kotlin.math.sin
@@ -37,8 +43,16 @@ data class TunerUiState(
     val statusMessage: UiText? = null,
 )
 
-class TunerViewModel(private val container: AppContainer) : ViewModel() {
-    private val ephemeralState = MutableStateFlow(EphemeralTunerState())
+class TunerViewModel(
+    private val container: AppContainer,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : ViewModel() {
+    private val ephemeralState =
+        MutableStateFlow(
+            EphemeralTunerState(
+                lastLockedNote = savedStateHandle[KEY_LAST_LOCKED_NOTE] ?: "E2",
+            ),
+        )
     private val benchPitchDetector = PitchDetector(sampleRate = 44_100)
     private var lastSavedLockAtMs = 0L
 
@@ -117,26 +131,33 @@ class TunerViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun pluckOrTestTarget(target: StringTarget, playAudio: Boolean = true, detuneCents: Float = 0f) {
-        val baseFreq = target.frequencyHz(uiState.value.referenceA4Hz)
+        val snapshot = uiState.value
+        val refA4 = snapshot.referenceA4Hz
+        val activeTuning = snapshot.selectedTuning
+        val baseFreq = target.frequencyHz(refA4)
         val freq = (baseFreq * 2.0.pow(detuneCents / 1200.0)).toFloat()
         ephemeralState.update { it.copy(selectedTargetString = target) }
         if (playAudio) {
             container.referenceTonePlayer.playTone(viewModelScope, freq)
         }
-        if (!uiState.value.isListeningMic || detuneCents != 0f) {
-            val sampleRate = 44_100
-            val buf =
-                FloatArray(4096) { i ->
-                    val t = i.toFloat() / sampleRate
-                    (0.65 * sin(2.0 * PI * freq * t) + 0.25 * sin(4.0 * PI * freq * t)).toFloat()
-                }
-            val reading =
-                benchPitchDetector.detect(
-                    samples = buf,
-                    referenceA4Hz = uiState.value.referenceA4Hz,
-                    activeTuning = uiState.value.selectedTuning,
-                )
-            handleDetectedReading(reading)
+        if (!snapshot.isListeningMic || detuneCents != 0f) {
+            viewModelScope.launch {
+                val reading =
+                    withContext(Dispatchers.Default) {
+                        val sampleRate = 44_100
+                        val buf =
+                            FloatArray(4096) { i ->
+                                val t = i.toFloat() / sampleRate
+                                (0.65 * sin(2.0 * PI * freq * t) + 0.25 * sin(4.0 * PI * freq * t)).toFloat()
+                            }
+                        benchPitchDetector.detect(
+                            samples = buf,
+                            referenceA4Hz = refA4,
+                            activeTuning = activeTuning,
+                        )
+                    }
+                handleDetectedReading(reading)
+            }
         }
     }
 
@@ -185,6 +206,7 @@ class TunerViewModel(private val container: AppContainer) : ViewModel() {
     private fun handleDetectedReading(reading: PitchReading?) {
         ephemeralState.update { current ->
             val lockedLabel = if (reading?.isInTune == true) reading.noteLabel else current.lastLockedNote
+            savedStateHandle[KEY_LAST_LOCKED_NOTE] = lockedLabel
             current.copy(
                 activeReading = reading,
                 selectedTargetString = reading?.matchedString ?: current.selectedTargetString,
@@ -219,9 +241,12 @@ class TunerViewModel(private val container: AppContainer) : ViewModel() {
     )
 
     companion object {
-        fun factory(container: AppContainer): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
-            @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T = TunerViewModel(container) as T
+        private const val KEY_LAST_LOCKED_NOTE = "tuner_last_locked_note"
+
+        fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                TunerViewModel(container, createSavedStateHandle())
+            }
         }
     }
 }

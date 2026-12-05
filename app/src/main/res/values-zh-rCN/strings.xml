@@ -270,6 +270,22 @@
     <string name="settings_status_backup_ready_format">本地 JSON 备份已就绪（%1$d 字符）</string>
     <string name="settings_status_restored_format">已从备份恢复 %1$d 项</string>
     <string name="settings_status_invalid_backup">备份 JSON 无效</string>
+    <string name="settings_privacy_section_title">隐私与账户权利</string>
+    <string name="settings_privacy_policy_button">隐私政策</string>
+    <string name="settings_privacy_policy_dialog_title">FretPulse 隐私政策</string>
+    <string name="settings_privacy_policy_summary_foss" formatted="false">FOSS 版本 100% 离线运行，无网络权限、无分析统计、无云端 SDK。所有音频 DSP、调音器、节拍器和循环预设均保留在本地设备。</string>
+    <string name="settings_privacy_policy_summary_play" formatted="false">核心音频 DSP、调音器、节拍器和 A-B 循环功能 100% 在本地离线运行。可选的 Google 登录与 Firebase 云同步仅在您点击“同步备份”时上传曲目预设、自定义调音和练习统计。</string>
+    <string name="settings_privacy_policy_open_web">打开在线隐私政策</string>
+    <string name="settings_delete_account_button">删除账户</string>
+    <string name="settings_delete_account_portal_button">账户删除门户</string>
+    <string name="settings_delete_account_dialog_title">确定删除账户和云端数据吗？</string>
+    <string name="settings_delete_account_dialog_body">这将永久删除您的 FretPulse 云同步数据（曲目、自定义调音和统计记录）并移除关联账户。本地文件与离线预设将保留在此设备上。</string>
+    <string name="settings_delete_account_confirm">永久删除</string>
+    <string name="settings_deleting_account">正在删除...</string>
+    <string name="settings_status_account_deleted">账户与云端数据已删除。</string>
+    <string name="settings_status_account_reauth_required">删除账户前请先退出并重新登录。</string>
+    <string name="settings_status_account_delete_failed">无法删除账户，请重试或使用账户删除门户。</string>
+    <string name="settings_status_no_browser">没有可用于打开链接的浏览器应用。</string>
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">弦脉冲工作台</string>
