@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_fretpulse_notif"
+        android:shortcutId="open_tuner"
+        android:shortcutShortLabel="@string/shortcut_tuner">
+        <intent
+            android:action="io.appfactory.fretpulse.action.OPEN_TUNER"
+            android:targetClass="io.appfactory.fretpulse.MainActivity"
+            android:targetPackage="com.fretpulse" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_fretpulse_notif"
+        android:shortcutId="open_metronome"
+        android:shortcutShortLabel="@string/shortcut_metronome">
+        <intent
+            android:action="io.appfactory.fretpulse.action.OPEN_METRONOME"
+            android:targetClass="io.appfactory.fretpulse.MainActivity"
+            android:targetPackage="com.fretpulse" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_fretpulse_notif"
+        android:shortcutId="open_looper"
+        android:shortcutShortLabel="@string/shortcut_looper">
+        <intent
+            android:action="io.appfactory.fretpulse.action.OPEN_LOOPER"
+            android:targetClass="io.appfactory.fretpulse.MainActivity"
+            android:targetPackage="com.fretpulse" />
+    </shortcut>
+</shortcuts>
