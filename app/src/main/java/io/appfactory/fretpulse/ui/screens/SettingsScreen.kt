@@ -90,12 +90,6 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
     var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
     var showDeleteAccountDialog by rememberSaveable { mutableStateOf(false) }
-    val channelLabel =
-        if (state.isFossFlavor) {
-            stringResource(R.string.settings_channel_foss)
-        } else {
-            stringResource(R.string.settings_channel_play)
-        }
 
     Column(
         modifier =
@@ -105,18 +99,7 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Column {
-            Text(
-                text = stringResource(R.string.settings_title),
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text = stringResource(R.string.settings_workspace_format, channelLabel, TenantConfig.APP_TENANT_ID),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        SettingsHeader(isFossFlavor = state.isFossFlavor)
 
         if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
             TierPreviewCard(state = state, onSwitchTier = viewModel::setPreviewTier)
@@ -166,6 +149,28 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
         onDismissPrivacy = { showPrivacyDialog = false },
         onDismissDeleteAccount = { showDeleteAccountDialog = false },
     )
+}
+
+@Composable
+private fun SettingsHeader(isFossFlavor: Boolean) {
+    val channelLabel =
+        if (isFossFlavor) {
+            stringResource(R.string.settings_channel_foss)
+        } else {
+            stringResource(R.string.settings_channel_play)
+        }
+    Column {
+        Text(
+            text = stringResource(R.string.settings_title),
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = stringResource(R.string.settings_workspace_format, channelLabel, TenantConfig.APP_TENANT_ID),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }
 
 @Composable
