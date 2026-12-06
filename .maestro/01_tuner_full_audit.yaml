@@ -27,9 +27,7 @@ appId: io.appfactory.fretpulse
 - takeScreenshot: "05_tuner_drop_d"
 
 - repeat:
-    while:
-      notVisible: "Chromatic"
-    maxTimes: 6
+    times: 4
     commands:
       - swipe:
           start: "90%, 19%"
@@ -38,14 +36,6 @@ appId: io.appfactory.fretpulse
 - assertNotVisible: "String Reference Pegs"
 - takeScreenshot: "06_tuner_chromatic"
 
-- repeat:
-    while:
-      notVisible: "Custom"
-    maxTimes: 3
-    commands:
-      - swipe:
-          start: "90%, 19%"
-          end: "15%, 19%"
 - tapOn: "Custom"
 - extendedWaitUntil:
     visible: "New Custom Tuning"
