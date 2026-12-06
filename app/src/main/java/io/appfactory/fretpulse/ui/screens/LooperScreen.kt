@@ -57,7 +57,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.model.FocusMode
@@ -270,68 +270,62 @@ private fun LooperWaveformAndTransportCard(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val compactPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
-            OutlinedButton(
+            CompactLoopBoundButton(
+                text = stringResource(R.string.looper_set_a),
                 onClick = { viewModel.dispatch(LoopCommand.SetAAtPlayhead) },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                contentPadding = compactPadding,
-            ) {
-                Text(
-                    stringResource(R.string.looper_set_a),
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            OutlinedButton(
+                modifier = Modifier.weight(1f),
+            )
+            CompactLoopBoundButton(
+                text = stringResource(R.string.looper_set_b),
                 onClick = { viewModel.dispatch(LoopCommand.SetBAtPlayhead) },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                contentPadding = compactPadding,
-            ) {
-                Text(
-                    stringResource(R.string.looper_set_b),
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            OutlinedButton(
+                modifier = Modifier.weight(1f),
+            )
+            CompactLoopBoundButton(
+                text = stringResource(R.string.looper_full_track),
                 onClick = { viewModel.dispatch(LoopCommand.ResetFullTrack) },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                contentPadding = compactPadding,
-            ) {
-                Text(
-                    stringResource(R.string.looper_full_track),
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
 
 @Composable
+private fun CompactLoopBoundButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 48.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
+    ) {
+        Text(
+            text = text,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelLarge,
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
 private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onDispatch: (LoopCommand) -> Unit) {
-    val compactPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    val compactPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
         OutlinedButton(
             onClick = { onDispatch(LoopCommand.JumpToA) },
-            modifier = Modifier.weight(1f).heightIn(min = 50.dp),
+            modifier = Modifier.heightIn(min = 50.dp),
             contentPadding = compactPadding,
         ) {
             Icon(Icons.Outlined.Replay, contentDescription = null)
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                stringResource(R.string.looper_jump_a),
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.looper_jump_a), maxLines = 1)
         }
         Button(
             onClick = { onDispatch(LoopCommand.TogglePlay) },
-            modifier = Modifier.weight(1.25f).heightIn(min = 50.dp),
+            modifier = Modifier.heightIn(min = 50.dp),
             contentPadding = compactPadding,
             colors =
             ButtonDefaults.buttonColors(
@@ -340,7 +334,7 @@ private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onD
             ),
         ) {
             Icon(if (isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, contentDescription = null)
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(6.dp))
             Text(
                 if (isPlaying) {
                     stringResource(R.string.looper_pause)
@@ -348,8 +342,6 @@ private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onD
                     stringResource(R.string.looper_play_loop)
                 },
                 maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         FilterChip(
@@ -364,8 +356,6 @@ private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onD
                         stringResource(R.string.looper_mode_once)
                     },
                     maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
                 )
             },
             modifier = Modifier.heightIn(min = 50.dp),

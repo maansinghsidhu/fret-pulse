@@ -338,18 +338,23 @@ private fun PracticeStatsCard(state: SettingsUiState, onLogTenMinutes: () -> Uni
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AppearanceAndCalibrationCard(state: SettingsUiState, viewModel: SettingsViewModel) {
     BenchSectionCard {
         Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             ThemeMode.entries.forEach { mode ->
                 FilterChip(
                     selected = state.settings.themeMode == mode,
                     onClick = { viewModel.updatePreferences(themeMode = mode) },
                     label = { Text(stringResource(mode.labelRes), style = MaterialTheme.typography.bodySmall) },
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
         }
