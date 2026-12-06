@@ -378,7 +378,8 @@ class PracticeDataAndTenantTest {
             assertEquals("A2", lockedTuner.selectedTargetString?.label)
             assertEquals("A2", lockedTuner.lastLockedNote)
 
-            val settingsVm = ViewModelProvider(vmStore, SettingsViewModel.factory(container))[SettingsViewModel::class.java]
+            val settingsVm =
+                ViewModelProvider(vmStore, SettingsViewModel.factory(container))[SettingsViewModel::class.java]
             backgroundScope.launch(mainDispatcher) { settingsVm.uiState.collect {} }
             settingsVm.uiState.first { it.tier == AppTier.FREE }
             settingsVm.setPreviewTier(AppTier.PRO)
