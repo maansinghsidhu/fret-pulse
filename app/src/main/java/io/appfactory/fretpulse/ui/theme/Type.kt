@@ -5,6 +5,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.sp
 import io.appfactory.fretpulse.R
 
@@ -33,6 +34,8 @@ val TabularMetricStyle =
         fontWeight = FontWeight.Medium,
         fontFeatureSettings = "tnum",
     )
+
+val TabularMetricLtrStyle = TabularMetricStyle.copy(textDirection = TextDirection.Ltr)
 
 val FretPulseTypography =
     Typography(

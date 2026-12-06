@@ -71,7 +71,7 @@ import io.appfactory.fretpulse.ui.components.ProBadge
 import io.appfactory.fretpulse.ui.components.ProPreviewUnlockBar
 import io.appfactory.fretpulse.ui.components.TabularMetricChip
 import io.appfactory.fretpulse.ui.components.WaveformLooperCanvas
-import io.appfactory.fretpulse.ui.theme.TabularMetricStyle
+import io.appfactory.fretpulse.ui.theme.TabularMetricLtrStyle
 import io.appfactory.fretpulse.ui.viewmodels.LoopCommand
 import io.appfactory.fretpulse.ui.viewmodels.LooperUiState
 import io.appfactory.fretpulse.ui.viewmodels.LooperViewModel
@@ -382,7 +382,7 @@ private fun TimeStretchAndTransposeCard(
             Text(stringResource(R.string.looper_wsola_tempo), style = MaterialTheme.typography.titleMedium)
             Text(
                 text = stringResource(R.string.looper_speed_readout_format, speedPercent / 100f, speedPercent),
-                style = TabularMetricStyle.copy(fontWeight = FontWeight.Bold),
+                style = TabularMetricLtrStyle.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.primary,
             )
         }
@@ -395,19 +395,19 @@ private fun TimeStretchAndTransposeCard(
             OutlinedButton(
                 onClick = { onSetSpeed(speedPercent - 5) },
                 modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = speedDownCd },
-            ) { Text("-5%", style = TabularMetricStyle) }
+            ) { Text("-5%", style = TabularMetricLtrStyle) }
             listOf(50, 75, 100, 125).forEach { pct ->
                 FilterChip(
                     selected = speedPercent == pct,
                     onClick = { onSetSpeed(pct) },
-                    label = { Text("$pct%", style = TabularMetricStyle) },
+                    label = { Text("$pct%", style = TabularMetricLtrStyle) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
             OutlinedButton(
                 onClick = { onSetSpeed(speedPercent + 5) },
                 modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = speedUpCd },
-            ) { Text("+5%", style = TabularMetricStyle) }
+            ) { Text("+5%", style = TabularMetricLtrStyle) }
         }
         Spacer(modifier = Modifier.height(12.dp))
         PitchTransposeRow(transposeSemitones = transposeSemitones, onSetTranspose = onSetTranspose)
@@ -433,7 +433,7 @@ private fun PitchTransposeRow(transposeSemitones: Int, onSetTranspose: (Int) -> 
         OutlinedButton(
             onClick = { onSetTranspose(transposeSemitones - 1) },
             modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = transposeDownCd },
-        ) { Text(stringResource(R.string.looper_transpose_value_format, -1), style = TabularMetricStyle) }
+        ) { Text(stringResource(R.string.looper_transpose_value_format, -1), style = TabularMetricLtrStyle) }
         Text(
             text =
             if (transposeSemitones > 0) {
@@ -441,13 +441,13 @@ private fun PitchTransposeRow(transposeSemitones: Int, onSetTranspose: (Int) -> 
             } else {
                 stringResource(R.string.looper_transpose_value_format, transposeSemitones)
             },
-            style = TabularMetricStyle.copy(fontWeight = FontWeight.Bold),
+            style = TabularMetricLtrStyle.copy(fontWeight = FontWeight.Bold),
             modifier = Modifier.align(Alignment.CenterVertically),
         )
         OutlinedButton(
             onClick = { onSetTranspose(transposeSemitones + 1) },
             modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = transposeUpCd },
-        ) { Text(stringResource(R.string.looper_transpose_pos_format, 1), style = TabularMetricStyle) }
+        ) { Text(stringResource(R.string.looper_transpose_pos_format, 1), style = TabularMetricLtrStyle) }
         if (transposeSemitones != 0) {
             OutlinedButton(
                 onClick = { onSetTranspose(0) },

@@ -125,7 +125,7 @@
     <string name="metronome_tap_pad_cd">Tap tempo alanı</string>
     <string name="metronome_tap_tempo">TEMPO DOKUN</string>
     <string name="metronome_tap_count_format">%1$d dokunuş</string>
-    <string name="metronome_stop_pulse">NABIŻ DURDUR</string>
+    <string name="metronome_stop_pulse">NABIZ DURDUR</string>
     <string name="metronome_start_pulse">NABIZ BAŞLAT</string>
     <string name="metronome_sound_on">Tık Sesi Açık</string>
     <string name="metronome_sound_muted">Sessiz</string>
@@ -242,7 +242,7 @@
     <string name="settings_stat_minutes">DAKİKA</string>
     <string name="settings_stat_tuned">AKORT</string>
     <string name="settings_stat_days_format">%1$dg</string>
-    <string name="settings_stat_minutes_format">%1$dd</string>
+    <string name="settings_stat_minutes_format">%1$ddk</string>
     <string name="settings_appearance_title">Tema ve Kalibrasyon</string>
     <string name="settings_dynamic_color_title">Material You Dinamik Renk</string>
     <string name="settings_dynamic_color_desc">Kehribar ve Zümrüt paletini korumak için varsayılan olarak kapalı</string>
@@ -296,7 +296,7 @@
 
     <!-- Widget, Media Notification & PDF Export -->
     <string name="widget_title">FretPulse Tezgâhı</string>
-    <string name="widget_stats_format">%1$dg seri · %2$dd çalışıldı</string>
+    <string name="widget_stats_format">%1$dg seri · %2$ddk çalışıldı</string>
     <string name="widget_last_note_format">Son: %1$s</string>
     <string name="widget_quick_tuner">Hızlı Akort</string>
     <string name="widget_ab_looper">A-B Döngü</string>

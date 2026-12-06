@@ -171,11 +171,11 @@
     <string name="looper_transpose_reset_cd">إعادة ضبط الطبقة</string>
     <string name="looper_transpose_value_format">%1$d st</string>
     <string name="looper_transpose_pos_format">+%1$d st</string>
-    <string name="looper_chord_lab_title">مختبر DSP للكوردات والمقام وBPM</string>
+    <string name="looper_chord_lab_title">مختبر DSP للكوردات والمقام و BPM</string>
     <string name="looper_analyzing">جارٍ التحليل...</string>
     <string name="looper_analyze">تحليل</string>
     <string name="looper_chord_unlock_title">مستخرج الكوردات والكابو الطيفي</string>
-    <string name="looper_chord_unlock_desc">اكتشف الكوردات والمقام وBPM والكابو الذكي وأشكال العزف دون إنترنت.</string>
+    <string name="looper_chord_unlock_desc">اكتشف الكوردات والمقام و BPM والكابو الذكي وأشكال العزف دون إنترنت.</string>
     <string name="looper_chip_bpm">BPM</string>
     <string name="looper_chip_key">المقام</string>
     <string name="looper_chip_capo">كابو</string>
@@ -210,7 +210,7 @@
     <string name="looper_status_loaded_format">تم تحميل \"%1$s\" (جاهز للتكرار دون إنترنت)</string>
     <string name="looper_status_decode_failed">تعذّر فك ترميز الملف الصوتي المحدد.</string>
     <string name="looper_status_focus_pro">عازل التركيز (HPSS / Mid-Side) ميزة Pro. انقر على جرّب Pro للاختبار!</string>
-    <string name="looper_status_chord_pro">مستخرج الكوردات وBPM المحلي ميزة Pro. انقر على جرّب Pro للاختبار!</string>
+    <string name="looper_status_chord_pro">مستخرج الكوردات و BPM المحلي ميزة Pro. انقر على جرّب Pro للاختبار!</string>
     <string name="looper_status_analysis_format">تم اكتشاف %1$d BPM · %2$s · %3$s</string>
     <string name="looper_status_ramp_pro">مدرب التسريع التدريجي ميزة Pro. انقر على جرّب Pro للاختبار!</string>
     <string name="looper_status_saved_preset">تم حفظ إعداد التمرين</string>

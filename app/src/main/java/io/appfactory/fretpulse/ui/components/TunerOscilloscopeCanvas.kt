@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.ui.theme.LocalLuthierTokens
-import io.appfactory.fretpulse.ui.theme.TabularMetricStyle
+import io.appfactory.fretpulse.ui.theme.TabularMetricLtrStyle
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.abs
@@ -253,7 +253,7 @@ private fun TunerReadoutOverlay(
                 } else {
                     stringResource(R.string.tuner_cents_zero)
                 },
-                style = TabularMetricStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold),
+                style = TabularMetricLtrStyle.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold),
                 color = readoutColor,
             )
             Text(
@@ -263,7 +263,7 @@ private fun TunerReadoutOverlay(
                 } else {
                     stringResource(R.string.tuner_freq_idle)
                 },
-                style = TabularMetricStyle.copy(fontSize = 15.sp),
+                style = TabularMetricLtrStyle.copy(fontSize = 15.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

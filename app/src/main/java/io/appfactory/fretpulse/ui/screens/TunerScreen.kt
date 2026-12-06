@@ -71,6 +71,7 @@ import io.appfactory.fretpulse.domain.model.StringTarget
 import io.appfactory.fretpulse.ui.components.BenchSectionCard
 import io.appfactory.fretpulse.ui.components.TunerOscilloscopeCanvas
 import io.appfactory.fretpulse.ui.theme.LocalLuthierTokens
+import io.appfactory.fretpulse.ui.theme.TabularMetricLtrStyle
 import io.appfactory.fretpulse.ui.theme.TabularMetricStyle
 import io.appfactory.fretpulse.ui.viewmodels.TunerUiState
 import io.appfactory.fretpulse.ui.viewmodels.TunerViewModel
@@ -266,7 +267,7 @@ private fun TunerHeaderRow(
             }
             Text(
                 text = stringResource(R.string.tuner_a4_label_format, referenceA4Hz.roundToInt()),
-                style = TabularMetricStyle.copy(fontWeight = FontWeight.Bold),
+                style = TabularMetricLtrStyle.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.align(Alignment.CenterVertically).padding(horizontal = 4.dp),
             )
