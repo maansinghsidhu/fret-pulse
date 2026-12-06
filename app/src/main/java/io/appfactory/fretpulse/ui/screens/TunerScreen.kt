@@ -385,12 +385,7 @@ private fun StringPegBenchCard(
 }
 
 @Composable
-private fun StringPegChip(
-    target: StringTarget,
-    isSelected: Boolean,
-    referenceA4Hz: Float,
-    onClick: () -> Unit,
-) {
+private fun StringPegChip(target: StringTarget, isSelected: Boolean, referenceA4Hz: Float, onClick: () -> Unit) {
     val bg = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer
     val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     val hz = target.frequencyHz(referenceA4Hz).roundToInt()
