@@ -117,7 +117,7 @@
     <string name="tuner_status_invalid_notes">Notes d\'accordage personnalisé invalides</string>
     <string name="tuner_status_mic_unavailable">Microphone indisponible sur cet appareil — utilisez les repères et le banc sonore ci-dessous.</string>
     <string name="tuner_status_mic_interrupted_format">Flux microphone interrompu (code %1$d) — appuyez pour redémarrer.</string>
-    <string name="tuner_status_empty_name">Le nom de l'accordage ne peut pas être vide</string>
+    <string name="tuner_status_empty_name">Le nom de l\'accordage ne peut pas être vide</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">Métronome Pulse</string>
@@ -220,7 +220,7 @@
     <string name="looper_status_exported_format">Exporté %1$s</string>
     <string name="looper_status_pro_enabled">Aperçu Pro activé</string>
     <string name="looper_imported_artist">Audio local</string>
-    <string name="looper_status_export_failed">Impossible d'exporter le fichier de pratique.</string>
+    <string name="looper_status_export_failed">Impossible d\'exporter le fichier de pratique.</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Paramètres de l\'établi</string>

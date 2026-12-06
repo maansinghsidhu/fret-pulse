@@ -117,7 +117,7 @@
     <string name="tuner_status_invalid_notes">Note di accordatura personalizzata non valide</string>
     <string name="tuner_status_mic_unavailable">Microfono non disponibile su questo dispositivo — usa i piroli di riferimento e il banco toni.</string>
     <string name="tuner_status_mic_interrupted_format">Flusso microfono interrotto (codice %1$d) — tocca per riavviare.</string>
-    <string name="tuner_status_empty_name">Il nome dell'accordatura non può essere vuoto</string>
+    <string name="tuner_status_empty_name">Il nome dell\'accordatura non può essere vuoto</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">Metronomo Pulse</string>
