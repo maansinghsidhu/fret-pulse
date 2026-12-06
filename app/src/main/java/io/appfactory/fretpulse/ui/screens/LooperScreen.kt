@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AudioFile
@@ -52,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -620,7 +622,15 @@ private fun ProFocusAndRampCard(state: LooperUiState, isPro: Boolean, viewModel:
             }
             Spacer(modifier = Modifier.height(10.dp))
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .toggleable(
+                        value = state.speedRamp.enabled,
+                        role = Role.Switch,
+                        onValueChange = { enabled -> viewModel.configureSpeedRamp(enabled) },
+                    ),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -642,9 +652,10 @@ private fun ProFocusAndRampCard(state: LooperUiState, isPro: Boolean, viewModel:
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                Spacer(modifier = Modifier.width(8.dp))
                 Switch(
                     checked = state.speedRamp.enabled,
-                    onCheckedChange = { enabled -> viewModel.configureSpeedRamp(enabled) },
+                    onCheckedChange = null,
                 )
             }
         }
@@ -658,8 +669,12 @@ private fun ProExportAndNotesCard(
     isPro: Boolean,
     viewModel: LooperViewModel,
 ) {
-    var titleDraft by rememberSaveable(song.id) { mutableStateOf(song.title.take(MAX_PRESET_TITLE_CHARS)) }
-    var notesDraft by remember(song.id) { mutableStateOf(song.notes.take(MAX_PRESET_NOTES_CHARS)) }
+    var titleDraft by rememberSaveable(song.id, song.title) {
+        mutableStateOf(song.title.take(MAX_PRESET_TITLE_CHARS))
+    }
+    var notesDraft by rememberSaveable(song.id, song.notes) {
+        mutableStateOf(song.notes.take(MAX_PRESET_NOTES_CHARS))
+    }
 
     BenchSectionCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -697,6 +712,7 @@ private fun ProExportAndNotesCard(
         Spacer(modifier = Modifier.height(8.dp))
         Button(
             onClick = { viewModel.updatePresetOrDelete(title = titleDraft, notes = notesDraft) },
+            enabled = titleDraft.trim().isNotEmpty(),
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
             Icon(Icons.Outlined.Save, contentDescription = null)

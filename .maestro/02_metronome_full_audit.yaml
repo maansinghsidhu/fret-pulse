@@ -1,0 +1,77 @@
+appId: io.appfactory.fretpulse
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Luthier Tuner"
+    timeout: 15000
+- tapOn: "Pulse"
+- extendedWaitUntil:
+    visible: "Pulse Metronome"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/14_pulse_initial"
+
+# Beat Accent Sequencer Cycle
+- tapOn: "Beat 1 accent Accent"
+- assertVisible: "Beat 1 accent Medium"
+- takeScreenshot: "maestro-artifacts/buttons/15_pulse_beat1_cycled"
+
+# BPM Stepper Buttons (+5, -5, +1, -1)
+- tapOn: "+5"
+- assertVisible: "105"
+- takeScreenshot: "maestro-artifacts/buttons/16_pulse_bpm_105"
+- tapOn: "-5"
+- assertVisible: "100"
+- tapOn: "+1"
+- assertVisible: "101"
+- takeScreenshot: "maestro-artifacts/buttons/17_pulse_bpm_101"
+- tapOn: "-1"
+- assertVisible: "100"
+
+# Odd Meter (7/8) & Subdivision (2x)
+- scrollUntilVisible:
+    element: "7/8"
+    direction: DOWN
+- tapOn: "7/8"
+- assertVisible: "BPM · Moderato (7/8)"
+- takeScreenshot: "maestro-artifacts/buttons/18_pulse_meter_7_8"
+
+- scrollUntilVisible:
+    element: "♫ 2x"
+    direction: DOWN
+- tapOn: "♫ 2x"
+- takeScreenshot: "maestro-artifacts/buttons/19_pulse_subdiv_2x"
+
+# Tap Tempo & Start/Stop Pulse
+- scrollUntilVisible:
+    element: "TAP TEMPO"
+    direction: DOWN
+- tapOn: "TAP TEMPO"
+- tapOn: "TAP TEMPO"
+- extendedWaitUntil:
+    visible: ".*taps"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/20_pulse_tap_tempo"
+
+- tapOn: "START PULSE"
+- assertVisible: "STOP PULSE"
+- takeScreenshot: "maestro-artifacts/buttons/21_pulse_playing"
+- tapOn: "STOP PULSE"
+- assertVisible: "START PULSE"
+- takeScreenshot: "maestro-artifacts/buttons/22_pulse_stopped"
+
+# Sensory Toggles (Sound & Haptics)
+- scrollUntilVisible:
+    element: "Click Audio On"
+    direction: DOWN
+- tapOn: "Click Audio On"
+- assertVisible: "Muted"
+- takeScreenshot: "maestro-artifacts/buttons/23_pulse_sound_muted"
+- tapOn: "Muted"
+- assertVisible: "Click Audio On"
+
+- tapOn: "Haptic Pulse On"
+- assertVisible: "Haptics Off"
+- takeScreenshot: "maestro-artifacts/buttons/24_pulse_haptics_off"
+- tapOn: "Haptics Off"
+- assertVisible: "Haptic Pulse On"

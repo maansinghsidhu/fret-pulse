@@ -115,6 +115,9 @@
     <string name="tuner_status_mic_denied">Permesso microfono negato — abilita il microfono nelle Impostazioni Android o usa i piroli di riferimento.</string>
     <string name="tuner_status_saved_format">Accordatura salvata \"%1$s\"</string>
     <string name="tuner_status_invalid_notes">Note di accordatura personalizzata non valide</string>
+    <string name="tuner_status_mic_unavailable">Microfono non disponibile su questo dispositivo — usa i piroli di riferimento e il banco toni.</string>
+    <string name="tuner_status_mic_interrupted_format">Flusso microfono interrotto (codice %1$d) — tocca per riavviare.</string>
+    <string name="tuner_status_empty_name">Il nome dell'accordatura non può essere vuoto</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">Metronomo Pulse</string>
@@ -216,6 +219,8 @@
     <string name="looper_status_share_title_format">Condividi %1$s</string>
     <string name="looper_status_exported_format">Esportato %1$s</string>
     <string name="looper_status_pro_enabled">Anteprima Pro attivata</string>
+    <string name="looper_imported_artist">Audio locale</string>
+    <string name="looper_status_export_failed">Impossibile esportare il file di pratica.</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Impostazioni banco</string>
@@ -256,6 +261,8 @@
     <string name="settings_sign_in_cta">Accedi (Sincronizzazione facoltativa)</string>
     <string name="settings_backup_export_title">Backup JSON locale</string>
     <string name="settings_backup_copy">Copia JSON completo</string>
+    <string name="settings_backup_copied">JSON copiato</string>
+    <string name="settings_status_backup_copied">Backup JSON copiato negli appunti</string>
     <string name="settings_backup_clip_label">Backup JSON FretPulse</string>
     <string name="settings_backup_import_title">Ripristina backup JSON</string>
     <string name="settings_backup_import_label">Incolla il backup JSON di FretPulse</string>

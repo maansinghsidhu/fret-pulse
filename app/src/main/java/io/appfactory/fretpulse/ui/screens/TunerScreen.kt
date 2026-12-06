@@ -60,6 +60,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -116,6 +118,7 @@ fun TunerScreen(state: TunerUiState, viewModel: TunerViewModel, modifier: Modifi
 
     if (showCustomDialog) {
         CreateCustomTuningDialog(
+            errorMessage = state.statusMessage?.asString(),
             onDismiss = { showCustomDialog = false },
             onSave = { name, instrument, csv ->
                 viewModel.createCustomTuning(name, instrument, csv) { ok -> if (ok) showCustomDialog = false }
@@ -342,7 +345,12 @@ private fun StringPegBenchCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = stringResource(R.string.tuner_pegs_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.tuner_pegs_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     Icons.AutoMirrored.Outlined.VolumeUp,
@@ -455,9 +463,16 @@ private fun TunerTransportCard(state: TunerUiState, onToggleMic: () -> Unit, onB
                 OutlinedButton(
                     onClick = { onBenchTest(cents) },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 ) {
-                    Text(label, style = MaterialTheme.typography.labelMedium)
+                    Text(
+                        label,
+                        style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
@@ -465,10 +480,15 @@ private fun TunerTransportCard(state: TunerUiState, onToggleMic: () -> Unit, onB
 }
 
 @Composable
-private fun CreateCustomTuningDialog(onDismiss: () -> Unit, onSave: (String, InstrumentKind, String) -> Unit) {
+private fun CreateCustomTuningDialog(
+    errorMessage: String?,
+    onDismiss: () -> Unit,
+    onSave: (String, InstrumentKind, String) -> Unit,
+) {
     var name by rememberSaveable { mutableStateOf("Open D") }
     var notesCsv by rememberSaveable { mutableStateOf("D2,A2,D3,F#3,A3,D4") }
     var instrument by rememberSaveable { mutableStateOf(InstrumentKind.GUITAR) }
+    var showError by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -477,18 +497,31 @@ private fun CreateCustomTuningDialog(onDismiss: () -> Unit, onSave: (String, Ins
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
-                    onValueChange = { name = it },
+                    onValueChange = {
+                        name = it
+                        showError = false
+                    },
                     label = { Text(stringResource(R.string.tuner_dialog_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = notesCsv,
-                    onValueChange = { notesCsv = it },
+                    onValueChange = {
+                        notesCsv = it
+                        showError = false
+                    },
                     label = { Text(stringResource(R.string.tuner_dialog_notes_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
+                if (showError && !errorMessage.isNullOrBlank()) {
+                    Text(
+                        text = errorMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -505,7 +538,13 @@ private fun CreateCustomTuningDialog(onDismiss: () -> Unit, onSave: (String, Ins
             }
         },
         confirmButton = {
-            Button(onClick = { onSave(name, instrument, notesCsv) }, modifier = Modifier.heightIn(min = 48.dp)) {
+            Button(
+                onClick = {
+                    showError = true
+                    onSave(name, instrument, notesCsv)
+                },
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Text(stringResource(R.string.tuner_dialog_save))
             }
         },

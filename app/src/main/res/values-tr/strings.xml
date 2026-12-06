@@ -115,6 +115,9 @@
     <string name="tuner_status_mic_denied">Mikrofon izni reddedildi — Android Ayarlarından mikrofonu etkinleştirin veya Referans Burgularını kullanın.</string>
     <string name="tuner_status_saved_format">\"%1$s\" akordu kaydedildi</string>
     <string name="tuner_status_invalid_notes">Geçersiz özel akort notaları</string>
+    <string name="tuner_status_mic_unavailable">Bu cihazda mikrofon kullanılamıyor — aşağıdaki Referans Burguları ve Ton Tezgahını kullanın.</string>
+    <string name="tuner_status_mic_interrupted_format">Mikrofon akışı kesildi (kod %1$d) — yeniden başlatmak için dokunun.</string>
+    <string name="tuner_status_empty_name">Akort adı boş olamaz</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">Nabız Metronomu</string>
@@ -216,6 +219,8 @@
     <string name="looper_status_share_title_format">%1$s paylaş</string>
     <string name="looper_status_exported_format">%1$s dışa aktarıldı</string>
     <string name="looper_status_pro_enabled">Pro Önizleme etkinleştirildi</string>
+    <string name="looper_imported_artist">Yerel Ses</string>
+    <string name="looper_status_export_failed">Çalışma dosyası dışa aktarılamadı.</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Tezgâh Ayarları</string>
@@ -256,6 +261,8 @@
     <string name="settings_sign_in_cta">Giriş Yap (İsteğe Bağlı Bulut Eşitleme)</string>
     <string name="settings_backup_export_title">Yerel JSON Yedeği</string>
     <string name="settings_backup_copy">Tam JSON\'u Kopyala</string>
+    <string name="settings_backup_copied">JSON Kopyalandı</string>
+    <string name="settings_status_backup_copied">Yedek JSON panoya kopyalandı</string>
     <string name="settings_backup_clip_label">FretPulse Yedek JSON</string>
     <string name="settings_backup_import_title">JSON Yedeğini Geri Yükle</string>
     <string name="settings_backup_import_label">FretPulse JSON yedeğini yapıştırın</string>

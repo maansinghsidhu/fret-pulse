@@ -1,0 +1,91 @@
+appId: io.appfactory.fretpulse
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Luthier Tuner"
+    timeout: 15000
+- tapOn: "Bench"
+- extendedWaitUntil:
+    visible: "Bench Settings"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/43_settings_initial"
+
+# Tier Switcher (PRO Preview <-> FREE Tier)
+- tapOn: "PRO Preview"
+- extendedWaitUntil:
+    visible: "Switched tier preview to PRO"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/44_settings_tier_pro"
+
+- tapOn: "FREE Tier"
+- extendedWaitUntil:
+    visible: "Switched tier preview to FREE"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/45_settings_tier_free"
+
+# Practice Stats (+10m Session)
+- tapOn: "+10m Session"
+- extendedWaitUntil:
+    visible: "Logged +10 min practice session"
+    timeout: 5000
+- assertVisible: "10m"
+- takeScreenshot: "maestro-artifacts/buttons/46_settings_stats_10m"
+
+# Theme & Calibration Switches
+- scrollUntilVisible:
+    element: "Bakelite"
+    direction: DOWN
+- tapOn: "Bakelite"
+- takeScreenshot: "maestro-artifacts/buttons/47_settings_theme_bakelite"
+- tapOn: "Paper Ivory"
+- takeScreenshot: "maestro-artifacts/buttons/48_settings_theme_ivory"
+- tapOn: "System"
+
+- tapOn: "Material You Dynamic Color"
+- takeScreenshot: "maestro-artifacts/buttons/49_settings_dynamic_color"
+- tapOn: "Strobe Ring Analyzer"
+- takeScreenshot: "maestro-artifacts/buttons/50_settings_strobe_toggle"
+
+# Language Picker Dialog
+- scrollUntilVisible:
+    element: "Language"
+    direction: DOWN
+- tapOn: "Language"
+- extendedWaitUntil:
+    visible: "Choose Language"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/51_settings_language_dialog"
+- tapOn: "Cancel"
+
+# Backup Export & Copy + Restore Dialog
+- scrollUntilVisible:
+    element: "Export JSON"
+    direction: DOWN
+- tapOn: "Export JSON"
+- extendedWaitUntil:
+    visible: "Local JSON Backup"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/52_settings_backup_export"
+- tapOn: "Copy Full JSON"
+- assertVisible: "Copied JSON"
+- takeScreenshot: "maestro-artifacts/buttons/53_settings_backup_copied"
+- tapOn: "Close"
+
+- tapOn: "Restore JSON"
+- extendedWaitUntil:
+    visible: "Restore Backup JSON"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/54_settings_backup_import"
+- tapOn: "Cancel"
+
+# Privacy Policy Dialog
+- scrollUntilVisible:
+    element: "Privacy Policy"
+    direction: DOWN
+- tapOn: "Privacy Policy"
+- extendedWaitUntil:
+    visible: "FretPulse Privacy Policy"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/55_settings_privacy_dialog"
+- tapOn: "Close"

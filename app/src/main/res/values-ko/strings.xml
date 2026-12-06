@@ -115,6 +115,9 @@
     <string name="tuner_status_mic_denied">마이크 권한이 거부되었습니다 — Android 설정에서 마이크를 허용하거나 기준음 페그를 사용하세요.</string>
     <string name="tuner_status_saved_format">튜닝 \"%1$s\" 저장됨</string>
     <string name="tuner_status_invalid_notes">잘못된 사용자 지정 튜닝 음입니다</string>
+    <string name="tuner_status_mic_unavailable">이 기기에서 마이크를 사용할 수 없습니다 — 아래 기준 줄감개와 톤 벤치를 사용하세요.</string>
+    <string name="tuner_status_mic_interrupted_format">마이크 스트림이 중단되었습니다 (코드 %1$d) — 탭하여 다시 시작하세요.</string>
+    <string name="tuner_status_empty_name">튜닝 이름을 입력해 주세요</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">펄스 메트로놈</string>
@@ -216,6 +219,8 @@
     <string name="looper_status_share_title_format">%1$s 공유</string>
     <string name="looper_status_exported_format">%1$s 내보내기 완료</string>
     <string name="looper_status_pro_enabled">Pro 미리보기 활성화됨</string>
+    <string name="looper_imported_artist">로컬 오디오</string>
+    <string name="looper_status_export_failed">연습 파일을 내보낼 수 없습니다.</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">벤치 설정</string>
@@ -256,6 +261,8 @@
     <string name="settings_sign_in_cta">로그인 (선택적 클라우드 동기화)</string>
     <string name="settings_backup_export_title">로컬 JSON 백업</string>
     <string name="settings_backup_copy">전체 JSON 복사</string>
+    <string name="settings_backup_copied">JSON 복사됨</string>
+    <string name="settings_status_backup_copied">백업 JSON을 클립보드에 복사했습니다</string>
     <string name="settings_backup_clip_label">FretPulse 백업 JSON</string>
     <string name="settings_backup_import_title">백업 JSON 복원</string>
     <string name="settings_backup_import_label">FretPulse 백업 JSON 붙여넣기</string>

@@ -54,6 +54,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.appfactory.fretpulse.R
@@ -160,7 +161,11 @@ private fun MetronomeTransportRow(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Outlined.TouchApp, contentDescription = null)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(stringResource(R.string.metronome_tap_tempo), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.metronome_tap_tempo),
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                )
                 if (tapCount > 0) {
                     Text(
                         text = stringResource(R.string.metronome_tap_count_format, tapCount),
@@ -194,6 +199,7 @@ private fun MetronomeTransportRow(
                         stringResource(R.string.metronome_start_pulse)
                     },
                     style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
                 )
             }
         }

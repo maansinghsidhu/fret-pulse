@@ -115,6 +115,9 @@
     <string name="tuner_status_mic_denied">Izin mikrofon ditolak — aktifkan Mikrofon di Pengaturan Android atau gunakan Pasak Referensi.</string>
     <string name="tuner_status_saved_format">Setelan \"%1$s\" disimpan</string>
     <string name="tuner_status_invalid_notes">Nada setelan kustom tidak valid</string>
+    <string name="tuner_status_mic_unavailable">Mikrofon tidak tersedia di perangkat ini — gunakan Pasak Referensi &amp; Bangku Nada di bawah.</string>
+    <string name="tuner_status_mic_interrupted_format">Aliran mikrofon terputus (kode %1$d) — ketuk untuk memulai ulang.</string>
+    <string name="tuner_status_empty_name">Nama setelan senar tidak boleh kosong</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">Metronom Pulsa</string>
@@ -216,6 +219,8 @@
     <string name="looper_status_share_title_format">Bagikan %1$s</string>
     <string name="looper_status_exported_format">Diekspor %1$s</string>
     <string name="looper_status_pro_enabled">Pratinjau Pro diaktifkan</string>
+    <string name="looper_imported_artist">Audio Lokal</string>
+    <string name="looper_status_export_failed">Tidak dapat mengekspor file latihan.</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Pengaturan Meja</string>
@@ -232,7 +237,7 @@
     <string name="settings_tier_pro_chip">Pratinjau PRO</string>
     <string name="settings_stats_title">Streak Meja Latihan</string>
     <string name="settings_stats_add_10m">+10m Sesi</string>
-    <string name="settings_stat_streak">STREAK</string>
+    <string name="settings_stat_streak">RENTETAN</string>
     <string name="settings_stat_best">TERBAIK</string>
     <string name="settings_stat_minutes">MENIT</string>
     <string name="settings_stat_tuned">NADA</string>
@@ -256,6 +261,8 @@
     <string name="settings_sign_in_cta">Masuk (Sinkronisasi Opsional)</string>
     <string name="settings_backup_export_title">Cadangan JSON Lokal</string>
     <string name="settings_backup_copy">Salin JSON Lengkap</string>
+    <string name="settings_backup_copied">JSON Disalin</string>
+    <string name="settings_status_backup_copied">Cadangan JSON disalin ke papan klip</string>
     <string name="settings_backup_clip_label">JSON Cadangan FretPulse</string>
     <string name="settings_backup_import_title">Pulihkan Cadangan JSON</string>
     <string name="settings_backup_import_label">Tempel JSON cadangan FretPulse</string>

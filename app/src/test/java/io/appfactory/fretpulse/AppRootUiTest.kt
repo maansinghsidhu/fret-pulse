@@ -119,12 +119,27 @@ class AppRootUiTest {
 
         composeRule.onNodeWithText("Pulse").performClick()
         composeRule.waitForIdle()
+        composeRule.onNodeWithText("Pulse Metronome").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Beat 1 accent", substring = true).performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Beat 1 accent Medium").fetchSemanticsNodes().isNotEmpty() ||
+                composeRule.onAllNodesWithText("100").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithText("+5").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("105").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("105").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("7/8").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("BPM · Moderato (7/8)").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("BPM · Moderato (7/8)").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("TAP TEMPO").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("1 taps").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("1 taps").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithText("Looper").performClick()
         composeRule.waitUntil(timeoutMillis = 15_000) {
@@ -132,17 +147,27 @@ class AppRootUiTest {
         }
         composeRule.onNodeWithText("Set A").performScrollTo().performClick()
         composeRule.onNodeWithText("-5%").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("0.95x (95%)").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("0.95x (95%)").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("+1 st").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("0").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onAllNodesWithText("Try Pro").onFirst().performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("Analyze").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Analyze").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 15_000) {
-            composeRule.onAllNodesWithText("Analyze").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Detected ", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Save Song Practice Preset").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Saved practice preset").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Saved practice preset").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithText("Bench").performClick()
         composeRule.waitForIdle()
@@ -153,6 +178,8 @@ class AppRootUiTest {
             composeRule.onAllNodesWithText("Local JSON Backup").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Local JSON Backup").assertIsDisplayed()
+        composeRule.onNodeWithText("Copy Full JSON").performClick()
+        composeRule.onNodeWithText("Copied JSON").assertIsDisplayed()
         composeRule.onNodeWithText("Close").performClick()
         composeRule.waitForIdle()
 

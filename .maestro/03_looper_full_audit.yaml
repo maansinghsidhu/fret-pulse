@@ -1,0 +1,149 @@
+appId: io.appfactory.fretpulse
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Luthier Tuner"
+    timeout: 15000
+- tapOn: "Looper"
+- extendedWaitUntil:
+    visible: "A-B Practice Looper"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Play Loop"
+    timeout: 20000
+- takeScreenshot: "maestro-artifacts/buttons/25_looper_initial"
+
+# Import Audio Picker Launch & Back
+- tapOn: "Import"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/26_looper_import_picker"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "A-B Practice Looper"
+    timeout: 10000
+
+# Track Selector Strip
+- tapOn: "Sunburst Groove"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/27_looper_track_sunburst"
+
+# Playback, Set A / Set B / Full Track, Jump A, Loop/Once
+- tapOn: "Play Loop"
+- assertVisible: "Pause"
+- takeScreenshot: "maestro-artifacts/buttons/28_looper_playing"
+- tapOn: "Set A"
+- tapOn: "Set B"
+- takeScreenshot: "maestro-artifacts/buttons/29_looper_bounds_ab"
+- tapOn: "Full Track"
+- tapOn: "Jump A"
+- tapOn: "Pause"
+- assertVisible: "Play Loop"
+
+- tapOn: "Loop"
+- assertVisible: "Once"
+- takeScreenshot: "maestro-artifacts/buttons/30_looper_once_mode"
+- tapOn: "Once"
+- assertVisible: "Loop"
+
+# WSOLA Tempo & Pitch Transpose
+- scrollUntilVisible:
+    element: "75%"
+    direction: DOWN
+- tapOn: "75%"
+- assertVisible: "0.75x (75%)"
+- takeScreenshot: "maestro-artifacts/buttons/31_looper_speed_75"
+- tapOn: "-5%"
+- assertVisible: "0.70x (70%)"
+- tapOn: "+5%"
+- assertVisible: "0.75x (75%)"
+- tapOn: "100%"
+- assertVisible: "1.00x (100%)"
+
+- scrollUntilVisible:
+    element: "+1 st"
+    direction: DOWN
+- tapOn: "+1 st"
+- assertVisible: "Reset transpose"
+- takeScreenshot: "maestro-artifacts/buttons/32_looper_transpose_plus1"
+- tapOn: "Reset transpose"
+- assertVisible: "0 st"
+
+# Unlock Pro Preview & Test Chord Lab
+- scrollUntilVisible:
+    element: "Try Pro"
+    direction: DOWN
+- tapOn:
+    text: "Try Pro"
+    index: 0
+- extendedWaitUntil:
+    visible: "Analyze"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/33_looper_pro_unlocked"
+
+- tapOn: "Analyze"
+- extendedWaitUntil:
+    visible: ".*Detected .*"
+    timeout: 15000
+- takeScreenshot: "maestro-artifacts/buttons/34_looper_chord_analyzed"
+
+- scrollUntilVisible:
+    element: "Ukulele"
+    direction: DOWN
+- tapOn: "Ukulele"
+- takeScreenshot: "maestro-artifacts/buttons/35_looper_voicing_ukulele"
+- tapOn: "Piano"
+- extendedWaitUntil:
+    visible: "Keys: .*"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/36_looper_voicing_piano"
+
+# HPSS Focus Isolator & Progressive Speed-Ramp
+- scrollUntilVisible:
+    element: "Center Solo"
+    direction: DOWN
+- tapOn: "Center Solo"
+- takeScreenshot: "maestro-artifacts/buttons/37_looper_focus_center_solo"
+
+- scrollUntilVisible:
+    element: "Progressive Speed-Ramp Trainer"
+    direction: DOWN
+- tapOn: "Progressive Speed-Ramp Trainer"
+- takeScreenshot: "maestro-artifacts/buttons/38_looper_speed_ramp_on"
+
+# Pro Exports (.cho, PDF, WAV Loop) & Save Preset
+- scrollUntilVisible:
+    element: "WAV Loop"
+    direction: DOWN
+- tapOn: ".cho"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/39_looper_export_cho"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "WAV Loop"
+    timeout: 8000
+
+- tapOn: "PDF"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/40_looper_export_pdf"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "WAV Loop"
+    timeout: 8000
+
+- tapOn: "WAV Loop"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/41_looper_export_wav"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Save Song Practice Preset"
+    timeout: 8000
+
+- scrollUntilVisible:
+    element: "Save Song Practice Preset"
+    direction: DOWN
+- tapOn: "Save Song Practice Preset"
+- extendedWaitUntil:
+    visible: "Saved practice preset"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/42_looper_preset_saved"

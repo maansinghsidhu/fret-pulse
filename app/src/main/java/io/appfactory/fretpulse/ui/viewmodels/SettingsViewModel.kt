@@ -11,6 +11,7 @@ import io.appfactory.fretpulse.domain.model.PracticeStats
 import io.appfactory.fretpulse.domain.model.ThemeMode
 import io.appfactory.fretpulse.domain.model.UserSettings
 import io.appfactory.fretpulse.platform.AccountState
+import io.appfactory.fretpulse.platform.AppLocaleManager
 import io.appfactory.fretpulse.platform.AppTier
 import io.appfactory.fretpulse.platform.CloudSyncRequest
 import io.appfactory.fretpulse.platform.DeleteAccountResult
@@ -78,8 +79,10 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun setPreviewTier(tier: AppTier) {
         viewModelScope.launch {
             container.entitlementRepository.setPreviewTier(tier)
+            val locCtx = AppLocaleManager.wrapContext(container.appContext)
+            val tierLabel = locCtx.getString(tier.labelRes)
             transientState.update {
-                it.copy(statusMessage = UiText.Resource(R.string.settings_status_tier_switched_format, tier.name))
+                it.copy(statusMessage = UiText.Resource(R.string.settings_status_tier_switched_format, tierLabel))
             }
         }
     }
@@ -265,6 +268,12 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun dismissBackupPreview() {
         transientState.update { it.copy(exportedBackupJson = null) }
+    }
+
+    fun reportBackupCopied() {
+        transientState.update {
+            it.copy(statusMessage = UiText.Resource(R.string.settings_status_backup_copied))
+        }
     }
 
     private data class TransientSettingsState(

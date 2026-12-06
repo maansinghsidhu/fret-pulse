@@ -115,6 +115,9 @@
     <string name="tuner_status_mic_denied">تم رفض إذن الميكروفون — فعّل الميكروفون في إعدادات Android أو استخدم المفاتيح المرجعية.</string>
     <string name="tuner_status_saved_format">تم حفظ الضبط \"%1$s\"</string>
     <string name="tuner_status_invalid_notes">نغمات الضبط المخصص غير صالحة</string>
+    <string name="tuner_status_mic_unavailable">الميكروفون غير متاح على هذا الجهاز — استخدم مفاتيح المرجع ومعاير الطاولة أدناه.</string>
+    <string name="tuner_status_mic_interrupted_format">انقطع بث الميكروفون (الرمز %1$d) — انقر لإعادة التشغيل.</string>
+    <string name="tuner_status_empty_name">لا يمكن أن يكون اسم الضبط فارغاً</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">مترونوم النبض</string>
@@ -216,6 +219,8 @@
     <string name="looper_status_share_title_format">مشاركة %1$s</string>
     <string name="looper_status_exported_format">تم تصدير %1$s</string>
     <string name="looper_status_pro_enabled">تم تفعيل معاينة Pro</string>
+    <string name="looper_imported_artist">صوت محلي</string>
+    <string name="looper_status_export_failed">تعذّر تصدير ملف التمرين.</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">إعدادات الطاولة</string>
@@ -256,6 +261,8 @@
     <string name="settings_sign_in_cta">تسجيل الدخول (مزامنة اختيارية)</string>
     <string name="settings_backup_export_title">نسخة JSON المحلية</string>
     <string name="settings_backup_copy">نسخ JSON الكامل</string>
+    <string name="settings_backup_copied">تم نسخ JSON</string>
+    <string name="settings_status_backup_copied">تم نسخ نسخة JSON الاحتياطية إلى الحافظة</string>
     <string name="settings_backup_clip_label">نسخة FretPulse الاحتياطية JSON</string>
     <string name="settings_backup_import_title">استعادة نسخة JSON</string>
     <string name="settings_backup_import_label">الصق نسخة FretPulse الاحتياطية JSON</string>

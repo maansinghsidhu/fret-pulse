@@ -115,6 +115,9 @@
     <string name="tuner_status_mic_denied">माइक अनुमति अस्वीकृत — Android सेटिंग्स में माइक्रोफ़ोन चालू करें या संदर्भ पेग्स का उपयोग करें।</string>
     <string name="tuner_status_saved_format">ट्यूनिंग \"%1$s\" सहेजी गई</string>
     <string name="tuner_status_invalid_notes">अमान्य कस्टम ट्यूनिंग स्वर</string>
+    <string name="tuner_status_mic_unavailable">इस डिवाइस पर माइक्रोफ़ोन उपलब्ध नहीं है — नीचे दिए गए रेफ़रेंस पेग और टोन बेंच का उपयोग करें।</string>
+    <string name="tuner_status_mic_interrupted_format">माइक्रोफ़ोन स्ट्रीम बाधित (कोड %1$d) — पुनः प्रारंभ करने के लिए टैप करें।</string>
+    <string name="tuner_status_empty_name">ट्यूनिंग नाम खाली नहीं हो सकता</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">पल्स मेट्रोनोम</string>
@@ -216,6 +219,8 @@
     <string name="looper_status_share_title_format">%1$s साझा करें</string>
     <string name="looper_status_exported_format">%1$s निर्यात किया गया</string>
     <string name="looper_status_pro_enabled">Pro पूर्वावलोकन सक्षम</string>
+    <string name="looper_imported_artist">स्थानीय ऑडियो</string>
+    <string name="looper_status_export_failed">अभ्यास फ़ाइल निर्यात नहीं की जा सकी।</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">बेंच सेटिंग्स</string>
@@ -256,6 +261,8 @@
     <string name="settings_sign_in_cta">साइन इन (वैकल्पिक क्लाउड सिंक)</string>
     <string name="settings_backup_export_title">स्थानीय JSON बैकअप</string>
     <string name="settings_backup_copy">पूरा JSON कॉपी करें</string>
+    <string name="settings_backup_copied">JSON कॉपी किया गया</string>
+    <string name="settings_status_backup_copied">बैकअप JSON क्लिपबोर्ड पर कॉपी किया गया</string>
     <string name="settings_backup_clip_label">FretPulse बैकअप JSON</string>
     <string name="settings_backup_import_title">JSON बैकअप पुनर्स्थापित करें</string>
     <string name="settings_backup_import_label">FretPulse JSON बैकअप चिपकाएँ</string>

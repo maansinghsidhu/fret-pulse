@@ -9,12 +9,15 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.appfactory.fretpulse.AppContainer
 import io.appfactory.fretpulse.R
+import io.appfactory.fretpulse.data.repository.CustomTuningValidationException
+import io.appfactory.fretpulse.data.repository.CustomTuningValidationReason
 import io.appfactory.fretpulse.domain.dsp.PitchDetector
 import io.appfactory.fretpulse.domain.dsp.PitchReading
 import io.appfactory.fretpulse.domain.model.BuiltInTunings
 import io.appfactory.fretpulse.domain.model.InstrumentKind
 import io.appfactory.fretpulse.domain.model.StringTarget
 import io.appfactory.fretpulse.domain.model.TuningPreset
+import io.appfactory.fretpulse.platform.audio.TunerMicError
 import io.appfactory.fretpulse.platform.widget.FretPulseWidgetUpdater
 import io.appfactory.fretpulse.ui.UiText
 import kotlinx.coroutines.Dispatchers
@@ -104,8 +107,14 @@ class TunerViewModel(
                 referenceA4HzProvider = { uiState.value.referenceA4Hz },
                 activeTuningProvider = { uiState.value.selectedTuning },
                 onReading = { reading -> handleDetectedReading(reading) },
-                onError = { msg ->
-                    ephemeralState.update { it.copy(isListeningMic = false, statusMessage = UiText.Dynamic(msg)) }
+                onError = { err ->
+                    val status =
+                        when (err) {
+                            TunerMicError.Unavailable -> UiText.Resource(R.string.tuner_status_mic_unavailable)
+                            is TunerMicError.StreamInterrupted ->
+                                UiText.Resource(R.string.tuner_status_mic_interrupted_format, err.code)
+                        }
+                    ephemeralState.update { it.copy(isListeningMic = false, statusMessage = status) }
                 },
             )
         }
@@ -186,8 +195,14 @@ class TunerViewModel(
                 onComplete(true)
             }.onFailure { err ->
                 val msg =
-                    err.message?.let { UiText.Dynamic(it) }
-                        ?: UiText.Resource(R.string.tuner_status_invalid_notes)
+                    when ((err as? CustomTuningValidationException)?.reason) {
+                        CustomTuningValidationReason.EMPTY_NAME -> UiText.Resource(R.string.tuner_status_empty_name)
+                        CustomTuningValidationReason.INVALID_NOTES ->
+                            UiText.Resource(R.string.tuner_status_invalid_notes)
+                        null ->
+                            err.message?.let { UiText.Dynamic(it) }
+                                ?: UiText.Resource(R.string.tuner_status_invalid_notes)
+                    }
                 ephemeralState.update { it.copy(statusMessage = msg) }
                 onComplete(false)
             }

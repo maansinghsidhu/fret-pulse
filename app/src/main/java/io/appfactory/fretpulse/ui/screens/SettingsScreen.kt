@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Login
@@ -186,6 +187,7 @@ private fun SettingsDialogs(
             onCopy = {
                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                 cm?.setPrimaryClip(ClipData.newPlainText(clipLabel, json))
+                viewModel.reportBackupCopied()
             },
             onDismiss = viewModel::dismissBackupPreview,
         )
@@ -337,7 +339,15 @@ private fun AppearanceAndCalibrationCard(state: SettingsUiState, viewModel: Sett
         }
         Spacer(modifier = Modifier.height(8.dp))
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .toggleable(
+                    value = state.settings.dynamicColorEnabled,
+                    role = Role.Switch,
+                    onValueChange = { enabled -> viewModel.updatePreferences(dynamicColor = enabled) },
+                ),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -349,14 +359,23 @@ private fun AppearanceAndCalibrationCard(state: SettingsUiState, viewModel: Sett
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Spacer(modifier = Modifier.width(8.dp))
             Switch(
                 checked = state.settings.dynamicColorEnabled,
-                onCheckedChange = { enabled -> viewModel.updatePreferences(dynamicColor = enabled) },
+                onCheckedChange = null,
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .toggleable(
+                    value = state.settings.strobeRingEnabled,
+                    role = Role.Switch,
+                    onValueChange = { enabled -> viewModel.updatePreferences(strobeRingEnabled = enabled) },
+                ),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -368,9 +387,10 @@ private fun AppearanceAndCalibrationCard(state: SettingsUiState, viewModel: Sett
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Spacer(modifier = Modifier.width(8.dp))
             Switch(
                 checked = state.settings.strobeRingEnabled,
-                onCheckedChange = { enabled -> viewModel.updatePreferences(strobeRingEnabled = enabled) },
+                onCheckedChange = null,
             )
         }
     }
@@ -749,6 +769,7 @@ private fun DeleteAccountConfirmDialog(
 
 @Composable
 private fun BackupExportDialog(json: String, onCopy: () -> Unit, onDismiss: () -> Unit) {
+    var copied by remember(json) { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -767,10 +788,20 @@ private fun BackupExportDialog(json: String, onCopy: () -> Unit, onDismiss: () -
             )
         },
         confirmButton = {
-            Button(onClick = onCopy, modifier = Modifier.heightIn(min = 48.dp)) {
+            Button(
+                onClick = {
+                    onCopy()
+                    copied = true
+                },
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Icon(Icons.Outlined.ContentCopy, contentDescription = null)
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(stringResource(R.string.settings_backup_copy))
+                Text(
+                    stringResource(
+                        if (copied) R.string.settings_backup_copied else R.string.settings_backup_copy,
+                    ),
+                )
             }
         },
         dismissButton = {

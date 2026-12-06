@@ -19,6 +19,12 @@ import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.sin
 
+sealed interface TunerMicError {
+    data object Unavailable : TunerMicError
+
+    data class StreamInterrupted(val code: Int) : TunerMicError
+}
+
 /**
  * Live 44.1kHz AudioRecord tuner capture + synthesized acoustic reference tone player.
  */
@@ -31,7 +37,7 @@ class AudioRecordTunerSource(private val pitchDetector: PitchDetector = PitchDet
         referenceA4HzProvider: () -> Float,
         activeTuningProvider: () -> TuningPreset?,
         onReading: (PitchReading?) -> Unit,
-        onError: (String) -> Unit,
+        onError: (TunerMicError) -> Unit,
     ) {
         stop()
         job = scope.launch(Dispatchers.IO) {
@@ -62,7 +68,7 @@ class AudioRecordTunerSource(private val pitchDetector: PitchDetector = PitchDet
 
             if (recorder == null || recorder.state != AudioRecord.STATE_INITIALIZED) {
                 runCatching { recorder?.release() }
-                onError("Microphone unavailable on this device — use Tone Bench below.")
+                onError(TunerMicError.Unavailable)
                 return@launch
             }
 
@@ -89,7 +95,7 @@ class AudioRecordTunerSource(private val pitchDetector: PitchDetector = PitchDet
                             onReading(reading)
                         }
                         read < 0 -> {
-                            onError("Microphone stream interrupted (code $read) — tap to restart.")
+                            onError(TunerMicError.StreamInterrupted(read))
                             keepListening = false
                         }
                         else -> delay(20L)
