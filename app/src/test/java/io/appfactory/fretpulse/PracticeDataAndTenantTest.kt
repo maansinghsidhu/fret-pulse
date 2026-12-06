@@ -349,15 +349,17 @@ class PracticeDataAndTenantTest {
             container.entitlementRepository.setPreviewTier(AppTier.FREE)
 
             var clockNow = 1_000L
-            val metronomeVm =
-                ViewModelProvider(
-                    vmStore,
-                    object : ViewModelProvider.Factory {
-                        @Suppress("UNCHECKED_CAST")
-                        override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                            MetronomeViewModel(container) { clockNow } as T
-                    },
-                )[MetronomeViewModel::class.java]
+            val vmFactory =
+                object : ViewModelProvider.Factory {
+                    @Suppress("UNCHECKED_CAST")
+                    override fun <T : ViewModel> create(modelClass: Class<T>): T = when (modelClass) {
+                        MetronomeViewModel::class.java -> MetronomeViewModel(container) { clockNow } as T
+                        TunerViewModel::class.java -> TunerViewModel(container) as T
+                        SettingsViewModel::class.java -> SettingsViewModel(container) as T
+                        else -> error("Unexpected ViewModel: $modelClass")
+                    }
+                }
+            val metronomeVm = ViewModelProvider(vmStore, vmFactory)[MetronomeViewModel::class.java]
             backgroundScope.launch(mainDispatcher) { metronomeVm.uiState.collect {} }
             metronomeVm.uiState.first { it.bpm == 100 }
             metronomeVm.onTapTempo()
@@ -369,7 +371,7 @@ class PracticeDataAndTenantTest {
             val accentedState = metronomeVm.uiState.first { it.accents.first() == BeatAccent.MEDIUM }
             assertEquals(BeatAccent.MEDIUM, accentedState.accents.first())
 
-            val tunerVm = ViewModelProvider(vmStore, TunerViewModel.factory(container))[TunerViewModel::class.java]
+            val tunerVm = ViewModelProvider(vmStore, vmFactory)[TunerViewModel::class.java]
             backgroundScope.launch(mainDispatcher) { tunerVm.uiState.collect {} }
             val initialTuner = tunerVm.uiState.first { it.selectedTuning.strings.size >= 2 }
             val a2Target = initialTuner.selectedTuning.strings[1]
@@ -378,8 +380,7 @@ class PracticeDataAndTenantTest {
             assertEquals("A2", lockedTuner.selectedTargetString?.label)
             assertEquals("A2", lockedTuner.lastLockedNote)
 
-            val settingsVm =
-                ViewModelProvider(vmStore, SettingsViewModel.factory(container))[SettingsViewModel::class.java]
+            val settingsVm = ViewModelProvider(vmStore, vmFactory)[SettingsViewModel::class.java]
             backgroundScope.launch(mainDispatcher) { settingsVm.uiState.collect {} }
             settingsVm.uiState.first { it.tier == AppTier.FREE }
             settingsVm.setPreviewTier(AppTier.PRO)
