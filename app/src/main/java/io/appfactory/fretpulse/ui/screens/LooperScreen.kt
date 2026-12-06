@@ -2,6 +2,7 @@ package io.appfactory.fretpulse.ui.screens
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -467,6 +468,26 @@ private fun PitchTransposeRow(transposeSemitones: Int, onSetTranspose: (Int) -> 
 }
 
 @Composable
+private fun ProCardHeader(@StringRes titleRes: Int, trailingContent: @Composable () -> Unit = {}) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+            Text(
+                stringResource(titleRes),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            ProBadge()
+        }
+        trailingContent()
+    }
+}
+
+@Composable
 private fun ProChordLabCard(
     state: LooperUiState,
     song: SongPracticePreset,
@@ -474,20 +495,7 @@ private fun ProChordLabCard(
     viewModel: LooperViewModel,
 ) {
     BenchSectionCard {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                Text(
-                    stringResource(R.string.looper_chord_lab_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                ProBadge()
-            }
+        ProCardHeader(titleRes = R.string.looper_chord_lab_title) {
             if (isPro) {
                 Spacer(modifier = Modifier.width(8.dp))
                 OutlinedButton(
@@ -590,15 +598,7 @@ private fun ProChordLabContent(state: LooperUiState, song: SongPracticePreset, v
 @Composable
 private fun ProFocusAndRampCard(state: LooperUiState, isPro: Boolean, viewModel: LooperViewModel) {
     BenchSectionCard {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.looper_focus_ramp_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f, fill = false),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            ProBadge()
-        }
+        ProCardHeader(titleRes = R.string.looper_focus_ramp_title)
         Spacer(modifier = Modifier.height(8.dp))
         if (!isPro) {
             ProPreviewUnlockBar(
@@ -685,15 +685,7 @@ private fun ProExportAndNotesCard(
     }
 
     BenchSectionCard {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.looper_export_notes_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f, fill = false),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            ProBadge()
-        }
+        ProCardHeader(titleRes = R.string.looper_export_notes_title)
         Spacer(modifier = Modifier.height(8.dp))
         if (isPro) {
             ExportButtonsRow(isExporting = state.isExporting, onExport = viewModel::exportPracticeAsset)
