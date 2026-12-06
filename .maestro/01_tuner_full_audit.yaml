@@ -27,11 +27,12 @@ appId: io.appfactory.fretpulse
 - takeScreenshot: "05_tuner_drop_d"
 
 - repeat:
-    times: 4
+    times: 6
     commands:
       - swipe:
-          start: "90%, 19%"
-          end: "15%, 19%"
+          start: "88%, 22%"
+          end: "12%, 22%"
+          duration: 250
 - tapOn: "Chromatic"
 - assertNotVisible: "String Reference Pegs"
 - takeScreenshot: "06_tuner_chromatic"

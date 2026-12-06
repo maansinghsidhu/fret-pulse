@@ -94,9 +94,10 @@ appId: io.appfactory.fretpulse
 - tapOn: "Ukulele"
 - takeScreenshot: "35_looper_voicing_ukulele"
 - tapOn: "Piano"
-- extendedWaitUntil:
-    visible: "Keys: .*"
-    timeout: 5000
+- scrollUntilVisible:
+    element: "HPSS Focus Isolator & Speed-Ramp"
+    direction: DOWN
+- assertVisible: "Keys: .*"
 - takeScreenshot: "36_looper_voicing_piano"
 
 # HPSS Focus Isolator & Progressive Speed-Ramp

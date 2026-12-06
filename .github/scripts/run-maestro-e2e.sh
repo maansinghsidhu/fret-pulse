@@ -31,6 +31,7 @@ REC_PID=$!
 MAESTRO_EXIT=0
 if [ -d ".maestro" ] && [ -n "$(find .maestro -maxdepth 1 \( -name '*.yaml' -o -name '*.yml' \))" ]; then
   maestro test .maestro/ \
+    --test-output-dir maestro-artifacts/maestro-raw \
     --format junit \
     --output maestro-artifacts/maestro-report.xml \
     --debug-output maestro-artifacts/debug || MAESTRO_EXIT=$?
@@ -39,8 +40,9 @@ else
   MAESTRO_EXIT=1
 fi
 
-# Collect any screenshots written by takeScreenshot in current dir or .maestro/
-find . .maestro -maxdepth 2 -name '[0-9][0-9]_*.png' -exec mv -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+# Collect any screenshots written by takeScreenshot in current dir, maestro-raw, or ~/.maestro
+find . "$HOME/.maestro" -name '[0-9][0-9]_*.png' -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+rm -rf maestro-artifacts/maestro-raw maestro-artifacts/debug 2>/dev/null || true
 echo "Collected button screenshots: $(find maestro-artifacts/buttons -name '*.png' | wc -l)"
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 adb shell pkill -2 screenrecord || true
