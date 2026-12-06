@@ -252,11 +252,16 @@ private fun TierPreviewCard(state: SettingsUiState, onSwitchTier: (AppTier) -> U
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.settings_tier_title), style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.settings_tier_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
                 Spacer(modifier = Modifier.width(8.dp))
                 if (state.tier == AppTier.PRO) ProBadge()
             }
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text =
                 if (state.isBillingLive) {

@@ -480,11 +480,16 @@ private fun ProChordLabCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.looper_chord_lab_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.looper_chord_lab_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
                 Spacer(modifier = Modifier.width(8.dp))
                 ProBadge()
             }
             if (isPro) {
+                Spacer(modifier = Modifier.width(8.dp))
                 OutlinedButton(
                     onClick = viewModel::analyzeChordsAndBpm,
                     enabled = !state.isAnalyzingChords,
@@ -585,8 +590,12 @@ private fun ProChordLabContent(state: LooperUiState, song: SongPracticePreset, v
 @Composable
 private fun ProFocusAndRampCard(state: LooperUiState, isPro: Boolean, viewModel: LooperViewModel) {
     BenchSectionCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.looper_focus_ramp_title), style = MaterialTheme.typography.titleMedium)
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.looper_focus_ramp_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f, fill = false),
+            )
             Spacer(modifier = Modifier.width(8.dp))
             ProBadge()
         }
@@ -676,8 +685,12 @@ private fun ProExportAndNotesCard(
     }
 
     BenchSectionCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.looper_export_notes_title), style = MaterialTheme.typography.titleMedium)
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.looper_export_notes_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f, fill = false),
+            )
             Spacer(modifier = Modifier.width(8.dp))
             ProBadge()
         }
