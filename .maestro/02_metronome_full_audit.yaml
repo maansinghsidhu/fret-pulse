@@ -2,6 +2,9 @@ appId: io.appfactory.fretpulse
 ---
 - launchApp:
     clearState: true
+- tapOn:
+    text: "Close app"
+    optional: true
 - extendedWaitUntil:
     visible: "Luthier Tuner"
     timeout: 15000

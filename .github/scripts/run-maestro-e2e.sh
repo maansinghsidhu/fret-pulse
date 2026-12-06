@@ -21,6 +21,9 @@ if ! adb shell pm list packages | grep -q "$APP_ID"; then
   exit 1
 fi
 
+# Clear any stalled background launcher/Maps ANRs on headless CI emulator
+adb shell am force-stop com.google.android.apps.nexuslauncher com.google.android.apps.maps || true
+
 # Clear logcat buffer before E2E run for strict 0-crash assertion
 adb logcat -c
 
