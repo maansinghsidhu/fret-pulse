@@ -40,10 +40,8 @@ else
 fi
 
 # Collect any screenshots written by takeScreenshot in current dir or .maestro/
-find . -maxdepth 1 -name '*.png' -exec mv -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
-if [ -d ".maestro/maestro-artifacts/buttons" ]; then
-  cp -f .maestro/maestro-artifacts/buttons/*.png maestro-artifacts/buttons/ 2>/dev/null || true
-fi
+find . .maestro -maxdepth 2 -name '[0-9][0-9]_*.png' -exec mv -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+echo "Collected button screenshots: $(find maestro-artifacts/buttons -name '*.png' | wc -l)"
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 adb shell pkill -2 screenrecord || true
 wait "$REC_PID" || true

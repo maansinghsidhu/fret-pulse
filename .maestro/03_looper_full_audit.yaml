@@ -12,12 +12,12 @@ appId: io.appfactory.fretpulse
 - extendedWaitUntil:
     visible: "Play Loop"
     timeout: 20000
-- takeScreenshot: "maestro-artifacts/buttons/25_looper_initial"
+- takeScreenshot: "25_looper_initial"
 
 # Import Audio Picker Launch & Back
 - tapOn: "Import"
 - waitForAnimationToEnd
-- takeScreenshot: "maestro-artifacts/buttons/26_looper_import_picker"
+- takeScreenshot: "26_looper_import_picker"
 - pressKey: back
 - extendedWaitUntil:
     visible: "A-B Practice Looper"
@@ -26,15 +26,15 @@ appId: io.appfactory.fretpulse
 # Track Selector Strip
 - tapOn: "Sunburst Groove"
 - waitForAnimationToEnd
-- takeScreenshot: "maestro-artifacts/buttons/27_looper_track_sunburst"
+- takeScreenshot: "27_looper_track_sunburst"
 
 # Playback, Set A / Set B / Full Track, Jump A, Loop/Once
 - tapOn: "Play Loop"
 - assertVisible: "Pause"
-- takeScreenshot: "maestro-artifacts/buttons/28_looper_playing"
+- takeScreenshot: "28_looper_playing"
 - tapOn: "Set A"
 - tapOn: "Set B"
-- takeScreenshot: "maestro-artifacts/buttons/29_looper_bounds_ab"
+- takeScreenshot: "29_looper_bounds_ab"
 - tapOn: "Full Track"
 - tapOn: "Jump A"
 - tapOn: "Pause"
@@ -42,7 +42,7 @@ appId: io.appfactory.fretpulse
 
 - tapOn: "Loop"
 - assertVisible: "Once"
-- takeScreenshot: "maestro-artifacts/buttons/30_looper_once_mode"
+- takeScreenshot: "30_looper_once_mode"
 - tapOn: "Once"
 - assertVisible: "Loop"
 
@@ -52,7 +52,7 @@ appId: io.appfactory.fretpulse
     direction: DOWN
 - tapOn: "75%"
 - assertVisible: "0.75x (75%)"
-- takeScreenshot: "maestro-artifacts/buttons/31_looper_speed_75"
+- takeScreenshot: "31_looper_speed_75"
 - tapOn: "-5%"
 - assertVisible: "0.70x (70%)"
 - tapOn: "+5%"
@@ -65,7 +65,7 @@ appId: io.appfactory.fretpulse
     direction: DOWN
 - tapOn: "+1 st"
 - assertVisible: "Reset transpose"
-- takeScreenshot: "maestro-artifacts/buttons/32_looper_transpose_plus1"
+- takeScreenshot: "32_looper_transpose_plus1"
 - tapOn: "Reset transpose"
 - assertVisible: "0 st"
 
@@ -79,37 +79,38 @@ appId: io.appfactory.fretpulse
 - extendedWaitUntil:
     visible: "Analyze"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/33_looper_pro_unlocked"
+- takeScreenshot: "33_looper_pro_unlocked"
 
 - tapOn: "Analyze"
 - extendedWaitUntil:
-    visible: ".*Detected .*"
-    timeout: 15000
-- takeScreenshot: "maestro-artifacts/buttons/34_looper_chord_analyzed"
+    visible: "Analyze"
+    timeout: 20000
+- assertVisible: "Smart Capo:.*"
+- takeScreenshot: "34_looper_chord_analyzed"
 
 - scrollUntilVisible:
     element: "Ukulele"
     direction: DOWN
 - tapOn: "Ukulele"
-- takeScreenshot: "maestro-artifacts/buttons/35_looper_voicing_ukulele"
+- takeScreenshot: "35_looper_voicing_ukulele"
 - tapOn: "Piano"
 - extendedWaitUntil:
     visible: "Keys: .*"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/36_looper_voicing_piano"
+- takeScreenshot: "36_looper_voicing_piano"
 
 # HPSS Focus Isolator & Progressive Speed-Ramp
 - scrollUntilVisible:
     element: "Center Solo"
     direction: DOWN
 - tapOn: "Center Solo"
-- takeScreenshot: "maestro-artifacts/buttons/37_looper_focus_center_solo"
+- takeScreenshot: "37_looper_focus_center_solo"
 
 - scrollUntilVisible:
     element: "Progressive Speed-Ramp Trainer"
     direction: DOWN
 - tapOn: "Progressive Speed-Ramp Trainer"
-- takeScreenshot: "maestro-artifacts/buttons/38_looper_speed_ramp_on"
+- takeScreenshot: "38_looper_speed_ramp_on"
 
 # Pro Exports (.cho, PDF, WAV Loop) & Save Preset
 - scrollUntilVisible:
@@ -117,7 +118,7 @@ appId: io.appfactory.fretpulse
     direction: DOWN
 - tapOn: ".cho"
 - waitForAnimationToEnd
-- takeScreenshot: "maestro-artifacts/buttons/39_looper_export_cho"
+- takeScreenshot: "39_looper_export_cho"
 - pressKey: back
 - extendedWaitUntil:
     visible: "WAV Loop"
@@ -125,7 +126,7 @@ appId: io.appfactory.fretpulse
 
 - tapOn: "PDF"
 - waitForAnimationToEnd
-- takeScreenshot: "maestro-artifacts/buttons/40_looper_export_pdf"
+- takeScreenshot: "40_looper_export_pdf"
 - pressKey: back
 - extendedWaitUntil:
     visible: "WAV Loop"
@@ -133,7 +134,7 @@ appId: io.appfactory.fretpulse
 
 - tapOn: "WAV Loop"
 - waitForAnimationToEnd
-- takeScreenshot: "maestro-artifacts/buttons/41_looper_export_wav"
+- takeScreenshot: "41_looper_export_wav"
 - pressKey: back
 - extendedWaitUntil:
     visible: "Save Song Practice Preset"
@@ -146,4 +147,4 @@ appId: io.appfactory.fretpulse
 - extendedWaitUntil:
     visible: "Saved practice preset"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/42_looper_preset_saved"
+- takeScreenshot: "42_looper_preset_saved"

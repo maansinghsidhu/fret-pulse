@@ -6,61 +6,69 @@ appId: io.appfactory.fretpulse
     visible: "Luthier Tuner"
     timeout: 15000
 - assertVisible: "Guitar Standard"
-- takeScreenshot: "maestro-artifacts/buttons/01_tuner_initial"
+- takeScreenshot: "01_tuner_initial"
 
 # A4 Calibration - / +
 - tapOn: "Decrease A4 calibration frequency"
 - assertVisible: "A4=439 Hz"
-- takeScreenshot: "maestro-artifacts/buttons/02_tuner_a4_439"
+- takeScreenshot: "02_tuner_a4_439"
 - tapOn: "Increase A4 calibration frequency"
 - assertVisible: "A4=440 Hz"
-- takeScreenshot: "maestro-artifacts/buttons/03_tuner_a4_440"
+- takeScreenshot: "03_tuner_a4_440"
 
 # Strobe Toggle
 - tapOn: "Strobe"
 - tapOn: "Strobe"
-- takeScreenshot: "maestro-artifacts/buttons/04_tuner_strobe_toggled"
+- takeScreenshot: "04_tuner_strobe_toggled"
 
 # Tuning Presets + Chromatic + Custom Tuning Dialog (Save & Delete)
 - tapOn: "Drop D"
 - assertVisible: "D2"
-- takeScreenshot: "maestro-artifacts/buttons/05_tuner_drop_d"
+- takeScreenshot: "05_tuner_drop_d"
 
-- scrollUntilVisible:
-    element: "Chromatic"
-    direction: RIGHT
-    timeout: 10000
+- repeat:
+    while:
+      notVisible: "Chromatic"
+    maxTimes: 6
+    commands:
+      - swipe:
+          start: "90%, 19%"
+          end: "15%, 19%"
 - tapOn: "Chromatic"
 - assertNotVisible: "String Reference Pegs"
-- takeScreenshot: "maestro-artifacts/buttons/06_tuner_chromatic"
+- takeScreenshot: "06_tuner_chromatic"
 
-- scrollUntilVisible:
-    element: "Custom"
-    direction: RIGHT
-    timeout: 10000
+- repeat:
+    while:
+      notVisible: "Custom"
+    maxTimes: 3
+    commands:
+      - swipe:
+          start: "90%, 19%"
+          end: "15%, 19%"
 - tapOn: "Custom"
 - extendedWaitUntil:
     visible: "New Custom Tuning"
     timeout: 5000
 - tapOn: "Save Tuning"
 - extendedWaitUntil:
-    visible: "Saved tuning \"Open D\""
+    visible: "String Reference Pegs"
     timeout: 8000
-- assertVisible: "String Reference Pegs"
-- takeScreenshot: "maestro-artifacts/buttons/07_tuner_custom_saved"
+- assertVisible: "Open D"
+- takeScreenshot: "07_tuner_custom_saved"
 
 - tapOn: "Delete Open D"
 - extendedWaitUntil:
     visible: "Guitar Standard"
     timeout: 8000
-- takeScreenshot: "maestro-artifacts/buttons/08_tuner_custom_deleted"
+- takeScreenshot: "08_tuner_custom_deleted"
 
 # String Reference Peg Playback & Lock
 - tapOn: "String 2, A2, 110 hertz"
 - extendedWaitUntil:
     visible: ".*IN TUNE LOCK.*"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/09_tuner_peg_a2_lock"
+- takeScreenshot: "09_tuner_peg_a2_lock"
 
 # Bench Pitch Calibrator (-15c Flat, +15c Sharp, 0c Lock)
 - scrollUntilVisible:
@@ -71,7 +79,7 @@ appId: io.appfactory.fretpulse
     element: "Luthier Tuner"
     direction: UP
 - assertVisible: "FLAT — Tune Up"
-- takeScreenshot: "maestro-artifacts/buttons/10_tuner_bench_flat"
+- takeScreenshot: "10_tuner_bench_flat"
 
 - scrollUntilVisible:
     element: "+15¢ Sharp"
@@ -81,7 +89,7 @@ appId: io.appfactory.fretpulse
     element: "Luthier Tuner"
     direction: UP
 - assertVisible: "SHARP — Tune Down"
-- takeScreenshot: "maestro-artifacts/buttons/11_tuner_bench_sharp"
+- takeScreenshot: "11_tuner_bench_sharp"
 
 - scrollUntilVisible:
     element: "0¢ Lock"
@@ -91,7 +99,7 @@ appId: io.appfactory.fretpulse
     element: "Luthier Tuner"
     direction: UP
 - assertVisible: ".*IN TUNE LOCK.*"
-- takeScreenshot: "maestro-artifacts/buttons/12_tuner_bench_lock"
+- takeScreenshot: "12_tuner_bench_lock"
 
 # Live Mic Tuner Toggle (Permission + Start/Fallback)
 - scrollUntilVisible:
@@ -102,7 +110,7 @@ appId: io.appfactory.fretpulse
     text: "While using the app"
     optional: true
 - waitForAnimationToEnd
-- takeScreenshot: "maestro-artifacts/buttons/13_tuner_mic_toggled"
+- takeScreenshot: "13_tuner_mic_toggled"
 - tapOn:
     text: "Stop Live Mic Tuner"
     optional: true
