@@ -372,50 +372,56 @@ private fun StringPegBenchCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 strings.forEach { target ->
-                    val isSelected = activeTarget?.stringNumber == target.stringNumber
-                    val bg =
-                        if (isSelected) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainer
-                        }
-                    val borderColor =
-                        if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
-                    val hz = target.frequencyHz(referenceA4Hz).roundToInt()
-                    val pegCd = stringResource(R.string.tuner_peg_cd_format, target.stringNumber, target.label, hz)
-                    Column(
-                        modifier =
-                        Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(bg)
-                            .border(1.dp, borderColor, RoundedCornerShape(10.dp))
-                            .semantics {
-                                contentDescription = pegCd
-                            }
-                            .clickable { onTapString(target) }
-                            .heightIn(min = 56.dp)
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = target.label,
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color =
-                            if (isSelected) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurface
-                            },
-                        )
-                        Text(
-                            text = stringResource(R.string.tuner_hz_format, hz),
-                            style = TabularMetricStyle,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    StringPegChip(
+                        target = target,
+                        isSelected = activeTarget?.stringNumber == target.stringNumber,
+                        referenceA4Hz = referenceA4Hz,
+                        onClick = { onTapString(target) },
+                    )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun StringPegChip(
+    target: StringTarget,
+    isSelected: Boolean,
+    referenceA4Hz: Float,
+    onClick: () -> Unit,
+) {
+    val bg = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer
+    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+    val hz = target.frequencyHz(referenceA4Hz).roundToInt()
+    val pegCd = stringResource(R.string.tuner_peg_cd_format, target.stringNumber, target.label, hz)
+    Column(
+        modifier =
+        Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(bg)
+            .border(1.dp, borderColor, RoundedCornerShape(10.dp))
+            .semantics { contentDescription = pegCd }
+            .clickable(onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = target.label,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color =
+            if (isSelected) {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
+        )
+        Text(
+            text = stringResource(R.string.tuner_hz_format, hz),
+            style = TabularMetricStyle,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

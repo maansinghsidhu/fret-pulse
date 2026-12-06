@@ -1,6 +1,7 @@
 package io.appfactory.fretpulse.ui.viewmodels
 
 import android.app.Activity
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -213,9 +214,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    fun reportExternalBrowserUnavailable() {
+    fun showUiNotice(@StringRes resId: Int) {
         transientState.update {
-            it.copy(statusMessage = UiText.Resource(R.string.settings_status_no_browser))
+            it.copy(statusMessage = UiText.Resource(resId))
         }
     }
 
@@ -268,12 +269,6 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun dismissBackupPreview() {
         transientState.update { it.copy(exportedBackupJson = null) }
-    }
-
-    fun reportBackupCopied() {
-        transientState.update {
-            it.copy(statusMessage = UiText.Resource(R.string.settings_status_backup_copied))
-        }
     }
 
     private data class TransientSettingsState(

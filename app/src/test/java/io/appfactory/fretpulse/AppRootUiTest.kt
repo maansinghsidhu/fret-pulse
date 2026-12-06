@@ -3,6 +3,7 @@ package io.appfactory.fretpulse
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -105,7 +106,7 @@ class AppRootUiTest {
     }
 
     @Test
-    fun appRoot_exercisesMetronomeLooperAndSettingsInteractions() {
+    fun appRoot_exercisesMetronomeAndLooperInteractions() {
         val context: Context = ApplicationProvider.getApplicationContext()
         val container = AppContainer(context)
         runBlocking { container.entitlementRepository.setPreviewTier(AppTier.FREE) }
@@ -122,8 +123,7 @@ class AppRootUiTest {
         composeRule.onNodeWithText("Pulse Metronome").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Beat 1 accent", substring = true).performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Beat 1 accent Medium").fetchSemanticsNodes().isNotEmpty() ||
-                composeRule.onAllNodesWithText("100").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithContentDescription("Beat 1 accent Medium").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("+5").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
@@ -168,6 +168,20 @@ class AppRootUiTest {
             composeRule.onAllNodesWithText("Saved practice preset").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Saved practice preset").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun appRoot_exercisesSettingsAndAccountInteractions() {
+        val context: Context = ApplicationProvider.getApplicationContext()
+        val container = AppContainer(context)
+        runBlocking { container.entitlementRepository.setPreviewTier(AppTier.FREE) }
+
+        composeRule.setContent {
+            FretPulseTheme(themeMode = ThemeMode.LIGHT) {
+                AppRoot(container = container)
+            }
+        }
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithText("Bench").performClick()
         composeRule.waitForIdle()

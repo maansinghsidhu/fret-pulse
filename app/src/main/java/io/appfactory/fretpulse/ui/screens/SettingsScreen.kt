@@ -137,7 +137,9 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
             isFossFlavor = state.isFossFlavor,
             onOpenPrivacyPolicy = { showPrivacyDialog = true },
             onOpenDeletePortal = {
-                openExternalUrl(context, DELETE_ACCOUNT_URL, viewModel::reportExternalBrowserUnavailable)
+                openExternalUrl(context, DELETE_ACCOUNT_URL) {
+                    viewModel.showUiNotice(R.string.settings_status_no_browser)
+                }
             },
         )
 
@@ -187,7 +189,7 @@ private fun SettingsDialogs(
             onCopy = {
                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                 cm?.setPrimaryClip(ClipData.newPlainText(clipLabel, json))
-                viewModel.reportBackupCopied()
+                viewModel.showUiNotice(R.string.settings_status_backup_copied)
             },
             onDismiss = viewModel::dismissBackupPreview,
         )
@@ -210,7 +212,9 @@ private fun SettingsDialogs(
     if (showPrivacyDialog) {
         PrivacyPolicyDialog(
             onOpenWebPolicy = {
-                openExternalUrl(context, PRIVACY_POLICY_URL, viewModel::reportExternalBrowserUnavailable)
+                openExternalUrl(context, PRIVACY_POLICY_URL) {
+                    viewModel.showUiNotice(R.string.settings_status_no_browser)
+                }
             },
             onDismiss = onDismissPrivacy,
         )
@@ -220,7 +224,9 @@ private fun SettingsDialogs(
         DeleteAccountConfirmDialog(
             isDeleting = state.isDeletingAccount,
             onOpenPortal = {
-                openExternalUrl(context, DELETE_ACCOUNT_URL, viewModel::reportExternalBrowserUnavailable)
+                openExternalUrl(context, DELETE_ACCOUNT_URL) {
+                    viewModel.showUiNotice(R.string.settings_status_no_browser)
+                }
             },
             onConfirmDelete = {
                 onDismissDeleteAccount()
