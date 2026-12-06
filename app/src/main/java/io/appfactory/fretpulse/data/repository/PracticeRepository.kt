@@ -25,6 +25,14 @@ import java.io.File
 import java.time.LocalDate
 import java.util.UUID
 
+enum class CustomTuningValidationReason {
+    EMPTY_NAME,
+    INVALID_NOTES,
+}
+
+class CustomTuningValidationException(val reason: CustomTuningValidationReason, message: String) :
+    IllegalArgumentException(message)
+
 class PracticeRepository(
     private val context: Context,
     private val database: FretPulseDatabase = FretPulseDatabase.getInstance(context),
@@ -155,16 +163,27 @@ class PracticeRepository(
     ): Result<TuningPreset> = withContext(Dispatchers.IO) {
         runCatching {
             val cleanName = name.trim().take(80)
-            require(cleanName.isNotEmpty()) { "Tuning name cannot be empty." }
+            if (cleanName.isEmpty()) {
+                throw CustomTuningValidationException(
+                    CustomTuningValidationReason.EMPTY_NAME,
+                    "Tuning name cannot be empty.",
+                )
+            }
 
             val targets = NotePitchMath.parseNotesCsv(notesCsv)
-            require(targets.size in 4..12) {
-                "Custom tuning requires between 4 and 12 valid notes (e.g. E2,A2,D3,G3,B3,E4)."
+            if (targets.size !in 4..12) {
+                throw CustomTuningValidationException(
+                    CustomTuningValidationReason.INVALID_NOTES,
+                    "Custom tuning requires between 4 and 12 valid notes (e.g. E2,A2,D3,G3,B3,E4).",
+                )
             }
 
             val normalizedCsv = targets.joinToString(",") { it.label }
-            require(normalizedCsv.length in 7..64) {
-                "Tuning notes length must be between 7 and 64 characters."
+            if (normalizedCsv.length !in 7..64) {
+                throw CustomTuningValidationException(
+                    CustomTuningValidationReason.INVALID_NOTES,
+                    "Tuning notes length must be between 7 and 64 characters.",
+                )
             }
 
             val clampedA4 = referenceA4Hz.coerceIn(415f, 466f)

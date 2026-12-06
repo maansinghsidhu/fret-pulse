@@ -12,3 +12,5 @@ google-services.json
 .env
 .env.*
 graphify-out/
+.qa-artifacts/
+maestro-artifacts/

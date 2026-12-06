@@ -60,6 +60,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -69,6 +71,7 @@ import io.appfactory.fretpulse.domain.model.StringTarget
 import io.appfactory.fretpulse.ui.components.BenchSectionCard
 import io.appfactory.fretpulse.ui.components.TunerOscilloscopeCanvas
 import io.appfactory.fretpulse.ui.theme.LocalLuthierTokens
+import io.appfactory.fretpulse.ui.theme.TabularMetricLtrStyle
 import io.appfactory.fretpulse.ui.theme.TabularMetricStyle
 import io.appfactory.fretpulse.ui.viewmodels.TunerUiState
 import io.appfactory.fretpulse.ui.viewmodels.TunerViewModel
@@ -116,6 +119,7 @@ fun TunerScreen(state: TunerUiState, viewModel: TunerViewModel, modifier: Modifi
 
     if (showCustomDialog) {
         CreateCustomTuningDialog(
+            errorMessage = state.statusMessage?.asString(),
             onDismiss = { showCustomDialog = false },
             onSave = { name, instrument, csv ->
                 viewModel.createCustomTuning(name, instrument, csv) { ok -> if (ok) showCustomDialog = false }
@@ -263,7 +267,7 @@ private fun TunerHeaderRow(
             }
             Text(
                 text = stringResource(R.string.tuner_a4_label_format, referenceA4Hz.roundToInt()),
-                style = TabularMetricStyle.copy(fontWeight = FontWeight.Bold),
+                style = TabularMetricLtrStyle.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.align(Alignment.CenterVertically).padding(horizontal = 4.dp),
             )
@@ -342,7 +346,12 @@ private fun StringPegBenchCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = stringResource(R.string.tuner_pegs_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.tuner_pegs_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     Icons.AutoMirrored.Outlined.VolumeUp,
@@ -364,50 +373,51 @@ private fun StringPegBenchCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 strings.forEach { target ->
-                    val isSelected = activeTarget?.stringNumber == target.stringNumber
-                    val bg =
-                        if (isSelected) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainer
-                        }
-                    val borderColor =
-                        if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
-                    val hz = target.frequencyHz(referenceA4Hz).roundToInt()
-                    val pegCd = stringResource(R.string.tuner_peg_cd_format, target.stringNumber, target.label, hz)
-                    Column(
-                        modifier =
-                        Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(bg)
-                            .border(1.dp, borderColor, RoundedCornerShape(10.dp))
-                            .semantics {
-                                contentDescription = pegCd
-                            }
-                            .clickable { onTapString(target) }
-                            .heightIn(min = 56.dp)
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = target.label,
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color =
-                            if (isSelected) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurface
-                            },
-                        )
-                        Text(
-                            text = stringResource(R.string.tuner_hz_format, hz),
-                            style = TabularMetricStyle,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    StringPegChip(
+                        target = target,
+                        isSelected = activeTarget?.stringNumber == target.stringNumber,
+                        referenceA4Hz = referenceA4Hz,
+                        onClick = { onTapString(target) },
+                    )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun StringPegChip(target: StringTarget, isSelected: Boolean, referenceA4Hz: Float, onClick: () -> Unit) {
+    val bg = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer
+    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+    val hz = target.frequencyHz(referenceA4Hz).roundToInt()
+    val pegCd = stringResource(R.string.tuner_peg_cd_format, target.stringNumber, target.label, hz)
+    Column(
+        modifier =
+        Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(bg)
+            .border(1.dp, borderColor, RoundedCornerShape(10.dp))
+            .semantics { contentDescription = pegCd }
+            .clickable(onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = target.label,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color =
+            if (isSelected) {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
+        )
+        Text(
+            text = stringResource(R.string.tuner_hz_format, hz),
+            style = TabularMetricStyle,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -455,9 +465,16 @@ private fun TunerTransportCard(state: TunerUiState, onToggleMic: () -> Unit, onB
                 OutlinedButton(
                     onClick = { onBenchTest(cents) },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 ) {
-                    Text(label, style = MaterialTheme.typography.labelMedium)
+                    Text(
+                        label,
+                        style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
@@ -465,10 +482,15 @@ private fun TunerTransportCard(state: TunerUiState, onToggleMic: () -> Unit, onB
 }
 
 @Composable
-private fun CreateCustomTuningDialog(onDismiss: () -> Unit, onSave: (String, InstrumentKind, String) -> Unit) {
+private fun CreateCustomTuningDialog(
+    errorMessage: String?,
+    onDismiss: () -> Unit,
+    onSave: (String, InstrumentKind, String) -> Unit,
+) {
     var name by rememberSaveable { mutableStateOf("Open D") }
     var notesCsv by rememberSaveable { mutableStateOf("D2,A2,D3,F#3,A3,D4") }
     var instrument by rememberSaveable { mutableStateOf(InstrumentKind.GUITAR) }
+    var showError by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -477,18 +499,31 @@ private fun CreateCustomTuningDialog(onDismiss: () -> Unit, onSave: (String, Ins
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
-                    onValueChange = { name = it },
+                    onValueChange = {
+                        name = it
+                        showError = false
+                    },
                     label = { Text(stringResource(R.string.tuner_dialog_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = notesCsv,
-                    onValueChange = { notesCsv = it },
+                    onValueChange = {
+                        notesCsv = it
+                        showError = false
+                    },
                     label = { Text(stringResource(R.string.tuner_dialog_notes_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
+                if (showError && !errorMessage.isNullOrBlank()) {
+                    Text(
+                        text = errorMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -505,7 +540,13 @@ private fun CreateCustomTuningDialog(onDismiss: () -> Unit, onSave: (String, Ins
             }
         },
         confirmButton = {
-            Button(onClick = { onSave(name, instrument, notesCsv) }, modifier = Modifier.heightIn(min = 48.dp)) {
+            Button(
+                onClick = {
+                    showError = true
+                    onSave(name, instrument, notesCsv)
+                },
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Text(stringResource(R.string.tuner_dialog_save))
             }
         },

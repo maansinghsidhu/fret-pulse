@@ -115,6 +115,9 @@
     <string name="tuner_status_mic_denied">Mic permission denied — enable Microphone in Android Settings, or use Reference Pegs &amp; Tone Bench.</string>
     <string name="tuner_status_saved_format">Saved tuning \"%1$s\"</string>
     <string name="tuner_status_invalid_notes">Invalid custom tuning notes</string>
+    <string name="tuner_status_mic_unavailable">Microphone unavailable on this device — use Reference Pegs &amp; Tone Bench below.</string>
+    <string name="tuner_status_mic_interrupted_format">Microphone stream interrupted (code %1$d) — tap to restart.</string>
+    <string name="tuner_status_empty_name">Tuning name cannot be empty</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">Pulse Metronome</string>
@@ -216,6 +219,8 @@
     <string name="looper_status_share_title_format">Share %1$s</string>
     <string name="looper_status_exported_format">Exported %1$s</string>
     <string name="looper_status_pro_enabled">Pro Preview enabled</string>
+    <string name="looper_imported_artist">Local Audio</string>
+    <string name="looper_status_export_failed">Could not export practice file.</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Bench Settings</string>
@@ -256,6 +261,8 @@
     <string name="settings_sign_in_cta">Sign In (Optional Cloud Sync)</string>
     <string name="settings_backup_export_title">Local JSON Backup</string>
     <string name="settings_backup_copy">Copy Full JSON</string>
+    <string name="settings_backup_copied">Copied JSON</string>
+    <string name="settings_status_backup_copied">Backup JSON copied to clipboard</string>
     <string name="settings_backup_clip_label">FretPulse Backup JSON</string>
     <string name="settings_backup_import_title">Restore Backup JSON</string>
     <string name="settings_backup_import_label">Paste FretPulse JSON backup</string>

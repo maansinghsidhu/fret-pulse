@@ -115,6 +115,9 @@
     <string name="tuner_status_mic_denied">麦克风权限被拒绝 — 请在系统设置中开启麦克风，或使用下方参考音钮。</string>
     <string name="tuner_status_saved_format">已保存调弦 \"%1$s\"</string>
     <string name="tuner_status_invalid_notes">自定义调弦音符无效</string>
+    <string name="tuner_status_mic_unavailable">此设备暂不支持麦克风 — 请使用下方的参考弦钮与基准音测试。</string>
+    <string name="tuner_status_mic_interrupted_format">麦克风音频流中断（代码 %1$d）— 点击重新开始。</string>
+    <string name="tuner_status_empty_name">调弦名称不能为空</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">脉冲节拍器</string>
@@ -216,6 +219,8 @@
     <string name="looper_status_share_title_format">分享 %1$s</string>
     <string name="looper_status_exported_format">已导出 %1$s</string>
     <string name="looper_status_pro_enabled">已启用 Pro 预览</string>
+    <string name="looper_imported_artist">本地音频</string>
+    <string name="looper_status_export_failed">无法导出练习文件。</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">工作台设置</string>
@@ -256,6 +261,8 @@
     <string name="settings_sign_in_cta">登录（可选云同步）</string>
     <string name="settings_backup_export_title">本地 JSON 备份</string>
     <string name="settings_backup_copy">复制完整 JSON</string>
+    <string name="settings_backup_copied">已复制 JSON</string>
+    <string name="settings_status_backup_copied">备份 JSON 已复制到剪贴板</string>
     <string name="settings_backup_clip_label">FretPulse 备份 JSON</string>
     <string name="settings_backup_import_title">恢复 JSON 备份</string>
     <string name="settings_backup_import_label">粘贴 FretPulse JSON 备份内容</string>

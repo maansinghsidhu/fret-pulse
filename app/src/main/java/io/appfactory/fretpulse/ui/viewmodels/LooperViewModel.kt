@@ -332,13 +332,14 @@ class LooperViewModel(
                 }
             val result = container.audioDecoder.importAudioUri(uri, targetWavFile)
             result.onSuccess { asset ->
+                val locCtx = AppLocaleManager.wrapContext(container.appContext)
                 val now = System.currentTimeMillis()
                 val durMs = asset.durationMs
                 val newSong =
                     SongPracticePreset(
                         id = id,
                         title = asset.title,
-                        artist = "Local Audio",
+                        artist = locCtx.getString(R.string.looper_imported_artist),
                         audioFilePath = asset.wavFile.absolutePath,
                         durationMs = durMs,
                         bpm = 100,
@@ -449,6 +450,24 @@ class LooperViewModel(
                                         updatedAtMs = System.currentTimeMillis(),
                                     ),
                                 )
+                                val locCtx = AppLocaleManager.wrapContext(container.appContext)
+                                val capo = analysis.capoRecommendation
+                                val capoSummary =
+                                    when {
+                                        capo.simplifiedProgression.isEmpty() ->
+                                            locCtx.getString(R.string.looper_capo_none)
+                                        capo.capoFret == 0 ->
+                                            locCtx.getString(
+                                                R.string.looper_capo_open_format,
+                                                capo.simplifiedProgression.joinToString(" · "),
+                                            )
+                                        else ->
+                                            locCtx.getString(
+                                                R.string.looper_capo_fret_summary_format,
+                                                capo.capoFret,
+                                                capo.simplifiedProgression.joinToString(" · "),
+                                            )
+                                    }
                                 localState.update {
                                     it.copy(
                                         statusMessage =
@@ -456,7 +475,7 @@ class LooperViewModel(
                                             R.string.looper_status_analysis_format,
                                             analysis.detectedBpm,
                                             analysis.detectedKey,
-                                            analysis.capoRecommendation.summary,
+                                            capoSummary,
                                         ),
                                     )
                                 }
@@ -557,7 +576,9 @@ class LooperViewModel(
                     localState.update {
                         it.copy(
                             isExporting = false,
-                            statusMessage = err.message?.let { msg -> UiText.Dynamic(msg) },
+                            statusMessage =
+                            err.message?.takeIf { m -> m.isNotBlank() }?.let { msg -> UiText.Dynamic(msg) }
+                                ?: UiText.Resource(R.string.looper_status_export_failed),
                         )
                     }
                 }

@@ -54,6 +54,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.appfactory.fretpulse.R
@@ -62,6 +63,7 @@ import io.appfactory.fretpulse.domain.model.Subdivision
 import io.appfactory.fretpulse.domain.model.TimeSignature
 import io.appfactory.fretpulse.ui.components.BenchSectionCard
 import io.appfactory.fretpulse.ui.theme.LocalLuthierTokens
+import io.appfactory.fretpulse.ui.theme.TabularMetricLtrStyle
 import io.appfactory.fretpulse.ui.theme.TabularMetricStyle
 import io.appfactory.fretpulse.ui.viewmodels.MetronomeUiState
 import io.appfactory.fretpulse.ui.viewmodels.MetronomeViewModel
@@ -160,7 +162,11 @@ private fun MetronomeTransportRow(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Outlined.TouchApp, contentDescription = null)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(stringResource(R.string.metronome_tap_tempo), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.metronome_tap_tempo),
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                )
                 if (tapCount > 0) {
                     Text(
                         text = stringResource(R.string.metronome_tap_count_format, tapCount),
@@ -194,6 +200,7 @@ private fun MetronomeTransportRow(
                         stringResource(R.string.metronome_start_pulse)
                     },
                     style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
                 )
             }
         }
@@ -397,7 +404,7 @@ private fun BpmTempoBenchCard(
                 FilterChip(
                     selected = state.timeSignature == sig,
                     onClick = { onSelectSignature(sig) },
-                    label = { Text(sig.label, style = TabularMetricStyle) },
+                    label = { Text(sig.label, style = TabularMetricLtrStyle) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -418,7 +425,7 @@ private fun BpmTempoBenchCard(
                 FilterChip(
                     selected = state.subdivision == sub,
                     onClick = { onSelectSubdivision(sub) },
-                    label = { Text("${sub.symbol} ${sub.label}", style = TabularMetricStyle) },
+                    label = { Text("${sub.symbol} ${sub.label}", style = TabularMetricLtrStyle) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -459,21 +466,21 @@ private fun BpmHeaderRow(state: MetronomeUiState, onSetBpm: (Int) -> Unit) {
                 OutlinedButton(
                     onClick = { onSetBpm(state.bpm - 5) },
                     modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = dec5Cd },
-                ) { Text("-5", style = TabularMetricStyle) }
+                ) { Text("-5", style = TabularMetricLtrStyle) }
                 OutlinedButton(
                     onClick = { onSetBpm(state.bpm + 5) },
                     modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = inc5Cd },
-                ) { Text("+5", style = TabularMetricStyle) }
+                ) { Text("+5", style = TabularMetricLtrStyle) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 OutlinedButton(
                     onClick = { onSetBpm(state.bpm - 1) },
                     modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = dec1Cd },
-                ) { Text("-1", style = TabularMetricStyle) }
+                ) { Text("-1", style = TabularMetricLtrStyle) }
                 OutlinedButton(
                     onClick = { onSetBpm(state.bpm + 1) },
                     modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = inc1Cd },
-                ) { Text("+1", style = TabularMetricStyle) }
+                ) { Text("+1", style = TabularMetricLtrStyle) }
             }
         }
     }

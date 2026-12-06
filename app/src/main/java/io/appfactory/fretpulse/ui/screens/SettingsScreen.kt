@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Login
@@ -89,12 +90,6 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
     var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
     var showDeleteAccountDialog by rememberSaveable { mutableStateOf(false) }
-    val channelLabel =
-        if (state.isFossFlavor) {
-            stringResource(R.string.settings_channel_foss)
-        } else {
-            stringResource(R.string.settings_channel_play)
-        }
 
     Column(
         modifier =
@@ -104,18 +99,7 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Column {
-            Text(
-                text = stringResource(R.string.settings_title),
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text = stringResource(R.string.settings_workspace_format, channelLabel, TenantConfig.APP_TENANT_ID),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        SettingsHeader(isFossFlavor = state.isFossFlavor)
 
         if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
             TierPreviewCard(state = state, onSwitchTier = viewModel::setPreviewTier)
@@ -136,7 +120,9 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
             isFossFlavor = state.isFossFlavor,
             onOpenPrivacyPolicy = { showPrivacyDialog = true },
             onOpenDeletePortal = {
-                openExternalUrl(context, DELETE_ACCOUNT_URL, viewModel::reportExternalBrowserUnavailable)
+                openExternalUrl(context, DELETE_ACCOUNT_URL) {
+                    viewModel.showUiNotice(R.string.settings_status_no_browser)
+                }
             },
         )
 
@@ -166,6 +152,28 @@ fun SettingsScreen(state: SettingsUiState, viewModel: SettingsViewModel, modifie
 }
 
 @Composable
+private fun SettingsHeader(isFossFlavor: Boolean) {
+    val channelLabel =
+        if (isFossFlavor) {
+            stringResource(R.string.settings_channel_foss)
+        } else {
+            stringResource(R.string.settings_channel_play)
+        }
+    Column {
+        Text(
+            text = stringResource(R.string.settings_title),
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = stringResource(R.string.settings_workspace_format, channelLabel, TenantConfig.APP_TENANT_ID),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
 private fun SettingsDialogs(
     context: Context,
     state: SettingsUiState,
@@ -186,6 +194,7 @@ private fun SettingsDialogs(
             onCopy = {
                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                 cm?.setPrimaryClip(ClipData.newPlainText(clipLabel, json))
+                viewModel.showUiNotice(R.string.settings_status_backup_copied)
             },
             onDismiss = viewModel::dismissBackupPreview,
         )
@@ -208,7 +217,9 @@ private fun SettingsDialogs(
     if (showPrivacyDialog) {
         PrivacyPolicyDialog(
             onOpenWebPolicy = {
-                openExternalUrl(context, PRIVACY_POLICY_URL, viewModel::reportExternalBrowserUnavailable)
+                openExternalUrl(context, PRIVACY_POLICY_URL) {
+                    viewModel.showUiNotice(R.string.settings_status_no_browser)
+                }
             },
             onDismiss = onDismissPrivacy,
         )
@@ -218,7 +229,9 @@ private fun SettingsDialogs(
         DeleteAccountConfirmDialog(
             isDeleting = state.isDeletingAccount,
             onOpenPortal = {
-                openExternalUrl(context, DELETE_ACCOUNT_URL, viewModel::reportExternalBrowserUnavailable)
+                openExternalUrl(context, DELETE_ACCOUNT_URL) {
+                    viewModel.showUiNotice(R.string.settings_status_no_browser)
+                }
             },
             onConfirmDelete = {
                 onDismissDeleteAccount()
@@ -239,11 +252,16 @@ private fun TierPreviewCard(state: SettingsUiState, onSwitchTier: (AppTier) -> U
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.settings_tier_title), style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.settings_tier_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
                 Spacer(modifier = Modifier.width(8.dp))
                 if (state.tier == AppTier.PRO) ProBadge()
             }
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text =
                 if (state.isBillingLive) {
@@ -320,24 +338,37 @@ private fun PracticeStatsCard(state: SettingsUiState, onLogTenMinutes: () -> Uni
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AppearanceAndCalibrationCard(state: SettingsUiState, viewModel: SettingsViewModel) {
     BenchSectionCard {
         Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             ThemeMode.entries.forEach { mode ->
                 FilterChip(
                     selected = state.settings.themeMode == mode,
                     onClick = { viewModel.updatePreferences(themeMode = mode) },
                     label = { Text(stringResource(mode.labelRes), style = MaterialTheme.typography.bodySmall) },
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .toggleable(
+                    value = state.settings.dynamicColorEnabled,
+                    role = Role.Switch,
+                    onValueChange = { enabled -> viewModel.updatePreferences(dynamicColor = enabled) },
+                ),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -349,14 +380,23 @@ private fun AppearanceAndCalibrationCard(state: SettingsUiState, viewModel: Sett
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Spacer(modifier = Modifier.width(8.dp))
             Switch(
                 checked = state.settings.dynamicColorEnabled,
-                onCheckedChange = { enabled -> viewModel.updatePreferences(dynamicColor = enabled) },
+                onCheckedChange = null,
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .toggleable(
+                    value = state.settings.strobeRingEnabled,
+                    role = Role.Switch,
+                    onValueChange = { enabled -> viewModel.updatePreferences(strobeRingEnabled = enabled) },
+                ),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -368,9 +408,10 @@ private fun AppearanceAndCalibrationCard(state: SettingsUiState, viewModel: Sett
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Spacer(modifier = Modifier.width(8.dp))
             Switch(
                 checked = state.settings.strobeRingEnabled,
-                onCheckedChange = { enabled -> viewModel.updatePreferences(strobeRingEnabled = enabled) },
+                onCheckedChange = null,
             )
         }
     }
@@ -749,6 +790,7 @@ private fun DeleteAccountConfirmDialog(
 
 @Composable
 private fun BackupExportDialog(json: String, onCopy: () -> Unit, onDismiss: () -> Unit) {
+    var copied by remember(json) { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -767,10 +809,20 @@ private fun BackupExportDialog(json: String, onCopy: () -> Unit, onDismiss: () -
             )
         },
         confirmButton = {
-            Button(onClick = onCopy, modifier = Modifier.heightIn(min = 48.dp)) {
+            Button(
+                onClick = {
+                    onCopy()
+                    copied = true
+                },
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Icon(Icons.Outlined.ContentCopy, contentDescription = null)
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(stringResource(R.string.settings_backup_copy))
+                Text(
+                    stringResource(
+                        if (copied) R.string.settings_backup_copied else R.string.settings_backup_copy,
+                    ),
+                )
             }
         },
         dismissButton = {

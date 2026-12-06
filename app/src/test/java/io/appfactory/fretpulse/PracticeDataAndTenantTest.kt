@@ -1,6 +1,9 @@
 package io.appfactory.fretpulse
 
 import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.fretpulse.data.local.FretPulseDatabase
 import io.appfactory.fretpulse.data.repository.LocalBackupCodec
@@ -339,13 +342,24 @@ class PracticeDataAndTenantTest {
     fun viewModels_coreTransitions_updateStateCleanly() = runTest {
         val mainDispatcher = UnconfinedTestDispatcher(testScheduler)
         Dispatchers.setMain(mainDispatcher)
+        val vmStore = ViewModelStore()
         try {
             val container = AppContainer(context)
             container.preferencesRepository.updateMetronome(bpm = 100)
             container.entitlementRepository.setPreviewTier(AppTier.FREE)
 
             var clockNow = 1_000L
-            val metronomeVm = MetronomeViewModel(container) { clockNow }
+            val vmFactory =
+                object : ViewModelProvider.Factory {
+                    @Suppress("UNCHECKED_CAST")
+                    override fun <T : ViewModel> create(modelClass: Class<T>): T = when (modelClass) {
+                        MetronomeViewModel::class.java -> MetronomeViewModel(container) { clockNow } as T
+                        TunerViewModel::class.java -> TunerViewModel(container) as T
+                        SettingsViewModel::class.java -> SettingsViewModel(container) as T
+                        else -> error("Unexpected ViewModel: $modelClass")
+                    }
+                }
+            val metronomeVm = ViewModelProvider(vmStore, vmFactory)[MetronomeViewModel::class.java]
             backgroundScope.launch(mainDispatcher) { metronomeVm.uiState.collect {} }
             metronomeVm.uiState.first { it.bpm == 100 }
             metronomeVm.onTapTempo()
@@ -357,7 +371,7 @@ class PracticeDataAndTenantTest {
             val accentedState = metronomeVm.uiState.first { it.accents.first() == BeatAccent.MEDIUM }
             assertEquals(BeatAccent.MEDIUM, accentedState.accents.first())
 
-            val tunerVm = TunerViewModel(container)
+            val tunerVm = ViewModelProvider(vmStore, vmFactory)[TunerViewModel::class.java]
             backgroundScope.launch(mainDispatcher) { tunerVm.uiState.collect {} }
             val initialTuner = tunerVm.uiState.first { it.selectedTuning.strings.size >= 2 }
             val a2Target = initialTuner.selectedTuning.strings[1]
@@ -366,7 +380,7 @@ class PracticeDataAndTenantTest {
             assertEquals("A2", lockedTuner.selectedTargetString?.label)
             assertEquals("A2", lockedTuner.lastLockedNote)
 
-            val settingsVm = SettingsViewModel(container)
+            val settingsVm = ViewModelProvider(vmStore, vmFactory)[SettingsViewModel::class.java]
             backgroundScope.launch(mainDispatcher) { settingsVm.uiState.collect {} }
             settingsVm.uiState.first { it.tier == AppTier.FREE }
             settingsVm.setPreviewTier(AppTier.PRO)
@@ -376,6 +390,7 @@ class PracticeDataAndTenantTest {
             val loggedState = settingsVm.uiState.first { it.stats.totalPracticeMinutes >= 10 }
             assertTrue(loggedState.stats.totalPracticeMinutes >= 10)
         } finally {
+            vmStore.clear()
             Dispatchers.resetMain()
         }
     }

@@ -62,6 +62,14 @@ class LocalizationTest {
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
+            assertFalse(
+                "Blank mic unavailable msg for ${locale.languageTag}",
+                localized.getString(R.string.tuner_status_mic_unavailable).isBlank(),
+            )
+            assertFalse(
+                "Blank backup copied msg for ${locale.languageTag}",
+                localized.getString(R.string.settings_backup_copied).isBlank(),
+            )
         }
     }
 }

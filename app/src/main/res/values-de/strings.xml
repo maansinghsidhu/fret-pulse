@@ -115,6 +115,9 @@
     <string name="tuner_status_mic_denied">Mikrofonberechtigung verweigert — aktiviere das Mikrofon in den Android-Einstellungen oder nutze die Referenzwirbel.</string>
     <string name="tuner_status_saved_format">Stimmung \"%1$s\" gespeichert</string>
     <string name="tuner_status_invalid_notes">Ungültige Noten für eigene Stimmung</string>
+    <string name="tuner_status_mic_unavailable">Mikrofon auf diesem Gerät nicht verfügbar — nutze die Referenzwirbel &amp; den Testton unten.</string>
+    <string name="tuner_status_mic_interrupted_format">Mikrofon-Stream unterbrochen (Code %1$d) — zum Neustarten tippen.</string>
+    <string name="tuner_status_empty_name">Stimmungsname darf nicht leer sein</string>
 
     <!-- Metronome Screen -->
     <string name="metronome_title">Puls-Metronom</string>
@@ -216,6 +219,8 @@
     <string name="looper_status_share_title_format">%1$s teilen</string>
     <string name="looper_status_exported_format">%1$s exportiert</string>
     <string name="looper_status_pro_enabled">Pro-Vorschau aktiviert</string>
+    <string name="looper_imported_artist">Lokales Audio</string>
+    <string name="looper_status_export_failed">Übungsdatei konnte nicht exportiert werden.</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Werkbank-Einstellungen</string>
@@ -256,6 +261,8 @@
     <string name="settings_sign_in_cta">Anmelden (Optionale Cloud-Synchro)</string>
     <string name="settings_backup_export_title">Lokales JSON-Backup</string>
     <string name="settings_backup_copy">JSON kopieren</string>
+    <string name="settings_backup_copied">JSON kopiert</string>
+    <string name="settings_status_backup_copied">Backup-JSON in die Zwischenablage kopiert</string>
     <string name="settings_backup_clip_label">FretPulse Backup-JSON</string>
     <string name="settings_backup_import_title">JSON-Backup wiederherstellen</string>
     <string name="settings_backup_import_label">FretPulse JSON-Backup einfügen</string>

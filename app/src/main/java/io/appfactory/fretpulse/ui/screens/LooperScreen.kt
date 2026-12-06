@@ -2,6 +2,7 @@ package io.appfactory.fretpulse.ui.screens
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AudioFile
@@ -45,17 +47,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.appfactory.fretpulse.R
 import io.appfactory.fretpulse.domain.model.FocusMode
@@ -69,7 +71,7 @@ import io.appfactory.fretpulse.ui.components.ProBadge
 import io.appfactory.fretpulse.ui.components.ProPreviewUnlockBar
 import io.appfactory.fretpulse.ui.components.TabularMetricChip
 import io.appfactory.fretpulse.ui.components.WaveformLooperCanvas
-import io.appfactory.fretpulse.ui.theme.TabularMetricStyle
+import io.appfactory.fretpulse.ui.theme.TabularMetricLtrStyle
 import io.appfactory.fretpulse.ui.viewmodels.LoopCommand
 import io.appfactory.fretpulse.ui.viewmodels.LooperUiState
 import io.appfactory.fretpulse.ui.viewmodels.LooperViewModel
@@ -268,68 +270,62 @@ private fun LooperWaveformAndTransportCard(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val compactPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
-            OutlinedButton(
+            CompactLoopBoundButton(
+                text = stringResource(R.string.looper_set_a),
                 onClick = { viewModel.dispatch(LoopCommand.SetAAtPlayhead) },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                contentPadding = compactPadding,
-            ) {
-                Text(
-                    stringResource(R.string.looper_set_a),
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            OutlinedButton(
+                modifier = Modifier.weight(1f),
+            )
+            CompactLoopBoundButton(
+                text = stringResource(R.string.looper_set_b),
                 onClick = { viewModel.dispatch(LoopCommand.SetBAtPlayhead) },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                contentPadding = compactPadding,
-            ) {
-                Text(
-                    stringResource(R.string.looper_set_b),
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            OutlinedButton(
+                modifier = Modifier.weight(1f),
+            )
+            CompactLoopBoundButton(
+                text = stringResource(R.string.looper_full_track),
                 onClick = { viewModel.dispatch(LoopCommand.ResetFullTrack) },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                contentPadding = compactPadding,
-            ) {
-                Text(
-                    stringResource(R.string.looper_full_track),
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
 
 @Composable
+private fun CompactLoopBoundButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 48.dp),
+        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
+    ) {
+        Text(
+            text = text,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelLarge,
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
 private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onDispatch: (LoopCommand) -> Unit) {
-    val compactPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    val compactPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
         OutlinedButton(
             onClick = { onDispatch(LoopCommand.JumpToA) },
-            modifier = Modifier.weight(1f).heightIn(min = 50.dp),
+            modifier = Modifier.heightIn(min = 50.dp),
             contentPadding = compactPadding,
         ) {
             Icon(Icons.Outlined.Replay, contentDescription = null)
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                stringResource(R.string.looper_jump_a),
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.looper_jump_a), maxLines = 1)
         }
         Button(
             onClick = { onDispatch(LoopCommand.TogglePlay) },
-            modifier = Modifier.weight(1.25f).heightIn(min = 50.dp),
+            modifier = Modifier.heightIn(min = 50.dp),
             contentPadding = compactPadding,
             colors =
             ButtonDefaults.buttonColors(
@@ -338,7 +334,7 @@ private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onD
             ),
         ) {
             Icon(if (isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, contentDescription = null)
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(6.dp))
             Text(
                 if (isPlaying) {
                     stringResource(R.string.looper_pause)
@@ -346,8 +342,6 @@ private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onD
                     stringResource(R.string.looper_play_loop)
                 },
                 maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         FilterChip(
@@ -362,8 +356,6 @@ private fun LooperTransportButtons(isPlaying: Boolean, loopEnabled: Boolean, onD
                         stringResource(R.string.looper_mode_once)
                     },
                     maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
                 )
             },
             modifier = Modifier.heightIn(min = 50.dp),
@@ -390,7 +382,7 @@ private fun TimeStretchAndTransposeCard(
             Text(stringResource(R.string.looper_wsola_tempo), style = MaterialTheme.typography.titleMedium)
             Text(
                 text = stringResource(R.string.looper_speed_readout_format, speedPercent / 100f, speedPercent),
-                style = TabularMetricStyle.copy(fontWeight = FontWeight.Bold),
+                style = TabularMetricLtrStyle.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.primary,
             )
         }
@@ -403,19 +395,19 @@ private fun TimeStretchAndTransposeCard(
             OutlinedButton(
                 onClick = { onSetSpeed(speedPercent - 5) },
                 modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = speedDownCd },
-            ) { Text("-5%", style = TabularMetricStyle) }
+            ) { Text("-5%", style = TabularMetricLtrStyle) }
             listOf(50, 75, 100, 125).forEach { pct ->
                 FilterChip(
                     selected = speedPercent == pct,
                     onClick = { onSetSpeed(pct) },
-                    label = { Text("$pct%", style = TabularMetricStyle) },
+                    label = { Text("$pct%", style = TabularMetricLtrStyle) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
             OutlinedButton(
                 onClick = { onSetSpeed(speedPercent + 5) },
                 modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = speedUpCd },
-            ) { Text("+5%", style = TabularMetricStyle) }
+            ) { Text("+5%", style = TabularMetricLtrStyle) }
         }
         Spacer(modifier = Modifier.height(12.dp))
         PitchTransposeRow(transposeSemitones = transposeSemitones, onSetTranspose = onSetTranspose)
@@ -441,7 +433,7 @@ private fun PitchTransposeRow(transposeSemitones: Int, onSetTranspose: (Int) -> 
         OutlinedButton(
             onClick = { onSetTranspose(transposeSemitones - 1) },
             modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = transposeDownCd },
-        ) { Text(stringResource(R.string.looper_transpose_value_format, -1), style = TabularMetricStyle) }
+        ) { Text(stringResource(R.string.looper_transpose_value_format, -1), style = TabularMetricLtrStyle) }
         Text(
             text =
             if (transposeSemitones > 0) {
@@ -449,19 +441,39 @@ private fun PitchTransposeRow(transposeSemitones: Int, onSetTranspose: (Int) -> 
             } else {
                 stringResource(R.string.looper_transpose_value_format, transposeSemitones)
             },
-            style = TabularMetricStyle.copy(fontWeight = FontWeight.Bold),
+            style = TabularMetricLtrStyle.copy(fontWeight = FontWeight.Bold),
             modifier = Modifier.align(Alignment.CenterVertically),
         )
         OutlinedButton(
             onClick = { onSetTranspose(transposeSemitones + 1) },
             modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = transposeUpCd },
-        ) { Text(stringResource(R.string.looper_transpose_pos_format, 1), style = TabularMetricStyle) }
+        ) { Text(stringResource(R.string.looper_transpose_pos_format, 1), style = TabularMetricLtrStyle) }
         if (transposeSemitones != 0) {
             OutlinedButton(
                 onClick = { onSetTranspose(0) },
                 modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = transposeResetCd },
             ) { Text("0") }
         }
+    }
+}
+
+@Composable
+private fun ProCardHeader(@StringRes titleRes: Int, trailingContent: @Composable () -> Unit = {}) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+            Text(
+                stringResource(titleRes),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            ProBadge()
+        }
+        trailingContent()
     }
 }
 
@@ -473,17 +485,9 @@ private fun ProChordLabCard(
     viewModel: LooperViewModel,
 ) {
     BenchSectionCard {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.looper_chord_lab_title), style = MaterialTheme.typography.titleMedium)
-                Spacer(modifier = Modifier.width(8.dp))
-                ProBadge()
-            }
+        ProCardHeader(titleRes = R.string.looper_chord_lab_title) {
             if (isPro) {
+                Spacer(modifier = Modifier.width(8.dp))
                 OutlinedButton(
                     onClick = viewModel::analyzeChordsAndBpm,
                     enabled = !state.isAnalyzingChords,
@@ -584,11 +588,7 @@ private fun ProChordLabContent(state: LooperUiState, song: SongPracticePreset, v
 @Composable
 private fun ProFocusAndRampCard(state: LooperUiState, isPro: Boolean, viewModel: LooperViewModel) {
     BenchSectionCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.looper_focus_ramp_title), style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier = Modifier.width(8.dp))
-            ProBadge()
-        }
+        ProCardHeader(titleRes = R.string.looper_focus_ramp_title)
         Spacer(modifier = Modifier.height(8.dp))
         if (!isPro) {
             ProPreviewUnlockBar(
@@ -620,7 +620,15 @@ private fun ProFocusAndRampCard(state: LooperUiState, isPro: Boolean, viewModel:
             }
             Spacer(modifier = Modifier.height(10.dp))
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .toggleable(
+                        value = state.speedRamp.enabled,
+                        role = Role.Switch,
+                        onValueChange = { enabled -> viewModel.configureSpeedRamp(enabled) },
+                    ),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -642,9 +650,10 @@ private fun ProFocusAndRampCard(state: LooperUiState, isPro: Boolean, viewModel:
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                Spacer(modifier = Modifier.width(8.dp))
                 Switch(
                     checked = state.speedRamp.enabled,
-                    onCheckedChange = { enabled -> viewModel.configureSpeedRamp(enabled) },
+                    onCheckedChange = null,
                 )
             }
         }
@@ -658,15 +667,15 @@ private fun ProExportAndNotesCard(
     isPro: Boolean,
     viewModel: LooperViewModel,
 ) {
-    var titleDraft by rememberSaveable(song.id) { mutableStateOf(song.title.take(MAX_PRESET_TITLE_CHARS)) }
-    var notesDraft by remember(song.id) { mutableStateOf(song.notes.take(MAX_PRESET_NOTES_CHARS)) }
+    var titleDraft by rememberSaveable(song.id, song.title) {
+        mutableStateOf(song.title.take(MAX_PRESET_TITLE_CHARS))
+    }
+    var notesDraft by rememberSaveable(song.id, song.notes) {
+        mutableStateOf(song.notes.take(MAX_PRESET_NOTES_CHARS))
+    }
 
     BenchSectionCard {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.looper_export_notes_title), style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier = Modifier.width(8.dp))
-            ProBadge()
-        }
+        ProCardHeader(titleRes = R.string.looper_export_notes_title)
         Spacer(modifier = Modifier.height(8.dp))
         if (isPro) {
             ExportButtonsRow(isExporting = state.isExporting, onExport = viewModel::exportPracticeAsset)
@@ -697,6 +706,7 @@ private fun ProExportAndNotesCard(
         Spacer(modifier = Modifier.height(8.dp))
         Button(
             onClick = { viewModel.updatePresetOrDelete(title = titleDraft, notes = notesDraft) },
+            enabled = titleDraft.trim().isNotEmpty(),
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
             Icon(Icons.Outlined.Save, contentDescription = null)
